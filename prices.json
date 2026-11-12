@@ -1,0 +1,43 @@
+{
+  "updated_at": "2026-11-10 (ตัวอย่าง ไม่ใช่วันที่สำรวจราคา)",
+  "source": "ข้อมูลจำลอง (ยังไม่ใช่ราคาจากตลาดไท)",
+  "market": "ตลาดจำลอง",
+  "is_demo": true,
+  "data": [
+    {
+      "vegetable": "ต้นหอม",
+      "price": {
+        "min": 35,
+        "max": 45
+      },
+      "unit": "บาท/กก."
+    },
+    {
+      "vegetable": "ผักชี",
+      "price": {
+        "min": 70,
+        "max": 90
+      },
+      "unit": "บาท/กก."
+    },
+    {
+      "vegetable": "คะน้า",
+      "price": {
+        "min": 20,
+        "max": 30
+      },
+      "unit": "บาท/กก."
+    },
+    {
+      "vegetable": "ผักบุ้งจีน",
+      "price": {
+        "min": 15,
+        "max": 25
+      },
+      "unit": "บาท/กก."
+    }
+  ],
+  "source_url": "https://talaadthai.com/products/spring-onion-9707-2366",
+  "verified": false,
+  "checked_at": null
+}
