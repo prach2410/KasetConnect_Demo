@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือการใช้งาน SP21 — ส่งหลักฐานจากฟาร์มเข้าโครงการ</title>
+<style>
+  :root { --ink:#1f2937; --muted:#5b6472; --line:#e3e7ec; --bg:#f6f8fa; --accent:#2f6b3d; --accent-soft:#e6f2e9; --warn:#8a5a00; --warn-soft:#fff6e0; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font-family: "Sarabun","Noto Sans Thai","Leelawadee UI","Tahoma",sans-serif; color:var(--ink); background:var(--bg); line-height:1.8; font-size:17px; }
+  header.top { background:var(--accent); color:#fff; padding:28px 20px; }
+  header.top .wrap { max-width:960px; margin:0 auto; }
+  header.top h1 { margin:0 0 6px; font-size:1.7rem; line-height:1.35; }
+  header.top p { margin:0; opacity:.92; }
+  .layout { max-width:960px; margin:0 auto; padding:20px; display:grid; grid-template-columns:240px 1fr; gap:28px; }
+  nav.toc { position:sticky; top:16px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; font-size:.95rem; }
+  nav.toc strong { display:block; margin-bottom:6px; }
+  nav.toc ol { margin:0; padding-left:1.2em; }
+  nav.toc a { color:var(--accent); text-decoration:none; }
+  nav.toc a:hover { text-decoration:underline; }
+  main { min-width:0; }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:20px; }
+  h2 { margin:0 0 10px; font-size:1.35rem; color:var(--accent); line-height:1.4; }
+  h3 { margin:22px 0 6px; font-size:1.1rem; line-height:1.4; }
+  p { margin:8px 0; }
+  ol.steps { padding-left:1.3em; }
+  ol.steps li { margin:8px 0; }
+  figure { margin:14px 0 18px; }
+  figure img { display:block; max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px; }
+  figcaption { font-size:.92rem; color:var(--muted); margin-top:6px; }
+  .ui { background:#eef1f5; border-radius:4px; padding:0 5px; font-weight:600; white-space:nowrap; }
+  .note { background:var(--accent-soft); border-left:4px solid var(--accent); padding:10px 14px; border-radius:6px; margin:12px 0; }
+  .warn { background:var(--warn-soft); border-left:4px solid var(--warn); padding:10px 14px; border-radius:6px; margin:12px 0; }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f4f7; }
+  .scroll { overflow-x:auto; }
+  details { border-top:1px solid var(--line); padding:10px 0; }
+  details:first-of-type { border-top:0; }
+  summary { cursor:pointer; font-weight:600; }
+  footer { max-width:960px; margin:0 auto; padding:0 20px 40px; color:var(--muted); font-size:.9rem; }
+
+  /* Image lightbox */
+  figure { position:relative; }
+  figure img[data-zoomable] { cursor:zoom-in; }
+  figure img[data-zoomable]:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  figure[data-zoom-hint]::after { content:"แตะภาพเพื่อขยาย"; position:absolute; top:8px; right:8px; background:rgba(0,0,0,.62); color:#fff; font-size:.8rem; line-height:1.5; padding:1px 9px; border-radius:999px; pointer-events:none; }
+  .hint { color:var(--muted); font-size:.92rem; margin:0 0 12px; }
+  #lightbox { position:fixed; inset:0; z-index:1000; display:none; background:rgba(10,14,18,.92); flex-direction:column; }
+  #lightbox.open { display:flex; }
+  #lightbox .lb-bar { flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:8px 10px; color:#fff; }
+  #lightbox .lb-title { flex:1; min-width:0; font-size:.9rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; opacity:.9; }
+  #lightbox button { font:inherit; color:#fff; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35); border-radius:8px; min-width:44px; height:44px; padding:0 12px; cursor:pointer; }
+  #lightbox button:hover { background:rgba(255,255,255,.28); }
+  #lightbox button:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  #lightbox .lb-stage { flex:1 1 auto; min-height:0; overflow:auto; display:flex; -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y; overscroll-behavior:contain; }
+  #lightbox .lb-stage.zoomed { cursor:grab; }
+  #lightbox .lb-stage.dragging { cursor:grabbing; }
+  #lightbox .lb-stage img { margin:auto; width:100%; max-width:none; height:auto; flex:0 0 auto; border:0; border-radius:0; background:#fff; user-select:none; -webkit-user-drag:none; }
+  #lightbox .lb-foot { flex:0 0 auto; color:#fff; font-size:.85rem; text-align:center; padding:6px 10px 10px; opacity:.8; }
+  html.lb-lock, html.lb-lock body { overflow:hidden; }
+  @media (max-width: 760px) {
+    .layout { grid-template-columns:1fr; padding:14px; }
+    nav.toc { position:static; }
+    section { padding:16px; }
+    body { font-size:16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>คู่มือการใช้งาน SP21<br>ส่งหลักฐานจากฟาร์มเข้าโครงการ และตรวจหลักฐาน</h1>
+    <p>เขียนจากการลองใช้งานจริงบนระบบทดสอบ (ข้อมูลสังเคราะห์) เมื่อ 15 พ.ย. 2026</p>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="สารบัญ">
+    <strong>สารบัญ</strong>
+    <ol>
+      <li><a href="#overview">SP21 ใช้ทำอะไร</a></li>
+      <li><a href="#before">ก่อนเริ่ม</a></li>
+      <li><a href="#farm">เจ้าของฟาร์ม: เชื่อมแผนงานและส่งหลักฐาน</a></li>
+      <li><a href="#pm">ผู้จัดการโครงการ: ตรวจหลักฐาน</a></li>
+      <li><a href="#lead">Lead: ดูภาพรวมและสิ้นสุดการเชื่อม</a></li>
+      <li><a href="#after">หลังสิ้นสุดการเชื่อม</a></li>
+      <li><a href="#limits">ข้อจำกัดที่ควรรู้</a></li>
+      <li><a href="#faq">คำถามที่พบบ่อย</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <p class="hint">แตะภาพหน้าจอเพื่อขยาย ซูมและเลื่อนดูรายละเอียดได้ ปิดด้วยปุ่ม ✕ ปุ่ม Esc หรือแตะพื้นหลัง</p>
+
+    <section id="overview">
+      <h2>1. SP21 ใช้ทำอะไร</h2>
+      <p>SP21 ทำให้ฟาร์มที่เข้าร่วมโครงการส่ง <strong>หลักฐานความคืบหน้า</strong> ให้ผู้จัดการโครงการได้ โดยไม่ต้องพิมพ์ข้อมูลซ้ำ ฟาร์มเลือกเองว่าจะส่งงานไหน ดูตัวอย่างก่อน แล้วค่อยกดยืนยัน ผู้จัดการโครงการเห็นเฉพาะสิ่งที่ฟาร์มยืนยันส่ง</p>
+      <p>มี 3 บทบาทที่เกี่ยวข้องในคู่มือนี้</p>
+      <div class="scroll">
+      <table>
+        <tr><th>บทบาท</th><th>ทำอะไรได้</th></tr>
+        <tr><td>เจ้าของฟาร์ม (ผู้ถือสิทธิ์ Manage ของฟาร์ม และเป็นผู้ร่วมโครงการ)</td><td>เชื่อมแผนงานของฟาร์มกับโครงการ ดูตัวอย่างและส่งหลักฐาน ดูประวัติการส่ง</td></tr>
+        <tr><td>ผู้จัดการโครงการ (Project Manager)</td><td>เปิดดูหลักฐานที่ส่งเข้ามา และกด ยอมรับหลักฐาน</td></tr>
+        <tr><td>Lead</td><td>ดูภาพรวมเป็นตัวเลข (ไม่เห็นเนื้อหาหลักฐาน) และสิ้นสุดการเชื่อมได้</td></tr>
+      </table>
+      </div>
+    </section>
+
+    <section id="before">
+      <h2>2. ก่อนเริ่ม</h2>
+      <ul>
+        <li>เจ้าของฟาร์มต้องได้รับเชิญเข้าโครงการและยืนยันคำเชิญแล้ว</li>
+        <li>ฟาร์มต้องมีแผนงานที่ยืนยันแล้ว ซึ่งสร้างจากแม่แบบของโครงการนั้น</li>
+        <li>ผู้จัดการโครงการ และ Lead ต้องมีบัญชีในโครงการแล้ว</li>
+        <li>เปิดระบบผ่านที่อยู่ของระบบของคุณ ในคู่มือนี้ใช้ข้อมูลสังเคราะห์ ไม่ใช่ข้อมูลจริง</li>
+      </ul>
+      <div class="note">บางบัญชีจะพบหน้า <span class="ui">ประกาศก่อนใช้งาน</span> หลังเข้าสู่ระบบครั้งแรก อ่านแล้วกด <span class="ui">รับทราบ</span> จึงจะเปิดหน้าอื่นได้</div>
+      <figure>
+        <img src="assets/01-login.png" alt="หน้าเข้าสู่ระบบ" width="800" height="600" loading="lazy">
+        <figcaption>หน้า <span class="ui">เข้าสู่ระบบ</span> กรอกอีเมลและรหัสผ่านของคุณ แล้วกด เข้าสู่ระบบ</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/07-notice.png" alt="หน้าประกาศก่อนใช้งาน" width="800" height="600" loading="lazy">
+        <figcaption>หน้า <span class="ui">ประกาศก่อนใช้งาน</span> ที่บางบัญชีจะเจอครั้งแรก ต้องกด รับทราบ ก่อนไปต่อ (ภาพนี้จากบัญชีทีมงานในสภาพแวดล้อมทดสอบ ข้อความประกาศเป็นข้อความตัวอย่างเท่านั้น ไม่ใช่ประกาศจริง)</figcaption>
+      </figure>
+    </section>
+
+    <section id="farm">
+      <h2>3. เจ้าของฟาร์ม: เชื่อมแผนงานและส่งหลักฐาน</h2>
+
+      <h3>3.1 เปิดหน้า "โครงการที่เชื่อมได้"</h3>
+      <p>หน้านี้ยังไม่มีลิงก์ในเมนูด้านซ้าย ให้เติม <code>/farm/projects</code> ต่อท้ายที่อยู่ของระบบในแถบที่อยู่ของเบราว์เซอร์ แล้วกด Enter</p>
+      <p>คุณจะเห็นชื่อฟาร์ม และกรอบ <span class="ui">โครงการที่เชิญให้เข้าร่วม</span> ที่มีชื่อโครงการของคุณ ส่วน <span class="ui">ประวัติการส่งหลักฐาน</span> จะเขียนว่า "ยังไม่เคยส่งหลักฐาน" ถ้ายังไม่เคยส่ง</p>
+      <figure>
+        <img src="assets/03-farm-projects-list.png" alt="หน้าโครงการที่เชื่อมได้ ก่อนเลือกโครงการ" width="800" height="600" loading="lazy">
+        <figcaption>หน้า <span class="ui">โครงการที่เชื่อมได้</span> ก่อนเลือกโครงการ</figcaption>
+      </figure>
+
+      <h3>3.2 เลือกโครงการและอ่านสิ่งที่โครงการขอ</h3>
+      <p>กดชื่อโครงการ ระบบจะแสดงรายละเอียดเพิ่มด้านล่าง ได้แก่ <span class="ui">หลักฐานที่โครงการขอ</span> พร้อมเหตุผล และ <span class="ui">ผู้ที่จะอ่านหลักฐานนี้</span> หลักฐานอ่านได้เฉพาะผู้จัดการโครงการและผู้ตรวจที่ได้รับมอบสิทธิ์ และอ่านได้ตราบเท่าที่ยังถือบทบาทนั้นอยู่</p>
+      <figure>
+        <img src="assets/04-project-requirements.png" alt="รายละเอียดโครงการ หลักฐานที่ขอ และผู้ที่จะอ่าน" width="800" height="600" loading="lazy">
+        <figcaption>รายละเอียดโครงการ: หลักฐานที่ขอ 2 รายการ และผู้ที่จะอ่านหลักฐาน</figcaption>
+      </figure>
+
+      <h3>3.3 เชื่อมแผนงานกับโครงการ</h3>
+      <ol class="steps">
+        <li>เลื่อนลงไปที่กรอบ <span class="ui">เชื่อมแผนงาน</span> เลือกแผนงานจากช่อง <span class="ui">แผนงาน</span></li>
+        <li>กด <span class="ui">ตรวจสอบ</span> ถ้าใช้ได้ จะขึ้นข้อความ "แผนงานนี้เชื่อมกับโครงการได้"</li>
+        <li>กด <span class="ui">เชื่อมแผนงานนี้</span></li>
+        <li>เลื่อนขึ้นบนสุดของหน้า จะเห็นแถบสีเขียวเขียนว่า <span class="ui">เชื่อมแผนงานกับโครงการแล้ว</span></li>
+      </ol>
+      <figure>
+        <img src="assets/05-validate-plan.png" alt="เลือกแผนงานแล้วกดตรวจสอบ ได้ข้อความว่าเชื่อมได้" width="800" height="600" loading="lazy">
+        <figcaption>หลังกด ตรวจสอบ ระบบบอกว่า "แผนงานนี้เชื่อมกับโครงการได้"</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/06-linked.png" alt="แถบสีเขียวบอกว่าเชื่อมแผนงานกับโครงการแล้ว" width="800" height="600" loading="lazy">
+        <figcaption>หลังกด เชื่อมแผนงานนี้ แถบสีเขียวด้านบนยืนยันว่าเชื่อมแล้ว</figcaption>
+      </figure>
+      <div class="warn">รายการงานสำหรับเลือกส่งหลักฐานจะปรากฏให้เห็นตั้งแต่ก่อนเชื่อมแผนงาน อย่าใช้การที่เห็นรายการนี้เป็นสัญญาณว่าเชื่อมแล้ว ให้ดูแถบสีเขียว <span class="ui">เชื่อมแผนงานกับโครงการแล้ว</span> แทน</div>
+
+      <h3>3.4 เลือกงานและดูตัวอย่างก่อนส่ง</h3>
+      <ol class="steps">
+        <li>ในกรอบ <span class="ui">หลักฐานที่โครงการขอ</span> เลือกหลักฐานที่จะส่งหนึ่งรายการ (ช่องวงกลมหน้าชื่อรายการ)</li>
+        <li>ถ้าเปิดหน้านี้ใหม่ ให้เลือกแผนงานในช่อง <span class="ui">แผนงาน</span> อีกครั้ง เพราะช่องจะกลับมาเป็น "— เลือกแผนงาน —"</li>
+        <li>ที่กรอบ <span class="ui">เลือกงานที่จะส่งเป็นหลักฐาน</span> ติ๊กงานที่ต้องการ ช่อง <span class="ui">หมายเหตุ (ไม่บังคับ)</span> จะเขียนหรือไม่ก็ได้</li>
+        <li>กด <span class="ui">ดูตัวอย่างก่อนส่ง</span></li>
+      </ol>
+      <p>ด้านล่างจะมีกรอบ <span class="ui">ตัวอย่างสิ่งที่จะส่ง</span> บอกชื่อหลักฐาน วัตถุประสงค์ ตารางงานที่เลือกพร้อมสถานะ และผู้ที่จะอ่าน ตรวจให้แน่ใจว่าถูกต้องก่อนไปต่อ</p>
+      <figure>
+        <img src="assets/09-preview.png" alt="ตัวอย่างสิ่งที่จะส่ง พร้อมปุ่มยืนยันและส่งหลักฐานนี้" width="800" height="600" loading="lazy">
+        <figcaption>ตัวอย่างสิ่งที่จะส่ง: งาน 2 รายการที่เลือก ผู้ที่จะอ่าน และปุ่ม ยืนยันและส่งหลักฐานนี้</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/09b-preview-confirm.png" alt="ส่วนล่างของตัวอย่าง แสดงผู้ที่จะอ่านและปุ่มยืนยันและส่งหลักฐานนี้" width="800" height="600" loading="lazy">
+        <figcaption>เลื่อนลงมาจะเห็นผู้ที่จะอ่านหลักฐาน และปุ่ม ยืนยันและส่งหลักฐานนี้</figcaption>
+      </figure>
+
+      <h3>3.5 ยืนยันและส่ง</h3>
+      <p>กด <span class="ui">ยืนยันและส่งหลักฐานนี้</span> เลื่อนลงไปล่างสุด จะเห็นแถบ <span class="ui">ส่งแล้ว</span> และใน <span class="ui">ประวัติการส่งหลักฐาน</span> จะมีรายการใหม่ติดป้าย "ส่งแล้ว" พร้อมเวลาที่ยืนยันและเวลาที่ส่ง</p>
+      <figure>
+        <img src="assets/10-submitted.png" alt="แถบส่งแล้ว และประวัติการส่งหลักฐาน" width="800" height="600" loading="lazy">
+        <figcaption>หลังส่ง: แถบ ส่งแล้ว และรายการใน ประวัติการส่งหลักฐาน</figcaption>
+      </figure>
+      <div class="note">การส่งแต่ละครั้งต้องกดยืนยันเองทุกครั้ง ระบบไม่ส่งให้อัตโนมัติ</div>
+    </section>
+
+    <section id="pm">
+      <h2>4. ผู้จัดการโครงการ: ตรวจหลักฐาน</h2>
+      <ol class="steps">
+        <li>เข้าสู่ระบบ ระบบจะพาไปหน้า <span class="ui">งานประสานงาน</span> ซึ่งมีรายการ <span class="ui">โครงการของฉัน (งานประสานงาน)</span></li>
+        <li>กดชื่อโครงการ เลื่อนลงไปล่างสุดของหน้า แล้วกดลิงก์ <span class="ui">หลักฐานจากฟาร์ม</span></li>
+        <li>หน้า <span class="ui">หลักฐานจากฟาร์ม</span> แสดงฟาร์มที่เชื่อมอยู่ <span class="ui">ภาพรวมหลักฐาน</span> เป็นตัวเลข และรายการหลักฐานที่ติดป้าย <span class="ui">รอตรวจ</span></li>
+        <li>กดรายการหลักฐาน จะเห็นตารางงานและสถานะที่ฟาร์มส่งมา พร้อมช่อง <span class="ui">หมายเหตุ (ไม่บังคับ)</span></li>
+        <li>เมื่อพร้อม กด <span class="ui">ยอมรับหลักฐาน</span></li>
+      </ol>
+      <p>ระบบจะขึ้นแถบ <span class="ui">บันทึกผลการตรวจแล้ว</span> และรายการเปลี่ยนเป็น <span class="ui">ยอมรับหลักฐานแล้ว (Accepted Evidence)</span></p>
+      <figure>
+        <img src="assets/17-coordination-list.png" alt="หน้างานประสานงานของผู้จัดการโครงการ" width="800" height="600" loading="lazy">
+        <figcaption>หน้า <span class="ui">งานประสานงาน</span> ของผู้จัดการโครงการ กดชื่อโครงการเพื่อเข้าไป</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/11-pm-evidence-overview.png" alt="หน้าหลักฐานจากฟาร์ม ภาพรวมหลักฐาน" width="800" height="600" loading="lazy">
+        <figcaption>หน้า <span class="ui">หลักฐานจากฟาร์ม</span>: ฟาร์มที่เชื่อมอยู่ และ ภาพรวมหลักฐาน (ส่งแล้ว 1 รอตรวจ 1)</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/12-pm-review-detail.png" alt="เนื้อหาหลักฐานและปุ่มยอมรับ ขอคำชี้แจง ปฏิเสธ" width="800" height="600" loading="lazy">
+        <figcaption>เนื้อหาที่ฟาร์มส่งมา กับปุ่ม <span class="ui">ยอมรับหลักฐาน</span> <span class="ui">ขอคำชี้แจง</span> และ <span class="ui">ปฏิเสธ</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/13-pm-accepted.png" alt="บันทึกผลการตรวจแล้ว ยอมรับหลักฐานแล้ว" width="800" height="600" loading="lazy">
+        <figcaption>หลังกด ยอมรับหลักฐาน: แถบ บันทึกผลการตรวจแล้ว และป้าย ยอมรับหลักฐานแล้ว (Accepted Evidence)</figcaption>
+      </figure>
+      <div class="warn">ตารางตัวเลขใน <span class="ui">ภาพรวมหลักฐาน</span> ด้านบนของหน้าจะยังเป็นตัวเลขเดิม (รอตรวจ 1 ยอมรับ 0) จนกว่าจะเปิดหน้านี้ใหม่ ซึ่งเป็นแค่การแสดงผลค้างอยู่ ผลการตรวจถูกบันทึกแล้ว</div>
+      <p>ปุ่ม <span class="ui">ขอคำชี้แจง</span> และ <span class="ui">ปฏิเสธ</span> มีให้เห็นในหน้าเดียวกัน แต่ยังไม่ได้ลองกดในการทดลองนี้ จึงยังไม่อธิบายผลของปุ่มทั้งสอง</p>
+    </section>
+
+    <section id="lead">
+      <h2>5. Lead: ดูภาพรวมและสิ้นสุดการเชื่อม</h2>
+      <p>Lead เปิดหน้า <span class="ui">หลักฐานจากฟาร์ม</span> ของโครงการได้เช่นกัน แต่จะเห็นเพียง <span class="ui">ภาพรวมหลักฐาน</span> เป็นตัวเลข ไม่เห็นเนื้อหาหลักฐาน และไม่มีส่วนตรวจหลักฐาน</p>
+      <figure>
+        <img src="assets/14-lead-oversight.png" alt="หน้าหลักฐานจากฟาร์มของ Lead เห็นเฉพาะตัวเลข" width="800" height="600" loading="lazy">
+        <figcaption>มุมมองของ Lead: ฟาร์มที่เชื่อมอยู่ และตัวเลข ส่งแล้ว 1 ยอมรับ 1</figcaption>
+      </figure>
+      <h3>สิ้นสุดการเชื่อม</h3>
+      <p>ข้างชื่อฟาร์มมีปุ่ม <span class="ui">สิ้นสุดการเชื่อม</span> กดแล้วการเชื่อมสิ้นสุดทันที <strong>ไม่มีหน้าต่างถามยืนยัน</strong> จึงควรแน่ใจก่อนกด ป้ายข้างชื่อฟาร์มจะเปลี่ยนจาก <span class="ui">เชื่อมอยู่</span> เป็น <span class="ui">สิ้นสุดแล้ว</span> พร้อมเวลาเริ่มและเวลาสิ้นสุด ตัวเลขหลักฐานเดิมยังอยู่ ผู้จัดการโครงการก็เห็นปุ่มนี้ในหน้าของตนเช่นกัน</p>
+      <figure>
+        <img src="assets/15-linkage-ended.png" alt="ป้ายสิ้นสุดแล้ว ตัวเลขหลักฐานยังอยู่" width="800" height="600" loading="lazy">
+        <figcaption>หลังสิ้นสุดการเชื่อม: ป้ายเปลี่ยนเป็น สิ้นสุดแล้ว ตัวเลขยังอยู่</figcaption>
+      </figure>
+    </section>
+
+    <section id="after">
+      <h2>6. หลังสิ้นสุดการเชื่อม</h2>
+      <p>เมื่อกลับไปที่หน้า <span class="ui">โครงการที่เชื่อมได้</span> ในบัญชีเจ้าของฟาร์ม จะเห็นว่าส่วน <span class="ui">เลือกงานที่จะส่งเป็นหลักฐาน</span> และปุ่ม <span class="ui">ดูตัวอย่างก่อนส่ง</span> หายไป เมื่อกดเปิดชื่อโครงการจะเหลือเพียงฟอร์ม <span class="ui">เชื่อมแผนงาน</span> เท่านั้น (ในการทดสอบรอบนี้ยังไม่ได้ลองเชื่อมใหม่) ส่วน <span class="ui">ประวัติการส่งหลักฐาน</span> ยังเห็นรายการที่เคยส่งไว้ ดังนั้นส่งหลักฐานเพิ่มผ่านหน้าจอไม่ได้อีก</p>
+      <figure>
+        <img src="assets/16-after-end.png" alt="หน้าโครงการที่เชื่อมได้หลังสิ้นสุดการเชื่อม" width="800" height="600" loading="lazy">
+        <figcaption>หลังสิ้นสุดการเชื่อม: หน้ายังเห็นชื่อโครงการและ ประวัติการส่งหลักฐาน ที่เคยส่งไว้ แต่ไม่มีส่วนเลือกงานและปุ่มส่งหลักฐาน</figcaption>
+      </figure>
+    </section>
+
+    <section id="limits">
+      <h2>7. ข้อจำกัดที่ควรรู้</h2>
+      <ul>
+        <li>หน้า <span class="ui">โครงการที่เชื่อมได้</span> ยังไม่มีลิงก์ในเมนู ต้องพิมพ์ <code>/farm/projects</code> ต่อท้ายที่อยู่ของระบบ</li>
+        <li>เวลาในหน้าประวัติและหน้าตรวจหลักฐานแสดงเป็นรูปแบบ ปี-เดือน-วัน ตามด้วยเวลาและ +00:00 ซึ่งเป็นเวลามาตรฐาน (UTC) ไม่ใช่เวลาไทย (ไทยเร็วกว่า 7 ชั่วโมง)</li>
+        <li>บัญชีเดียวในเบราว์เซอร์หนึ่งตัวเปิดได้ทีละบทบาท ถ้าจะสลับบทบาท ให้กด <span class="ui">ออกจากระบบ</span> ก่อนแล้วเข้าสู่ระบบด้วยบัญชีอื่น</li>
+        <li>คู่มือนี้อธิบายเฉพาะสิ่งที่ลองจริงแล้ว (ดูรายการในย่อหน้าถัดไป) ส่วนที่ไม่ได้ลองจึงไม่ได้เขียนวิธีใช้</li>
+      </ul>
+      <p><strong>ยังไม่ได้ลองในการทดลองนี้:</strong> การส่งหลักฐานรายการที่สอง (<span class="ui">งานที่ติดขัดหรือรอดำเนินการ</span>), ปุ่ม <span class="ui">ขอคำชี้แจง</span> และ <span class="ui">ปฏิเสธ</span>, การ <span class="ui">มอบสิทธิ์</span> ผู้ตรวจหลักฐานให้ทีมงาน, การ <span class="ui">ยกเลิกการเชื่อม</span> จากฝั่งฟาร์ม, และงานของบัญชีที่ถือสิทธิ์ Execute</p>
+    </section>
+
+    <section id="faq">
+      <h2>8. คำถามที่พบบ่อย</h2>
+      <p>ทุกข้อด้านล่างเป็นสิ่งที่พบจริงในการทดลอง</p>
+      <details>
+        <summary>ไม่เห็นเมนู "โครงการที่เชื่อมได้" ในแถบซ้าย</summary>
+        <p>เป็นเรื่องปกติ ไม่มีลิงก์ในเมนู ให้พิมพ์ <code>/farm/projects</code> ต่อท้ายที่อยู่ของระบบ</p>
+      </details>
+      <details>
+        <summary>เปิดหน้าใหม่แล้วช่อง "แผนงาน" กลับเป็น "— เลือกแผนงาน —"</summary>
+        <p>ช่องนี้ไม่จำค่าเดิม ให้เลือกแผนงานอีกครั้งก่อนดูตัวอย่างหรือส่งหลักฐาน การที่ช่องว่างไม่ได้แปลว่าการเชื่อมหายไป</p>
+      </details>
+      <details>
+        <summary>ผู้จัดการโครงการกดยอมรับแล้ว แต่ตารางตัวเลขข้างบนไม่เปลี่ยน</summary>
+        <p>ตารางยังไม่อัปเดตบนหน้าเดิม เปิดหน้า <span class="ui">หลักฐานจากฟาร์ม</span> ใหม่ ตัวเลขจะเป็นปัจจุบัน ส่วนรายการด้านล่างขึ้นสถานะ ยอมรับหลักฐานแล้ว ให้ทันที</p>
+      </details>
+      <details>
+        <summary>หลังสิ้นสุดการเชื่อม ส่งหลักฐานเพิ่มได้ไหม</summary>
+        <p>ผ่านหน้าจอไม่ได้ รายการงานและปุ่มดูตัวอย่างหายไป ประวัติที่ส่งไปแล้วยังดูได้</p>
+      </details>
+      <details>
+        <summary>เปิด "งานของฉัน" แล้วเห็น "ไม่มีงานในมุมมองนี้"</summary>
+        <p>บัญชี Execute ที่ลองในการทดลองนี้เห็นข้อความนี้ เพราะยังไม่มีงานถูกมอบหมายให้บัญชีนั้น งานในแผนทั้ง 21 งานยังไม่ได้มอบหมายใคร</p>
+      </details>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  คู่มือนี้จัดทำจากการทดลองบนระบบทดสอบในเครื่อง ด้วยข้อมูลสังเคราะห์ ไม่ใช่ข้อมูลฟาร์มจริง ภาพหน้าจอถ่ายจากการทดลองนั้น
+</footer>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="ภาพขยาย" hidden>
+  <div class="lb-bar">
+    <span class="lb-title" id="lb-title"></span>
+    <button type="button" id="lb-out" aria-label="ย่อภาพ">−</button>
+    <button type="button" id="lb-in" aria-label="ขยายภาพ">+</button>
+    <button type="button" id="lb-fit" aria-label="พอดีจอ">พอดีจอ</button>
+    <button type="button" id="lb-close" aria-label="ปิดภาพ">✕</button>
+  </div>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-foot">ใช้สองนิ้วถ่างเพื่อซูม ลากเพื่อเลื่อนดู หรือใช้ปุ่ม + − · ปิด: ✕, Esc หรือแตะพื้นหลัง</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var lb = document.getElementById("lightbox");
+  var stage = document.getElementById("lb-stage");
+  var big = document.getElementById("lb-img");
+  var title = document.getElementById("lb-title");
+  var closeBtn = document.getElementById("lb-close");
+  var MIN = 1, MAX = 5, scale = 1, lastTrigger = null, moved = false;
+
+  function setScale(next, cx, cy) {
+    next = Math.max(MIN, Math.min(MAX, next));
+    var w0 = big.offsetWidth, h0 = big.offsetHeight;
+    var r = stage.getBoundingClientRect();
+    if (cx == null) { cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
+    var px = (stage.scrollLeft + cx - r.left) / (w0 || 1);
+    var py = (stage.scrollTop + cy - r.top) / (h0 || 1);
+    scale = next;
+    big.style.width = (scale * 100) + "%";
+    stage.classList.toggle("zoomed", scale > 1);
+    stage.scrollLeft = px * big.offsetWidth - (cx - r.left);
+    stage.scrollTop = py * big.offsetHeight - (cy - r.top);
+  }
+
+  function open(img) {
+    lastTrigger = img;
+    big.src = img.getAttribute("src");
+    big.alt = img.alt || "";
+    var cap = img.closest("figure") && img.closest("figure").querySelector("figcaption");
+    title.textContent = cap ? cap.textContent.trim() : (img.alt || "");
+    lb.hidden = false;
+    lb.classList.add("open");
+    document.documentElement.classList.add("lb-lock");
+    scale = 1; big.style.width = "100%"; stage.classList.remove("zoomed");
+    stage.scrollLeft = 0; stage.scrollTop = 0;
+    closeBtn.focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (!lb.classList.contains("open")) return;
+    lb.classList.remove("open");
+    lb.hidden = true;
+    document.documentElement.classList.remove("lb-lock");
+    big.removeAttribute("src");
+    if (lastTrigger) { try { lastTrigger.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  var imgs = document.querySelectorAll("figure img");
+  Array.prototype.forEach.call(imgs, function (img) {
+    img.setAttribute("data-zoomable", "");
+    img.setAttribute("tabindex", "0");
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", "ขยายภาพ: " + (img.alt || ""));
+    if (img.closest("figure")) img.closest("figure").setAttribute("data-zoom-hint", "");
+    img.addEventListener("click", function () { open(img); });
+    img.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); }
+    });
+  });
+
+  closeBtn.addEventListener("click", close);
+  document.getElementById("lb-in").addEventListener("click", function () { setScale(scale * 1.5); });
+  document.getElementById("lb-out").addEventListener("click", function () { setScale(scale / 1.5); });
+  document.getElementById("lb-fit").addEventListener("click", function () { setScale(1); stage.scrollLeft = 0; stage.scrollTop = 0; });
+
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    else if (e.key === "+" || e.key === "=") { setScale(scale * 1.5); }
+    else if (e.key === "-" || e.key === "_") { setScale(scale / 1.5); }
+    else if (e.key === "0") { setScale(1); }
+    else if (e.key === "Tab") {
+      var f = lb.querySelectorAll("button");
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!lb.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* Close on a click that lands on the dark background (not on the image, not after a drag) */
+  stage.addEventListener("click", function (e) {
+    if (moved) { moved = false; return; }
+    if (e.target === stage) close();
+  });
+  lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+
+  /* Mouse drag to pan when zoomed */
+  var drag = null;
+  stage.addEventListener("mousedown", function (e) {
+    if (scale <= 1 || e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, l: stage.scrollLeft, t: stage.scrollTop };
+    moved = false;
+    stage.classList.add("dragging");
+    e.preventDefault();
+  });
+  window.addEventListener("mousemove", function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+    stage.scrollLeft = drag.l - dx;
+    stage.scrollTop = drag.t - dy;
+  });
+  window.addEventListener("mouseup", function () {
+    if (!drag) return;
+    drag = null;
+    stage.classList.remove("dragging");
+  });
+
+  /* Ctrl/Cmd + wheel zooms around the pointer; plain wheel scrolls */
+  stage.addEventListener("wheel", function (e) {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault();
+    setScale(scale * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY);
+  }, { passive: false });
+
+  /* Two-finger pinch; one finger uses the browser's own scrolling */
+  var pinch = null;
+  function dist(t) { var a = t[0], b = t[1]; return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); }
+  stage.addEventListener("touchstart", function (e) {
+    if (e.touches.length === 2) pinch = { d: dist(e.touches), s: scale };
+  }, { passive: true });
+  stage.addEventListener("touchmove", function (e) {
+    if (!pinch || e.touches.length !== 2) return;
+    e.preventDefault();
+    var t = e.touches;
+    setScale(pinch.s * dist(t) / pinch.d, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
+  }, { passive: false });
+  stage.addEventListener("touchend", function (e) { if (e.touches.length < 2) pinch = null; }, { passive: true });
+  stage.addEventListener("touchcancel", function () { pinch = null; }, { passive: true });
+
+  /* Double click / double tap on the image toggles fit and 2.5x */
+  big.addEventListener("dblclick", function (e) {
+    e.preventDefault();
+    setScale(scale > 1 ? 1 : 2.5, e.clientX, e.clientY);
+  });
+})();
+</script>
+
+</body>
+</html>
