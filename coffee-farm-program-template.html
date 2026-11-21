@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template โครงการปลูกกาแฟสำหรับลูกฟาร์ม</title>
+<style>
+  :root{
+    --ink:#2b2420; --muted:#6f655d; --line:#e4dccf; --bg:#faf7f2; --card:#ffffff;
+    --brand:#6b3f27; --brand-soft:#f1e6dc; --green:#3f6b3a; --green-soft:#e8f0e4;
+    --amber:#a8651b; --amber-soft:#fbefd9; --red:#a33a2a; --red-soft:#f8e3de;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Sarabun","Noto Sans Thai","Leelawadee UI","Tahoma",sans-serif;
+    font-size:17px;line-height:1.7}
+  .wrap{max-width:980px;margin:0 auto;padding:40px 22px 80px}
+  header{border-bottom:3px solid var(--brand);padding-bottom:20px;margin-bottom:30px}
+  header .tag{display:inline-block;background:var(--brand-soft);color:var(--brand);
+    padding:2px 12px;border-radius:99px;font-size:14px;margin-bottom:10px}
+  h1{margin:0 0 6px;font-size:32px;line-height:1.3;color:var(--brand)}
+  header p{margin:0;color:var(--muted)}
+  h2{font-size:23px;margin:46px 0 6px;color:var(--brand)}
+  h2 .n{display:inline-block;background:var(--brand);color:#fff;border-radius:50%;
+    width:32px;height:32px;line-height:32px;text-align:center;font-size:16px;margin-right:8px}
+  .lead{margin:0 0 16px;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
+  .flow span{background:var(--brand-soft);color:var(--brand);padding:4px 14px;border-radius:99px;font-weight:600}
+  .flow i{color:var(--muted);font-style:normal}
+  .phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+  .phase{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--brand);
+    border-radius:14px;padding:16px 18px;display:flex;flex-direction:column}
+  .phase .when{font-size:14px;color:var(--muted)}
+  .phase h3{margin:2px 0 8px;font-size:19px}
+  .phase p{margin:0 0 8px;font-size:16px}
+  .phase .send{background:var(--green-soft);border-radius:8px;padding:8px 10px;font-size:15px;margin-top:auto}
+  .phase .send b{color:var(--green)}
+  .gate{margin-top:8px;background:var(--amber-soft);border-radius:8px;padding:8px 10px;font-size:15px}
+  .gate b{color:var(--amber)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;font-size:16px}
+  th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+  th{background:var(--brand-soft);color:var(--brand);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  td:first-child{font-weight:600;white-space:nowrap}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .must ol{margin:6px 0 0;padding-left:22px}
+  .lvl{border-left:6px solid;border-radius:10px;padding:12px 16px;background:var(--card);
+    border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:10px}
+  .lvl.r{border-left-color:var(--red)} .lvl.a{border-left-color:var(--amber)} .lvl.g{border-left-color:var(--green)}
+  .lvl h3{margin:0;font-size:18px}
+  .lvl .t{font-size:14px;color:var(--muted)}
+  .lvl p{margin:4px 0 0;font-size:16px}
+  .warn{background:var(--red-soft);border:1px solid #e8c3bb;border-radius:14px;padding:16px 20px}
+  .warn h3{margin:0 0 6px;color:var(--red);font-size:18px}
+  .warn ul{margin:0;padding-left:22px}
+  .kpis{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .kpis span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:15px}
+  .todo li{margin-bottom:6px}
+  .todo{padding-left:22px}
+  footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  .xx{background:#fff3b8;border-radius:4px;padding:0 4px;font-weight:600}
+  @media print{ body{background:#fff;font-size:15px} .wrap{padding:0} h2{break-after:avoid} .phase,.lvl,.card,.warn,table{break-inside:avoid} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="tag">Template สำหรับบริหารโครงการ</span>
+  <h1>โครงการปลูกกาแฟสำหรับลูกฟาร์ม</h1>
+  <p>กาแฟโรบัสต้า · จ.ลำปาง · ฉบับภาพรวม ยังไม่ลงรายละเอียดเทคนิค &nbsp;|&nbsp; ช่องที่มีไฮไลต์ <span class="xx">XX</span> คือค่าที่ทีมต้องกำหนดเอง</p>
+</header>
+
+<h2><span class="n">1</span>โครงการนี้ทำอะไร</h2>
+<p class="lead">รับลูกฟาร์มเข้าโครงการปลูกกาแฟ ตั้งแต่สำรวจแปลง ปลูก ดูแล จนเก็บเกี่ยว โดยให้ลูกฟาร์มส่งข้อมูลกลับมาเป็นระยะ เพื่อให้ทีมโครงการเห็นความเคลื่อนไหวของทุกแปลง และเข้าช่วยได้ทันเมื่อเกิดปัญหา</p>
+<div class="card">
+  <b>หลักการทำงาน:</b> ทุกกิจกรรมต้องกลายเป็นข้อมูล และทุกเฟสต้องผ่าน Gate ก่อนไปต่อ ไม่ใช่ทำครบแล้วรับเข้าโครงการโดยอัตโนมัติ
+  <div class="flow"><span>Plan</span><i>→</i><span>Execute</span><i>→</i><span>Monitor</span><i>→</i><span>Report</span><i>→</i><span>Correct</span><i>→</i><span>Close</span></div>
+</div>
+
+<h2><span class="n">2</span>4 เฟสของโครงการ</h2>
+<p class="lead">กาแฟเป็นไม้ยืนต้นที่ใช้เวลาหลายปีกว่าจะได้ผลผลิตแรก (ประมาณ 3 ปี ต้องยืนยันตามพันธุ์และพื้นที่) จึงใช้ Gate คอยตรวจระหว่างทาง แทนการรอดูผลตอนเก็บเกี่ยว</p>
+<div class="phases">
+  <div class="phase">
+    <span class="when">สัปดาห์ที่ 1–2</span>
+    <h3>0 · สำรวจและรับเข้า</h3>
+    <p>ดูที่ดิน น้ำ คน และความพร้อมทางการเงินของลูกฟาร์ม ทำสัญญา และตั้ง Farm ID</p>
+    <div class="send"><b>ลูกฟาร์มส่ง:</b> ข้อมูลแปลง พิกัด รูปถ่าย แหล่งน้ำ แรงงาน</div>
+    <div class="gate"><b>Gate 1</b> รับแปลงนี้ไหม</div>
+  </div>
+  <div class="phase">
+    <span class="when">เดือนที่ 1–6 · ต้นฤดูฝน</span>
+    <h3>1 · เตรียมแปลงและปลูก</h3>
+    <p>เตรียมดิน ไม้ร่มเงา ระบบน้ำ รับกล้า ปลูก และปลูกซ่อม</p>
+    <div class="send"><b>ลูกฟาร์มส่ง:</b> ใบรับกล้า วันที่และจำนวนที่ปลูก จำนวนต้นรอด รูปแปลง</div>
+    <div class="gate"><b>Gate 2</b> อัตรารอดผ่านเกณฑ์ <span class="xx">XX%</span></div>
+  </div>
+  <div class="phase">
+    <span class="when">ปีที่ 1–3</span>
+    <h3>2 · ดูแลบำรุงรักษา</h3>
+    <p>น้ำ ปุ๋ย กำจัดวัชพืช ตัดแต่งทรงต้น ป้องกันโรคแมลง</p>
+    <div class="send"><b>ลูกฟาร์มส่ง:</b> Weekly Log รูปต้นแทนรายเดือน ค่าใช้จ่ายรายเดือน</div>
+    <div class="gate"><b>Gate 3</b> ต้นพร้อมให้ผล และต้นทุนไม่เกินแผน</div>
+  </div>
+  <div class="phase">
+    <span class="when">ปีที่ 3–4 เป็นต้นไป</span>
+    <h3>3 · เก็บเกี่ยวและแปรรูป</h3>
+    <p>เก็บผลสุก แปรรูปเบื้องต้น คัดเกรด ส่งมอบ</p>
+    <div class="send"><b>ลูกฟาร์มส่ง:</b> น้ำหนักผลสด วิธีแปรรูป ความชื้น น้ำหนักสุทธิ รหัสล็อต</div>
+    <div class="gate"><b>Gate 4</b> ขยาย ปรับ หรือหยุดรายแปลง</div>
+  </div>
+</div>
+
+<h2><span class="n">3</span>ข้อมูลที่ลูกฟาร์มต้องส่งกลับ</h2>
+<p class="lead">เจ็ดชุดข้อมูลที่ทีมโครงการใช้ติดตามและตัดสินใจ รายละเอียดฟิลด์ในแต่ละชุดค่อยกำหนดในขั้นออกแบบฟอร์ม</p>
+<table>
+  <thead><tr><th>ชุดข้อมูล</th><th>ส่งเมื่อไร</th><th>ทีมใช้ทำอะไร</th></tr></thead>
+  <tbody>
+    <tr><td>ทะเบียนแปลง</td><td>ตอนสมัคร และเมื่อมีการเปลี่ยนแปลง</td><td>สร้างการ์ดแปลง และตัดสินใจที่ Gate 1</td></tr>
+    <tr><td>การปลูก</td><td>ภายใน 3 วันหลังปลูก</td><td>คำนวณอายุต้น วางปฏิทินงาน</td></tr>
+    <tr><td>อัตรารอด</td><td>วันที่ 30 และ 60 หลังปลูก และสิ้นปีแรก</td><td>ตัดสินใจที่ Gate 2 และ KPI ต้นรอด</td></tr>
+    <tr><td>Weekly Log งานประจำ</td><td>ทุกสัปดาห์</td><td>ดูว่างานเป็นไปตาม SOP ไหม และคิดค่าแรงต่อต้น</td></tr>
+    <tr><td>สุขภาพต้นและสภาพแปลง</td><td>ทุกเดือน</td><td>เห็นแนวโน้มก่อนเกิดปัญหา เปรียบเทียบรายแปลง</td></tr>
+    <tr><td>เก็บเกี่ยวและแปรรูป</td><td>ทุกวันที่เก็บ และเมื่อแปรรูปเสร็จ</td><td>คำนวณผลผลิต เกรด และรายได้</td></tr>
+    <tr><td>ค่าใช้จ่าย</td><td>สิ้นเดือน</td><td>ต้นทุนต่อ kg และความคุ้มค่า</td></tr>
+  </tbody>
+</table>
+<div class="card must" style="margin-top:14px">
+  <b>ทุกครั้งที่ส่งต้องมี 5 อย่าง ไม่ครบถือว่ายังไม่ส่ง</b>
+  <ol>
+    <li>Farm ID (และ Zone ถ้าใช้)</li>
+    <li>วันที่ทำงาน</li>
+    <li>สิ่งที่ทำ หรือปัญหาที่พบ</li>
+    <li>ปริมาณ เช่น จำนวนคน วัสดุ น้ำหนัก จำนวนต้น</li>
+    <li>รูปอย่างน้อย 1 รูปที่เป็นหลักฐาน</li>
+  </ol>
+</div>
+<p class="lead" style="margin-top:12px">ช่องทางส่ง: <span class="xx">XX</span> (เช่น กลุ่ม LINE, แอป ERP หรือฟอร์มออนไลน์) · จังหวะทีมกลาง: Weekly Review ทุกสัปดาห์ และถ้าลูกฟาร์มไม่ส่งตามกำหนด เจ้าหน้าที่ภาคสนามติดตามภายใน 2 วันทำการ</p>
+
+<h2><span class="n">4</span>เมื่อเกิดปัญหา</h2>
+<p class="lead">แจ้งได้ทันทีโดยไม่ต้องรอรายงานประจำสัปดาห์ แนบรูปและจุดที่เกิดเหตุ ทีมจะวินิจฉัยโดยไม่ต้องถามซ้ำ</p>
+<div class="lvl r"><h3>ด่วน</h3><span class="t">แจ้งภายใน 24 ชั่วโมง · ทีมลงพื้นที่ภายใน <span class="xx">XX</span> ชม.</span>
+  <p>ต้นตายเป็นหย่อมหรือเกินเกณฑ์ · โรคแมลงระบาดเร็ว · ระบบน้ำเสียช่วงแล้ง · น้ำท่วม พายุ ไฟไหม้ อากาศหนาวจัด · ฝนตกขณะตากผลผลิต · ขาดแรงงานช่วงเก็บเกี่ยว</p></div>
+<div class="lvl a"><h3>สำคัญ</h3><span class="t">แจ้งภายใน 3 วัน · ผู้ช่วยแปลงตอบกลับภายใน <span class="xx">XX</span> วัน</span>
+  <p>พบอาการโรคแมลงบางจุด · ใบเหลืองหรือแคระทั้ง Zone · ปุ๋ยหมดหรือขาดวัสดุ · ทำงานช้ากว่าปฏิทิน</p></div>
+<div class="lvl g"><h3>ทั่วไป</h3><span class="t">แจ้งในรายงานประจำสัปดาห์</span>
+  <p>คำถามวิธีทำ ขอให้ช่วยดูแผน ข้อเสนอแนะ</p></div>
+<div class="card">
+  <b>การช่วยเหลือ:</b> ทุกเคสใช้หลัก Problem → Root Cause → Solution → Prevention และปิดเคสด้วยการตรวจซ้ำหลังแก้ไข ปัญหาที่เกิดซ้ำให้จัดอันดับด้วย Pareto แล้วปรับ SOP กลางให้ทุกแปลง
+</div>
+
+<h2><span class="n">5</span>การแบ่ง Zone (ทางเลือก)</h2>
+<p class="lead">เลือก 1 แบบต่อการเซ็นสัญญา ถ้าไม่แบ่ง Zone ให้อ่านคำว่า Zone ทั้งเอกสารเป็น "แปลง"</p>
+<div class="grid2">
+  <div class="card"><b>A · ไม่แบ่ง Zone</b><br>1 ฟาร์ม = 1 หน่วยข้อมูล เหมาะกับแปลงเล็ก ง่ายที่สุด แต่ไม่รู้ว่าจุดไหนมีปัญหา ให้กำหนดจุดต้นแทนถาวรอย่างน้อย <span class="xx">XX</span> จุด</div>
+  <div class="card"><b>B · แบ่งตามขนาด</b><br>แบ่งเท่า ๆ กัน Zone ละ <span class="xx">XX</span> ไร่ เหมาะกับแปลงใหญ่ที่สภาพคล้ายกัน เปรียบเทียบ Zone ได้ง่าย</div>
+  <div class="card"><b>C · แบ่งตามลักษณะพื้นที่</b><br>แบ่งตามความลาดชัน แหล่งน้ำ ปีที่ปลูก หรือโคลน หาสาเหตุได้แม่นที่สุด แต่ต้องมีแผนที่และการสำรวจมากกว่า</div>
+</div>
+<p class="lead" style="margin-top:10px">แบบที่เลือกสำหรับโครงการนี้: <span class="xx">XX</span></p>
+
+<h2><span class="n">6</span>ข้อควรระวัง: โรบัสต้าที่ลำปาง</h2>
+<div class="warn">
+  <h3>ลำปางไม่ใช่แหล่งปลูกโรบัสต้าหลักของไทย ต้องตรวจก่อนรับแต่ละแปลง</h3>
+  <ul>
+    <li><b>ฝนและน้ำ:</b> งานทดสอบพันธุ์ของกรมวิชาการเกษตรพบว่าโรบัสต้าโตดีในภาคใต้กว่าภาคเหนือ เพราะฝนมากและกระจายตัวดีกว่า จึงต้องมีน้ำให้ได้ตลอดหน้าแล้ง</li>
+    <li><b>อากาศหนาว:</b> ต้องตรวจอุณหภูมิต่ำสุดช่วงธันวาคม–มกราคมของแต่ละแปลง และหลีกเลี่ยงแอ่งกระทะที่อากาศเย็นไหลลง</li>
+    <li><b>ผสมเกสร:</b> โรบัสต้าผสมข้ามต้น จึงต้องใช้กล้าโคลนที่รับรอง และปลูกสลับหลายโคลนในแปลงเดียวกัน</li>
+    <li><b>ตัวเลขเทคนิค:</b> ระยะปลูก ปุ๋ย และปฏิทินรายเดือนยังไม่ได้กำหนดในฉบับนี้ ควรให้ผู้เชี่ยวชาญยืนยันตามคู่มือผลิตโรบัสต้าของกรมวิชาการเกษตร ปี 2567</li>
+  </ul>
+</div>
+
+<h2><span class="n">7</span>KPI หลักที่ใช้ติดตาม</h2>
+<p class="lead">เปรียบเทียบ Target กับ Actual รายแปลงและรายเฟส ค่าเป้าหมายกำหนดหลังผลสำรวจและคำแนะนำของผู้เชี่ยวชาญ</p>
+<div class="kpis">
+  <span>% ต้นรอด</span><span>% ต้นสุขภาพดี</span><span>% ต้นออกดอก/ติดผล</span><span>ผลผลิต kg/ต้น และ kg/ไร่</span>
+  <span>% ผลคัดทิ้ง</span><span>% เกรด A</span><span>ค่าแรง/kg</span><span>ต้นทุน/kg</span>
+  <span>กำไรจากการดำเนินงาน</span><span>% ลูกฟาร์มส่งข้อมูลตรงเวลา</span><span>เวลาตอบปัญหาเฉลี่ย</span>
+</div>
+
+<h2><span class="n">8</span>ต้องตัดสินใจก่อนเริ่มโครงการ</h2>
+<div class="card">
+<ol class="todo">
+  <li>พันธุ์และโคลนที่จะใช้ และแหล่งกล้าที่โครงการรับรอง</li>
+  <li>พื้นที่เป้าหมายในลำปางและเกณฑ์คัดแปลงสำหรับ Gate 1</li>
+  <li>แบบการแบ่ง Zone (A, B หรือ C)</li>
+  <li>ผู้รับซื้อ เงื่อนไข และการแบ่งรายได้กับลูกฟาร์ม</li>
+  <li>ช่องทางส่งข้อมูล และใครเป็นเจ้าหน้าที่ภาคสนามดูแลกี่แปลง</li>
+  <li>เกณฑ์ผ่านของ Gate 2, 3 และ 4 (ค่า <span class="xx">XX</span> ทั้งหมด)</li>
+  <li>ผู้เชี่ยวชาญกาแฟและโรคแมลงที่ปรึกษาโครงการ</li>
+</ol>
+</div>
+
+<footer>
+  อ้างอิงโครงจากเอกสาร "บริหารสวนฝรั่ง 3,000 ต้น" (8 สัปดาห์ · Gate · ERP · KPI) และปรับเป็นกาแฟโรบัสต้า · ฉบับร่างสำหรับบริหารโครงการ ยังไม่ใช่คู่มือเทคนิค · 21 พ.ย. 2569
+</footer>
+
+</div>
+</body>
+</html>

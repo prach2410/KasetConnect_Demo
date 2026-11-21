@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ลงทะเบียนเข้าร่วมโครงการปลูกกาแฟ ลำปาง · Kaset Connect</title>
+<meta name="description" content="เปิดรับเกษตรกรลำปางลงทะเบียนเข้าร่วมโครงการปลูกกาแฟโรบัสต้า ข้อมูลโครงการ การดำเนินงาน สิ่งที่จะได้รับ และวิธีลงทะเบียน">
+<style>
+  :root{
+    --ink:#2b2420; --muted:#6f655d; --line:#e4dccf; --bg:#faf7f2; --card:#fff;
+    --brand:#6b3f27; --brand-soft:#f1e6dc; --green:#3f6b3a; --green-soft:#e8f0e4;
+    --amber:#8a5314; --amber-soft:#fbefd9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Sarabun","Noto Sans Thai","Leelawadee UI","Tahoma",sans-serif;
+    font-size:18px;line-height:1.75}
+  .wrap{max-width:900px;margin:0 auto;padding:32px 20px 70px}
+  .hero{background:var(--brand);color:#fff;border-radius:18px;padding:28px 26px;margin-bottom:22px}
+  .hero .tag{display:inline-block;background:rgba(255,255,255,.18);padding:2px 14px;border-radius:99px;font-size:14px;margin-bottom:10px}
+  .hero h1{margin:0 0 8px;font-size:30px;line-height:1.35}
+  .hero p{margin:0 0 16px;font-size:18px;opacity:.95}
+  .cta{display:inline-block;background:#fff;color:var(--brand);font-weight:700;text-decoration:none;
+    padding:10px 26px;border-radius:99px}
+  .cta:focus-visible{outline:3px solid #f1d3b6;outline-offset:3px}
+  .draft{background:var(--amber-soft);color:var(--amber);border-radius:10px;padding:8px 14px;font-size:15px;margin-bottom:20px}
+  [role=tablist]{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;border-bottom:2px solid var(--line);padding-bottom:10px}
+  [role=tab]{font:inherit;font-size:17px;font-weight:600;border:1px solid var(--line);background:var(--card);
+    color:var(--brand);padding:8px 18px;border-radius:99px;cursor:pointer}
+  [role=tab][aria-selected=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+  [role=tab]:focus-visible{outline:3px solid #c9a27f;outline-offset:2px}
+  [role=tabpanel]{display:none}
+  [role=tabpanel].on{display:block}
+  h2{font-size:24px;color:var(--brand);margin:6px 0 10px}
+  h3{font-size:19px;margin:0 0 4px;color:var(--brand)}
+  p{margin:0 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+  .card p{margin:0}
+  .card ul,.notyet ul{margin:6px 0 0;padding-left:22px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+  .fact{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--brand);border-radius:12px;padding:12px 16px}
+  .fact small{display:block;color:var(--muted);font-size:14px}
+  .phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+  .phase{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--brand);border-radius:14px;padding:14px 16px}
+  .phase .when{font-size:14px;color:var(--muted)}
+  .phase h3{margin:0 0 6px}
+  .phase p{font-size:16px;margin:0 0 8px}
+  .phase .send{background:var(--green-soft);border-radius:8px;padding:6px 10px;font-size:15px}
+  .phase .send b{color:var(--green)}
+  .steps{list-style:none;padding:0;margin:12px 0}
+  .steps li{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+  .steps .no{flex:none;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;text-align:center;line-height:36px;font-weight:700}
+  .steps b{display:block}
+  .steps span{color:var(--muted);font-size:16px}
+  .benefit{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+  .benefit .card{border-top:5px solid var(--green);margin:0}
+  .notyet{background:var(--amber-soft);border:1px solid #ecd2a3;border-radius:14px;padding:16px 20px;margin-top:14px}
+  .notyet h3{color:var(--amber)}
+  .ok{background:var(--green-soft);border-radius:14px;padding:14px 18px;margin:12px 0}
+  .xx{background:#fff3b8;border-radius:4px;padding:0 4px;font-weight:600}
+  textarea{width:100%;min-height:200px;font:inherit;font-size:17px;line-height:1.7;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;color:var(--ink)}
+  button.copy{font:inherit;font-weight:600;background:var(--green);color:#fff;border:0;border-radius:99px;padding:8px 22px;cursor:pointer;margin-top:8px}
+  button.copy:focus-visible{outline:3px solid #9cc596;outline-offset:2px}
+  #copied{color:var(--green);margin-left:10px;font-size:16px}
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  button.cta{font:inherit;border:0;cursor:pointer;font-weight:700;font-size:18px}
+  .cta.dark{background:var(--brand);color:#fff}
+  .grid-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:6px 0 4px}
+  .grid-two .card{margin:0}
+  .small{font-size:15px;color:var(--muted);margin:12px 0}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .back{font:inherit;font-weight:600;background:none;border:0;color:var(--brand);cursor:pointer;padding:6px 0}
+  .back:focus-visible{outline:3px solid #c9a27f;outline-offset:2px}
+  .topbar a.cta{padding:8px 22px;font-size:17px}
+  @media print{
+    #detail[hidden]{display:block}
+    .topbar,#goDetail,#goDetail2{display:none}
+    body{background:#fff;font-size:15px}.wrap{padding:0}
+    [role=tablist],button.copy,a.cta,.draft{display:none}
+    [role=tabpanel]{display:block !important;margin-bottom:18px}
+    .card,.fact,.steps li,.notyet,.phase{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ลบแถบนี้ก่อนเผยแพร่จริง -->
+<div class="draft">ฉบับร่างสำหรับทีมตรวจ · ช่องไฮไลต์ <span class="xx">XX</span> คือข้อมูลที่ต้องเติม และต้องใส่ลิงก์ลงทะเบียนที่ปุ่ม "ลงทะเบียนเข้าร่วมโครงการ" (หน้ารายละเอียด)</div>
+
+<!-- ===== หน้า 1: ข้อมูลเบื้องต้น ===== -->
+<div id="intro">
+  <div class="hero">
+    <span class="tag">Kaset Connect · เปิดรับลงทะเบียน</span>
+    <h1>ร่วมปลูกกาแฟโรบัสต้า กับโครงการกาแฟลำปาง</h1>
+    <p>โครงการที่มีทีมคอยติดตาม ช่วยแก้ปัญหา และเก็บข้อมูลแปลงของพี่เป็นระบบ ตั้งแต่เริ่มปลูกจนถึงเก็บเกี่ยว</p>
+    <button class="cta" id="goDetail" type="button">สนใจ ดูรายละเอียด</button>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><small>ปลูกอะไร</small>กาแฟโรบัสต้า ใช้กล้าโคลนที่โครงการรับรอง</div>
+    <div class="fact"><small>ที่ไหน</small>จังหวัดลำปาง (อำเภอ <span class="xx">XX</span>)</div>
+    <div class="fact"><small>ระยะเวลา</small>ประมาณ 3 ปีกว่าจะเริ่มได้ผลผลิตแรก</div>
+    <div class="fact"><small>จำนวนที่รับ</small><span class="xx">XX</span> ราย · ปิดรับวันที่ <span class="xx">XX</span></div>
+  </div>
+
+  <div class="grid-two">
+    <div class="card">
+      <h3>เหมาะกับพี่ ถ้า</h3>
+      <ul>
+        <li>มีที่ดินในลำปาง หรือมีสวนกาแฟอยู่แล้ว</li>
+        <li>มีน้ำพอใช้ตลอดหน้าแล้ง</li>
+        <li>มีงบดูแลแปลงช่วง 3 ปีแรก</li>
+        <li>พร้อมส่งข้อมูลกลับตามกำหนด</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>โครงการช่วยอะไร</h3>
+      <ul>
+        <li>เจ้าหน้าที่ภาคสนามและผู้เชี่ยวชาญกาแฟ</li>
+        <li>แจ้งปัญหาด่วนได้ภายใน 24 ชั่วโมง</li>
+        <li>เก็บข้อมูลแปลงเป็นระบบ รู้ผลเทียบเป้าหมาย</li>
+        <li>ช่องทางส่งมอบผลผลิตตามเกรดที่ตกลง</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small">ทีมจะลงสำรวจแปลงก่อนรับเข้าโครงการทุกราย และโครงการไม่ใช่การรับประกันรายได้</p>
+  <p><button class="cta dark" id="goDetail2" type="button">สนใจ ดูรายละเอียดทั้งหมด</button></p>
+</div>
+
+<!-- ===== หน้า 2: รายละเอียดทั้งหมด ===== -->
+<div id="detail" hidden>
+<div class="topbar">
+  <button class="back" id="backBtn" type="button">← กลับหน้าแรก</button>
+  <a class="cta dark" href="#register-link-here">ลงทะเบียนเข้าร่วมโครงการ</a>
+</div>
+
+<div role="tablist" aria-label="หัวข้อ">
+  <button role="tab" id="t1" aria-controls="p1" aria-selected="true">ข้อมูลโครงการ</button>
+  <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">การดำเนินงาน</button>
+  <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">สิ่งที่จะได้รับ</button>
+  <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">วิธีลงทะเบียน</button>
+</div>
+
+<!-- TAB 1 -->
+<section role="tabpanel" id="p1" aria-labelledby="t1" class="on">
+  <h2>โครงการนี้คืออะไร</h2>
+  <p>โครงการปลูกกาแฟโรบัสต้าในจังหวัดลำปาง รับเกษตรกรเข้าร่วมเป็นลูกฟาร์มของโครงการ โดยทุกขั้นตอนตั้งแต่สำรวจแปลง ปลูก ดูแล จนเก็บเกี่ยว มีมาตรฐานการทำงานชัดเจน และมีทีมโครงการติดตามผลทุกแปลง เมื่อเกิดปัญหาก็เข้าช่วยได้ทันที</p>
+  <div class="facts">
+    <div class="fact"><small>ปลูกอะไร</small>กาแฟโรบัสต้า (Coffea canephora) ใช้กล้าโคลนที่โครงการรับรอง</div>
+    <div class="fact"><small>ที่ไหน</small>จังหวัดลำปาง (อำเภอ <span class="xx">XX</span>)</div>
+    <div class="fact"><small>ระยะเวลาโดยรวม</small>กาแฟเป็นไม้ยืนต้น ใช้เวลาประมาณ 3 ปีกว่าจะเริ่มได้ผลผลิตแรก</div>
+    <div class="fact"><small>จำนวนที่รับ</small>ลูกฟาร์ม <span class="xx">XX</span> ราย · ปิดรับวันที่ <span class="xx">XX</span></div>
+  </div>
+  <h2>เราคัดแปลงอย่างไร</h2>
+  <p>ทีมจะลงสำรวจแปลงก่อนรับเข้าโครงการทุกราย เพราะโรบัสต้าที่ลำปางต้องการน้ำและอากาศที่เหมาะสม ถ้าแปลงไหนยังไม่พร้อมจะแจ้งเหตุผลและบอกวิธีปรับให้ ไม่ให้พี่ลงทุนไปโดยเสี่ยงโดยไม่จำเป็น</p>
+  <div class="card">
+    <h3>ที่ทีมจะดูตอนสำรวจแปลง</h3>
+    <ul>
+      <li>มีน้ำพอใช้ตลอดหน้าแล้ง</li>
+      <li>อุณหภูมิต่ำสุดช่วงหนาวไม่จัดเกินไป และไม่ใช่แอ่งที่อากาศเย็นไหลลง</li>
+      <li>ดินระบายน้ำได้ดี ไม่แช่ขัง</li>
+      <li>มีแรงงานเพียงพอ และมีงบลงทุนสำหรับ 3 ปีแรกที่ยังไม่มีรายได้จากกาแฟ</li>
+      <li>พี่พร้อมทำตามมาตรฐานของโครงการและส่งข้อมูลกลับตามกำหนด</li>
+    </ul>
+  </div>
+  <div class="ok"><b>มีสวนกาแฟอยู่แล้วก็สมัครได้:</b> ถ้าพี่มีต้นกาแฟอยู่แล้ว ทีมจะข้ามขั้นปลูก และเริ่มจากสำรวจสภาพต้นเพื่อเข้าสู่ขั้นดูแลหรือเก็บเกี่ยวตามอายุต้น</div>
+</section>
+
+<!-- TAB 2 -->
+<section role="tabpanel" id="p2" aria-labelledby="t2">
+  <h2>โครงการทำงานอย่างไร</h2>
+  <p>แบ่งเป็น 4 เฟส จบแต่ละเฟสมีจุดตรวจ (Gate) ถ้าผลไม่ถึงเกณฑ์จะหยุดแก้ไขก่อนไปต่อ ไม่ใช่ทำครบเวลาแล้วไปต่อโดยอัตโนมัติ</p>
+  <div class="phases">
+    <div class="phase">
+      <span class="when">สัปดาห์ที่ 1–2</span>
+      <h3>0 · สำรวจและรับเข้า</h3>
+      <p>ทีมลงดูแปลง ดิน น้ำ แรงงาน แล้วตัดสินใจรับเข้าโครงการ</p>
+      <div class="send"><b>พี่ส่ง:</b> ข้อมูลแปลง พิกัด รูปถ่าย</div>
+    </div>
+    <div class="phase">
+      <span class="when">เดือนที่ 1–6 · ต้นฤดูฝน</span>
+      <h3>1 · เตรียมแปลงและปลูก</h3>
+      <p>เตรียมดิน ไม้ร่มเงา ระบบน้ำ รับกล้า ปลูก และปลูกซ่อม</p>
+      <div class="send"><b>พี่ส่ง:</b> ใบรับกล้า จำนวนที่ปลูก จำนวนต้นรอด</div>
+    </div>
+    <div class="phase">
+      <span class="when">ปีที่ 1–3</span>
+      <h3>2 · ดูแลบำรุงรักษา</h3>
+      <p>น้ำ ปุ๋ย กำจัดวัชพืช ตัดแต่งทรงต้น ป้องกันโรคแมลง</p>
+      <div class="send"><b>พี่ส่ง:</b> บันทึกงานประจำสัปดาห์ รูปต้นรายเดือน</div>
+    </div>
+    <div class="phase">
+      <span class="when">ปีที่ 3–4 เป็นต้นไป</span>
+      <h3>3 · เก็บเกี่ยวและแปรรูป</h3>
+      <p>เก็บผลสุก แปรรูปเบื้องต้น คัดเกรด ส่งมอบ</p>
+      <div class="send"><b>พี่ส่ง:</b> น้ำหนักผลสด วิธีแปรรูป ความชื้น น้ำหนักสุทธิ</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>การส่งข้อมูลทำให้ง่าย</h3>
+    <p>แต่ละครั้งส่งแค่ 5 อย่าง คือ รหัสแปลง วันที่ทำงาน สิ่งที่ทำหรือปัญหาที่พบ ปริมาณ (เช่น จำนวนคน วัสดุ น้ำหนัก) และรูปอย่างน้อย 1 รูป ส่งผ่าน <span class="xx">XX</span> (เช่น กลุ่ม LINE หรือแอป)</p>
+  </div>
+  <div class="card">
+    <h3>ติดตามผลอย่างไร</h3>
+    <p>ทีมโครงการดูผลทุกสัปดาห์ เจ้าหน้าที่ภาคสนามเยี่ยมแปลงตามรอบ และประเมินสุขภาพต้นทุกไตรมาส ถ้าไม่ได้รับข้อมูลตามกำหนด เจ้าหน้าที่จะติดต่อพี่ภายใน 2 วันทำการเพื่อช่วยดูว่าติดขัดตรงไหน</p>
+  </div>
+</section>
+
+<!-- TAB 3 -->
+<section role="tabpanel" id="p3" aria-labelledby="t3">
+  <h2>สิ่งที่พี่จะได้รับ</h2>
+  <div class="benefit">
+    <div class="card"><h3>เจ้าหน้าที่ภาคสนามประจำ</h3><p>เยี่ยมแปลงตามรอบ ให้คำแนะนำ และรับแจ้งปัญหา ดูแลลูกฟาร์มกลุ่มละไม่เกิน <span class="xx">XX</span> แปลง</p></div>
+    <div class="card"><h3>ผู้เชี่ยวชาญกาแฟและโรคแมลง</h3><p>ช่วยวินิจฉัยปัญหายาก และปรับวิธีทำงานให้เหมาะกับแปลงของพี่</p></div>
+    <div class="card"><h3>แจ้งปัญหาได้ทันที</h3><p>เหตุด่วน เช่น ต้นตายเป็นหย่อม โรคแมลงระบาด ระบบน้ำเสีย แจ้งภายใน 24 ชั่วโมง ทีมลงพื้นที่ภายใน <span class="xx">XX</span> ชั่วโมง</p></div>
+    <div class="card"><h3>มาตรฐานการทำงานชัดเจน</h3><p>มีขั้นตอนการให้น้ำ ใส่ปุ๋ย ตัดแต่ง ป้องกันโรคแมลง เก็บเกี่ยว และคัดเกรด ให้ทำตามได้ทีละขั้น</p></div>
+    <div class="card"><h3>รู้ผลแปลงของตัวเอง</h3><p>เห็นผลเทียบกับเป้าหมายทุกช่วง ทั้งต้นรอด สุขภาพต้น ผลผลิต ต้นทุนต่อกิโลกรัม และกำไรจากการดำเนินงาน</p></div>
+    <div class="card"><h3>ช่องทางส่งมอบผลผลิต</h3><p>ส่งมอบให้ผู้รับซื้อ <span class="xx">XX</span> ตามเกรดและเงื่อนไขที่ตกลงไว้ พร้อมใบส่งมอบที่บันทึกล็อตและน้ำหนักชัดเจน</p></div>
+  </div>
+  <div class="notyet">
+    <h3>สิ่งที่เราขอจากลูกฟาร์ม</h3>
+    <ul>
+      <li>ทำงานตามขั้นตอนของโครงการ และใช้สารป้องกันโรคแมลงตามมาตรฐานผู้รับซื้อ</li>
+      <li>ส่งข้อมูลตามกำหนด ครบ 5 อย่างทุกครั้ง</li>
+      <li>แจ้งปัญหาทันทีเมื่อพบ ไม่ปล่อยให้ลุกลาม</li>
+      <li>ส่งมอบผลผลิตตามข้อตกลงของโครงการ</li>
+    </ul>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h3>ควรรู้ก่อนสมัคร</h3>
+    <p>กาแฟใช้เวลาประมาณ 3 ปีกว่าจะเริ่มได้ผลผลิต ช่วงนั้นพี่ต้องมีงบดูแลแปลงเองก่อน ผลผลิตและรายได้ขึ้นกับสภาพแปลง สภาพอากาศ และการดูแล โครงการช่วยลดความเสี่ยงด้วยการตรวจแปลงก่อนรับ และตรวจเป็นระยะ แต่ไม่ใช่การรับประกันรายได้</p>
+  </div>
+</section>
+
+<!-- TAB 4 -->
+<section role="tabpanel" id="p4" aria-labelledby="t4">
+  <h2>ลงทะเบียนอย่างไร</h2>
+  <ol class="steps">
+    <li><span class="no">1</span><div><b>ลงทะเบียน</b><span>กรอกข้อมูลพื้นฐานและเลือกว่าจะส่งให้ทีมทางไหน</span></div></li>
+    <li><span class="no">2</span><div><b>ทีมติดต่อกลับ</b><span>ภายใน <span class="xx">XX</span> วันทำการ เพื่อนัดวันลงดูแปลง</span></div></li>
+    <li><span class="no">3</span><div><b>สำรวจแปลง</b><span>ตรวจที่ดิน ดิน น้ำ แรงงาน และอุณหภูมิหน้าหนาวของพื้นที่ ใช้เวลา 1–2 สัปดาห์</span></div></li>
+    <li><span class="no">4</span><div><b>แจ้งผลการพิจารณา</b><span>รับเข้าโครงการ ปรับแปลงก่อน หรือยังไม่เหมาะ พร้อมเหตุผลทุกกรณี</span></div></li>
+    <li><span class="no">5</span><div><b>ตกลงเงื่อนไขและเริ่มโครงการ</b><span>เซ็นข้อตกลง รับรหัสแปลง แล้วเริ่มเฟสเตรียมแปลงและปลูก</span></div></li>
+  </ol>
+  <div class="card">
+    <h3>เตรียมข้อมูลเหล่านี้ไว้</h3>
+    <ul>
+      <li>ชื่อ เบอร์โทร และที่อยู่แปลง (หรือพิกัด)</li>
+      <li>ขนาดพื้นที่ที่จะเข้าร่วม (ไร่) และเอกสารสิทธิ์ที่ดิน</li>
+      <li>แหล่งน้ำที่ใช้ และจำนวนแรงงานที่มี</li>
+      <li>รูปถ่ายแปลง 2–3 รูป</li>
+      <li>ถ้ามีต้นกาแฟอยู่แล้ว บอกอายุและจำนวนต้นโดยประมาณ</li>
+    </ul>
+  </div>
+  <div class="facts">
+    <div class="fact"><small>ลิงก์ลงทะเบียน</small><span class="xx">XX</span></div>
+    <div class="fact"><small>ติดต่อสอบถาม</small>คุณ <span class="xx">XX</span> โทร <span class="xx">XX</span> · LINE <span class="xx">XX</span></div>
+  </div>
+  <div class="card">
+    <h3>ข้อความสั้นสำหรับส่งใน LINE หรือกลุ่มหมู่บ้าน</h3>
+    <textarea id="msg" aria-label="ข้อความสำหรับคัดลอก">สวัสดีครับ พี่น้องเกษตรกรลำปาง
+
+โครงการปลูกกาแฟโรบัสต้า ลำปาง เปิดรับลงทะเบียนเกษตรกรเข้าร่วมแล้ว
+
+โครงการมีเจ้าหน้าที่ภาคสนามเยี่ยมแปลง มีผู้เชี่ยวชาญช่วยแก้ปัญหา และเก็บข้อมูลแปลงเป็นระบบตั้งแต่ปลูกจนเก็บเกี่ยว ทีมจะลงดูแปลงก่อนรับเข้าโครงการทุกราย และกาแฟใช้เวลาประมาณ 3 ปีกว่าจะเริ่มได้ผลผลิต
+
+ลงทะเบียนได้ที่ XX ภายในวันที่ XX
+สอบถามได้ที่ คุณ XX โทร XX หรือ LINE XX</textarea>
+    <button class="copy" id="copyBtn" type="button">คัดลอกข้อความ</button><span id="copied" role="status"></span>
+  </div>
+  <p style="margin-top:14px"><a class="cta" style="background:var(--brand);color:#fff" href="#register-link-here">ลงทะเบียนเข้าร่วมโครงการ</a></p>
+</section>
+
+</div><!-- /detail -->
+
+<footer>
+  ข้อมูลสรุปเบื้องต้นสำหรับเกษตรกร รายละเอียดสิทธิและหน้าที่เป็นไปตามข้อตกลงโครงการที่ลงนาม · ฉบับร่าง 21 พ.ย. 2569
+</footer>
+
+</div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function show(t,focus){
+    tabs.forEach(function(x){
+      var on=x===t;
+      x.setAttribute('aria-selected',on);
+      x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',on);
+    });
+    if(focus)t.focus();
+    try{history.replaceState(null,'','#'+t.getAttribute('aria-controls'));}catch(e){}
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t,false)});
+    t.addEventListener('keydown',function(e){
+      var n=null;
+      if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];
+      if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+      if(e.key==='Home')n=tabs[0];
+      if(e.key==='End')n=tabs[tabs.length-1];
+      if(n){e.preventDefault();show(n,true);}
+    });
+  });
+  var intro=document.getElementById('intro'),detail=document.getElementById('detail');
+  function openDetail(t){
+    intro.hidden=true;detail.hidden=false;
+    show(t||tabs[0],false);
+    window.scrollTo(0,0);
+  }
+  function openIntro(){
+    detail.hidden=true;intro.hidden=false;
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+    window.scrollTo(0,0);
+  }
+  document.getElementById('goDetail').addEventListener('click',function(){openDetail()});
+  document.getElementById('goDetail2').addEventListener('click',function(){openDetail()});
+  document.getElementById('backBtn').addEventListener('click',openIntro);
+  var h=(location.hash||'').slice(1);
+  tabs.forEach(function(t){if(t.getAttribute('aria-controls')===h)openDetail(t);});
+
+  var btn=document.getElementById('copyBtn'),box=document.getElementById('msg'),note=document.getElementById('copied');
+  btn.addEventListener('click',function(){
+    function done(ok){note.textContent=ok?'คัดลอกแล้ว':'คัดลอกไม่สำเร็จ ลองเลือกข้อความแล้วกด Ctrl+C';setTimeout(function(){note.textContent=''},3000);}
+    box.select();
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(box.value).then(function(){done(true)},function(){var ok=false;try{ok=document.execCommand('copy')}catch(e){}done(ok)});
+    }else{var ok=false;try{ok=document.execCommand('copy')}catch(e){}done(ok);}
+  });
+})();
+</script>
+</body>
+</html>
