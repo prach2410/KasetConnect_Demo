@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FarmERP Lite — Roadmap to GAP (ต้นแบบ · ข้อมูลสังเคราะห์)</title>
+<style>
+:root{--bg:#f5f2e8;--card:#fff;--ink:#1f2a1f;--mut:#5a665a;--pri:#2b6a38;--pri2:#e3f0e5;--warn:#7a4300;--warnbg:#fff3dc;--line:#d7d2c2;--info:#e8eef7;--r:14px}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:#dcd8c8;color:var(--ink);font-family:"Noto Sans Thai","Sarabun","Leelawadee UI","Tahoma",system-ui,sans-serif;line-height:1.5}
+#app{max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:84px}
+.proto{background:#33302a;color:#fff;font-size:.78rem;padding:6px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.proto b{background:#ffd54a;color:#33302a;border-radius:6px;padding:1px 7px}
+header.top{padding:12px 16px 4px}
+header.top h1{font-size:1.15rem;margin:0}
+header.top small{color:var(--mut)}
+details.demo{margin:6px 16px;background:var(--info);border-radius:10px;padding:6px 10px;font-size:.82rem}
+details.demo summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+main{padding:8px 16px}
+h2{font-size:1.05rem;margin:18px 0 6px}
+h3{font-size:.95rem;margin:12px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:8px 0}
+.zone1{border-color:#e2b867;background:var(--warnbg)}
+.zone1 h2{color:var(--warn)}
+.mut{color:var(--mut);font-size:.85rem}
+.chip{display:inline-block;font-size:.76rem;border-radius:20px;padding:1px 9px;background:var(--pri2);color:#1d4a27;margin:2px 4px 2px 0;border:1px solid #bfd8c4}
+.chip.w{background:var(--warnbg);color:var(--warn);border-color:#e2b867}
+.chip.g{background:#eee;color:#444;border-color:#ccc}
+button{font:inherit;min-height:46px;border-radius:12px;border:2px solid var(--pri);background:#fff;color:var(--pri);padding:8px 14px;cursor:pointer}
+button.p{background:var(--pri);color:#fff;font-weight:600}
+button.big{width:100%;min-height:54px;font-size:1.05rem}
+.stack{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+button .sub{font-size:.8rem;font-weight:400;opacity:.85}
+button.x{float:right;min-height:40px;font-size:.9rem;padding:4px 12px}
+.fld{display:block;margin:8px 0;font-weight:600;font-size:.92rem}
+.fld input,.fld textarea{display:block;width:100%;margin-top:4px;font:inherit;padding:10px;border:2px solid var(--line);border-radius:10px;min-height:44px}
+button[aria-pressed=true]{background:var(--pri2);border-color:var(--pri);font-weight:600}
+button[disabled]{opacity:.5;cursor:not-allowed}
+button.s{min-height:40px;font-size:.88rem;padding:5px 11px}
+button.l{border-color:transparent;background:none;text-decoration:underline;color:var(--pri);min-height:40px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1a5fd0;outline-offset:2px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.task{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;margin:6px 0;padding:10px 12px}
+.task:hover{border-color:var(--pri)}
+.task .t{font-weight:600}
+nav.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:5}
+nav.bottom button{flex:1;border:none;border-radius:0;min-height:64px;color:var(--mut);font-size:.95rem}
+nav.bottom button[aria-current="page"]{color:var(--pri);font-weight:700;background:var(--pri2)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt[aria-pressed="true"]{background:var(--pri2);border-width:3px}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;min-height:44px}
+label.ck input{width:24px;height:24px;margin-top:2px}
+input[type=text],textarea,select{font:inherit;width:100%;padding:9px;border:2px solid #9aa59a;border-radius:10px;background:#fff}
+#sheetwrap{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:none}
+#sheetwrap.on{display:flex;align-items:flex-end;justify-content:center}
+#sheet{background:var(--bg);width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);max-width:440px;width:calc(100% - 28px);background:#1f2a1f;color:#fff;padding:10px 14px;border-radius:12px;z-index:20;display:none;font-size:.9rem}
+#toast.on{display:block}
+.layer{display:grid;grid-template-columns:1fr;gap:2px;font-size:.82rem;background:#f1f1f1;border-radius:8px;padding:6px 9px;margin-top:6px}
+.sim{border:2px dashed #999;border-radius:10px;padding:6px 10px;display:inline-block;margin:3px 4px 3px 0;font-size:.85rem;background:#fafafa}
+.prog{height:6px;background:#ddd;border-radius:6px;margin:6px 0 12px}
+.prog i{display:block;height:100%;background:var(--pri);border-radius:6px}
+@media(min-width:520px){#app{box-shadow:0 0 18px rgba(0,0,0,.25)}}
+@media(prefers-reduced-motion:no-preference){#sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}}
+.ref{color:#7a4300;font-size:.72rem;background:#fff3dc;border-radius:6px;padding:0 5px;font-weight:400}
+.wel{text-align:center;padding:8px 0}
+.wel svg{width:100%;max-width:340px;height:auto;border-radius:16px;background:#eaf3e3;border:1px solid var(--line)}
+.wel h2{font-size:1.35rem;margin:14px 0 4px}
+.wel p{margin:6px 6px 14px;font-size:1.02rem}
+.dots{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.dots i{width:12px;height:12px;border-radius:50%;background:#c9cfc2;display:block}
+.dots i.on{background:var(--pri);width:30px;border-radius:8px}
+.navrow{display:flex;gap:10px;margin-top:6px}
+.navrow button{flex:1}
+@media(max-width:340px){html{font-size:17px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheetwrap" aria-hidden="true"><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheettitle" tabindex="-1"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ต้นแบบเชิงแนวคิด v0.2 — ข้อมูลสังเคราะห์ทั้งหมด ไม่มี network / backend / persistence / การยืนยันตัวตนจริง
+   status ของงานใช้สาธิตการโต้ตอบเท่านั้น ไม่ใช่การออกแบบ Task State Machine
+   รหัสอ้างอิง (DT/AQ/RP/R-P-D-C-N) เก็บไว้ภายในเพื่อ traceability และแสดงเฉพาะเมื่อเปิดในเครื่องมือเดโม */
+var $=function(s){return document.querySelector(s)};
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+var TASKS={
+ 'DT-001':{t:'ลงทะเบียนแปลงของฉัน',what:'ใส่ชื่อแปลง พืช และที่ตั้งคร่าว ๆ',why:'บันทึกอื่นจะผูกกับแปลงนี้ให้เอง ไม่ต้องกรอกซ้ำ',rec:['R'],fields:[['ชื่อแปลง','แปลง ก (ตัวอย่าง)'],['พืช','กาแฟ (ตัวอย่าง)']],ph:'RP0',sig:'พัฒนา',next:'หลังจากนี้ ระบบจะเติมแปลงนี้ให้ในบันทึกอื่นเอง'},
+ 'DT-010':{t:'ตรวจที่เก็บสารเคมีเกษตร',what:'ดูที่เก็บสารตามรายการด้านล่าง',why:'เก็บเป็นระเบียบแล้วหยิบผิดหรือหกรั่วยากขึ้น ปลอดภัยต่อคนและผลผลิต',rec:['C','P'],check:['ปิดฝาแน่น','แยกเป็นสัดส่วน','มิดชิด/ล็อกได้','ไม่วางของเหลวไว้เหนือของผง','มีป้ายคำแนะนำเมื่อเกิดอุบัติเหตุ'],ph:'RP1',sig:'ความปลอดภัย',safety:true,needs:'AQ-05',sib:'DT-014',next:'ถ้าพบอะไรต้องแก้ จดเป็นเรื่องที่ควรติดตามไว้ได้ เราจะแสดงให้เห็นในหน้า "วันนี้" ตอนที่เกี่ยวข้อง'},
+ 'DT-014':{t:'ตรวจเครื่องมือ อุปกรณ์ และที่เก็บ',what:'ดูว่าเครื่องมือพอใช้ เก็บเป็นสัดส่วน และแยกจากสารเคมี/ปุ๋ย',why:'เครื่องมือพร้อมใช้และไม่ปะปนกับสาร',rec:['C','P'],check:['เครื่องมือพอใช้','เก็บเป็นสัดส่วน','แยกจากสารเคมี/ปุ๋ย'],ph:'RP1',sig:'พัฒนา',sib:'DT-010',next:'ตรวจซ้ำตามรอบที่สะดวก'},
+ 'DT-011':{t:'ทำบัญชีรายชื่อสารที่มี',what:'จดรายชื่อสารที่มีที่ฟาร์ม หรือใช้บัญชีเดิมที่มีอยู่',why:'รู้ว่ามีอะไรอยู่ หยิบใช้ได้ถูกตัว',rec:['R','C'],check:['มีรายชื่อสารครบตามที่เก็บอยู่','ไม่มีสารหมดอายุปะปน'],fields:[['รายการสาร','สาร ก, สาร ข (ตัวอย่าง)']],ph:'RP1',sig:'ความปลอดภัย',safety:true,needs:'AQ-05',doc:'d1',info:true,next:'เพิ่มรายการเมื่อซื้อหรือเลิกใช้สาร'},
+ 'DT-008':{t:'ทบทวนน้ำที่ใช้ในฟาร์ม',what:'ดูว่าแหล่งน้ำมีความเสี่ยงหรือไม่ และมีผลตรวจเดิมหรือยัง',why:'รู้ว่าน้ำที่ใช้เหมาะกับการผลิตแค่ไหน',rec:['D','R','P'],fields:[['ข้อสังเกตเกี่ยวกับแหล่งน้ำ','(ตัวอย่าง)']],ph:'RP1',sig:'ติดตาม',doc:'d3',info:true,next:'ถ้ายังไม่แน่ใจ ขอความช่วยเหลือหรือจดไว้ถามผู้รู้ได้'},
+ 'DT-024':{t:'จดการใช้สารเคมีเกษตร',what:'จดชนิดสาร วันที่ และข้อมูลที่ฉลากให้จดไว้',why:'ย้อนดูได้ว่าใช้อะไรเมื่อไร ก่อนตัดสินใจเก็บเกี่ยวหรือขาย',rec:['R','C'],check:['อ่านฉลากก่อนใช้','ล้างอุปกรณ์หลังใช้'],fields:[['ชนิดสาร','สาร ก (ตัวอย่าง)'],['วันที่','วันนี้']],ph:'RP2',sig:'ผูกกับช่วงเวลา',safety:true,needs:'AQ-05',doc:'d4',next:'ใช้บันทึกนี้ประกอบเมื่อถึงงานเก็บเกี่ยว ระบบไม่คำนวณระยะปลอดภัยให้'},
+ 'DT-027':{t:'จดการเก็บเกี่ยว',what:'จดวัน แปลง และปริมาณที่เก็บ',why:'รู้ว่าผลผลิตมาจากแปลงไหน เมื่อไร',rec:['R'],fields:[['แปลง','แปลง ก (ตัวอย่าง)'],['ปริมาณ','ประมาณ 1 ตัน (ตัวอย่าง)']],ph:'RP2',sig:'ผูกกับช่วงเวลา',doc:'d2',next:'ปริมาณนี้จะถูกเสนอให้ตอนจดการขาย'},
+ 'DT-028':{t:'ดูความสะอาดตอนเก็บเกี่ยวและคัดแยก',what:'ติ๊กรายการที่ทำระหว่างเก็บเกี่ยว',why:'ผลผลิตสะอาดและไม่ปะปนกัน',rec:['C','P'],check:['ภาชนะสะอาด','คัดแยกของเสียออก','ล้างมือก่อนเก็บ'],ph:'RP2',sig:'ผูกกับช่วงเวลา',next:'ทำซ้ำทุกครั้งที่เก็บเกี่ยว'},
+ 'DT-031':{t:'จดการขายผลผลิต',what:'จดผู้รับซื้อ ปริมาณ และวันที่',why:'ย้อนดูได้ว่าผลผลิตไปที่ไหน',rec:['R'],fields:[['ผู้รับซื้อ','ผู้รับซื้อ ก (ตัวอย่าง)'],['ปริมาณ','ประมาณ 1 ตัน (ตัวอย่าง)']],ph:'RP2',sig:'ผูกกับช่วงเวลา',next:'ครั้งหน้าเราจะเสนอข้อมูลเดิมให้'},
+ 'DT-038':{t:'ดูข้อกำหนดของผู้รับซื้อ',what:'ดูว่าผู้รับซื้อต้องการอะไรเพิ่มเติม',why:'ผลิตได้ตรงกับที่ผู้รับซื้อต้องการ',rec:['R','D','N'],fields:[['ข้อกำหนดที่ทราบ','(ตัวอย่าง)']],ph:'RP2',sig:'ติดตาม',info:true,next:'ดูอีกครั้งเมื่อข้อกำหนดเปลี่ยน'}
+};
+var VERB={R:'จดข้อมูลสั้น ๆ',P:'ถ่ายรูป',D:'แนบเอกสาร',C:'ติ๊กรายการที่ตรวจ',N:'เขียนหมายเหตุ'};
+var VB={R:'จดข้อมูล',P:'รูป',D:'เอกสาร',C:'ติ๊กตรวจ',N:'หมายเหตุ'};
+var DOCS={
+ d1:{n:'บัญชีรายชื่อสารที่มี (เอกสารเดิม · ตัวอย่าง)',tk:'DT-011'},
+ d2:{n:'สมุดบันทึกการเก็บเกี่ยวเดิม (ตัวอย่าง)',tk:'DT-027'},
+ d3:{n:'ผลตรวจน้ำเดิม (ตัวอย่าง ไม่ระบุวันที่)',tk:'DT-008'},
+ d4:{n:'สมุดบันทึกการใช้สารเดิม (ตัวอย่าง)',tk:'DT-024'}};
+var CTX={none:'ยังไม่ได้รับ GAP',has:'ได้รับ GAP แล้ว',renew:'กำลังเตรียมต่ออายุ',unk:'ยังไม่แน่ใจ / ขอบอกทีหลัง'};
+var FOCUS={
+ none:'เตรียมขอ GAP ครั้งแรก — เริ่มจากทำความรู้จักฟาร์ม แล้วจัดพื้นฐานความปลอดภัยทีละอย่าง',
+ has:'ดูแลสิ่งที่ทำอยู่ให้ต่อเนื่อง — ใช้บันทึกและเอกสารเดิมต่อ ไม่ต้องเริ่มใหม่ทั้งหมด',
+ renew:'เตรียมต่ออายุ — ทบทวนบันทึกและเอกสารที่มีอยู่ แล้วทำงานประจำวันต่อ (ต้นแบบนี้ยังไม่มีกำหนดเวลาหรือเงื่อนไขการต่ออายุ เพราะยังไม่ได้ตรวจสอบ)',
+ unk:'ยังไม่แน่ใจ — เริ่มจากงานพื้นฐานก่อน บอกเพิ่มได้เมื่อพร้อม'};
+var SCN={
+ A:{n:'A · เพิ่งเริ่มกับ GAP',d:'ทำความรู้จักฟาร์ม รับเส้นทาง ทำงานหนึ่งอย่าง และจดบันทึก',p:'คุณสมชาย (ตัวอย่าง)',ctx:'none',docs:[],aq05:null,
+   tasks:{'DT-001':2,'DT-010':3,'DT-014':3},safety:[],issues:[]},
+ B:{n:'B · ได้รับ GAP แล้ว',d:'ใช้บันทึกเดิมต่อ ทำงานประจำวัน ไม่ต้องเริ่มใหม่',p:'คุณมาลี (ตัวอย่าง)',ctx:'has',docs:['d1','d2','d3'],aq05:'มี',
+   tasks:{'DT-027':2,'DT-028':2,'DT-031':2,'DT-011':3},
+   safety:[{id:'s1',k:'harvest',st:'open',tk:['DT-027','DT-031'],tx:'ในบันทึกของคุณมีการพ่นสารเมื่อไม่นานมานี้ (ข้อมูลตัวอย่าง) วันนี้มีงานเก็บเกี่ยว ลองดูฉลากของสารนั้นเรื่องระยะเว้นก่อนเก็บเกี่ยว ระบบไม่ได้คำนวณให้ และบอกไม่ได้ว่าเก็บได้หรือยัง'}],issues:[]},
+ C:{n:'C · กำลังเตรียมต่ออายุ',d:'ทบทวนข้อมูลเดิม ดูเรื่องที่ควรติดตาม แล้วทำงานต่อ',p:'คุณสมศักดิ์ (ตัวอย่าง)',ctx:'renew',docs:['d1','d2','d3','d4'],aq05:'มี',
+   tasks:{'DT-024':2,'DT-031':2,'DT-010':3,'DT-008':3,'DT-011':3,'DT-038':3},
+   safety:[{id:'s2',k:'storage',st:'open',tk:['DT-010'],tx:'ที่เก็บสาร: ก่อนหน้านี้คุณจดไว้ว่า "ป้ายคำแนะนำเมื่อเกิดอุบัติเหตุยังไม่ครบ" (ข้อมูลตัวอย่าง) ยังไม่มีบันทึกว่าจัดการแล้ว'}],
+   issues:[{id:'i1',tk:'DT-008',tx:'ผลตรวจน้ำเดิม: คุณจดไว้ว่า "ไม่แน่ใจว่าเป็นฉบับล่าสุดหรือไม่" (ข้อมูลตัวอย่าง)',st:'open'}]}
+};
+var PHN={RP0:'เริ่มต้น',RP1:'พื้นฐานความปลอดภัย',RP2:'ทำตามรอบการผลิต',RP3:'ทบทวนและรับมือเหตุผิดปกติ'};
+
+/* F-02: ข้อเสนอปรับกิจกรรมตามบริบท GAP — ใช้ Task เดิม ไม่ใช่ Task Engine เกษตรกรเลือกรับหรือไม่รับเอง */
+function adjFor(ctx){
+ var def={
+  renew:{tx:'เพราะตอนนี้คุณกำลังเตรียมต่ออายุ ลองทบทวนผลตรวจน้ำที่มีอยู่และข้อกำหนดของผู้รับซื้อ',add:['DT-008','DT-038'],defer:[]},
+  has:{tx:'เพราะฟาร์มคุณได้รับ GAP แล้ว ลองใช้บัญชีรายชื่อสารที่มีอยู่ต่อ และเก็บงานลงทะเบียนแปลงไว้ก่อนถ้าข้อมูลแปลงครบแล้ว',add:['DT-011'],defer:['DT-001']},
+  none:{tx:'เพราะยังไม่ได้รับ GAP ลองเริ่มจากลงทะเบียนแปลงและตรวจที่เก็บสาร',add:['DT-001','DT-010'],defer:[]}}[ctx];
+ if(!def)return null;
+ var add=def.add.filter(function(i){return !S.tasks[i]});
+ var dfr=def.defer.filter(function(i){return S.tasks[i]&&S.tasks[i].st==='open'&&!hasSupport(i)});
+ if(!add.length&&!dfr.length)return null;
+ return {id:'adj',tx:def.tx,add:add,defer:dfr,names:add.concat(dfr).map(function(i){return TASKS[i].t})};
+}
+
+var S;
+function init(){S={step:'pick',scn:null,tab:'today',day:1,ctx:null,aq01:null,aq22:null,aq05:null,docs:[],project:true,started:false,review:false,welSeen:false,wel:null,showIds:false,demoOpen:false,
+ tasks:{},ev:[],safety:[],issues:[],notes:[],help:[],props:[],sheet:null,tmp:null,ret:false,sec:false,foldOpen:false};
+ $('#sheetwrap').classList.remove('on');$('#toast').classList.remove('on');render();}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},5000)}
+function tk(id){return S.tasks[id]}
+function R(id){return S.showIds?' <span class="ref">['+id+']</span>':''}
+function hasSupport(id){return S.ev.some(function(e){return e.rec&&e.tasks.indexOf(id)>=0})}
+function tv(types){return types.map(function(t){return VB[t]+(S.showIds?'('+t+')':'')}).join(' · ')}
+
+function render(){
+ var h='<div class="proto"><b>ต้นแบบ</b><span>เพื่อทบทวนแนวคิด · ข้อมูลตัวอย่าง · ไม่ใช่ระบบจริง · ไม่ส่งข้อมูลออกนอกอุปกรณ์</span></div>';
+ if(S.step==='pick')h+=vPick();
+ else if(S.step==='wel')h+=vWel();
+ else if(S.step!=='app')h+=vFU();
+ else h+=vApp();
+ $('#app').innerHTML=h;
+}
+function notes(){return '<div class="card mut"><b>หมายเหตุเกี่ยวกับต้นแบบ</b><ul><li>ไม่มี backend ไม่เรียก API หรือ AI ไม่เก็บข้อมูลถาวร ปิดหน้าแล้วข้อมูลหาย</li><li>รูป เอกสาร และการขอความช่วยเหลือเป็นการจำลอง</li><li>ถ้อยคำด้านความปลอดภัยและ "ทำแล้วดีอย่างไร" เป็นร่าง ยังไม่ผ่านผู้เชี่ยวชาญ ไม่ใช่คำแนะนำเกษตรกรรม</li><li>ไม่มีคะแนน เปอร์เซ็นต์ หรือการทำนายผลการรับรอง ไม่มีวันหมดอายุหรือเงื่อนไขการต่ออายุ</li><li>ทำแล้ว ≠ บันทึกแล้ว ≠ ผ่านการตรวจ</li><li>ยังไม่ได้ทดสอบกับเกษตรกรจริง</li></ul></div>'}
+function vPick(){
+ var h='<header class="top"><h1>FarmERP Lite</h1><small>Roadmap to GAP · ต้นแบบเพื่อทบทวนแนวคิด</small></header><main>';
+ h+='<div class="card"><b>เลือกเกษตรกรตัวอย่าง</b><p class="mut">ทุกคนเริ่มจากการทำความรู้จักฟาร์ม เพราะเรายังไม่รู้จักฟาร์มของคุณ รวมถึงคนที่ได้รับ GAP แล้ว ข้อมูลทั้งหมดเป็นข้อมูลตัวอย่าง</p>';
+ ['A','B','C'].forEach(function(k){h+='<button class="opt" data-act="pick" data-k="'+k+'"><b>'+esc(SCN[k].n)+'</b><br><span class="mut">'+esc(SCN[k].d)+'</span></button>'});
+ return h+'</div>'+notes()+'</main>';
+}
+var WEL=[
+ {h:'ค่อย ๆ พัฒนาฟาร์มไปด้วยกัน',kicker:'Roadmap to GAP',p:'ไม่ว่าคุณกำลังเตรียมขอ GAP ได้รับ GAP แล้ว หรือกำลังเตรียมต่ออายุ เราจะช่วยให้การดูแลและพัฒนาฟาร์มเป็นเรื่องง่ายขึ้น',btn:'ถัดไป',
+  svg:'<svg viewBox="0 0 300 170" role="img" aria-label="ภาพประกอบ: ดวงอาทิตย์เหนือแปลงปลูกที่มีต้นกล้า"><rect width="300" height="170" fill="#e6f2f7"/><circle cx="238" cy="42" r="22" fill="#ffd54a"/><path d="M0 110 Q80 70 160 100 T300 90 V170 H0Z" fill="#9ccc7a"/><path d="M0 135 Q90 105 170 128 T300 118 V170 H0Z" fill="#6fae52"/><g stroke="#3f7d34" stroke-width="3" fill="none" stroke-linecap="round"><path d="M40 150 V132"/><path d="M80 152 V134"/><path d="M120 150 V132"/><path d="M160 152 V134"/><path d="M200 150 V132"/><path d="M240 152 V134"/></g><g fill="#3f7d34"><ellipse cx="34" cy="130" rx="8" ry="5"/><ellipse cx="46" cy="128" rx="8" ry="5"/><ellipse cx="74" cy="132" rx="8" ry="5"/><ellipse cx="86" cy="130" rx="8" ry="5"/><ellipse cx="114" cy="130" rx="8" ry="5"/><ellipse cx="126" cy="128" rx="8" ry="5"/><ellipse cx="154" cy="132" rx="8" ry="5"/><ellipse cx="166" cy="130" rx="8" ry="5"/><ellipse cx="194" cy="130" rx="8" ry="5"/><ellipse cx="206" cy="128" rx="8" ry="5"/><ellipse cx="234" cy="132" rx="8" ry="5"/><ellipse cx="246" cy="130" rx="8" ry="5"/></g></svg>'},
+ {h:'เริ่มจากสิ่งที่ทำได้ในแต่ละวัน',kicker:'',p:'เราจะช่วยแนะนำสิ่งที่ควรทำให้เหมาะกับฟาร์มของคุณ พร้อมช่วยเก็บบันทึกจากงานที่ทำอยู่แล้ว โดยไม่ต้องเพิ่มภาระเกินจำเป็น',btn:'ถัดไป',
+  svg:'<svg viewBox="0 0 300 170" role="img" aria-label="ภาพประกอบ: โทรศัพท์แสดงรายการงานที่ติ๊กแล้ว และตะกร้าผลผลิต"><rect width="300" height="170" fill="#fff3dc"/><rect x="92" y="14" width="96" height="146" rx="14" fill="#fff" stroke="#6b7a6b" stroke-width="3"/><g fill="none" stroke="#2b6a38" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M108 52l6 6 11-12"/><path d="M108 82l6 6 11-12"/></g><g fill="#c9d3c4"><rect x="134" y="48" width="42" height="8" rx="4"/><rect x="134" y="78" width="42" height="8" rx="4"/><rect x="134" y="108" width="42" height="8" rx="4"/></g><circle cx="116" cy="112" r="8" fill="none" stroke="#9aa59a" stroke-width="3"/><path d="M205 135 h70 l-8 24 h-54z" fill="#b97a3f"/><g fill="#e24a3b"><circle cx="222" cy="128" r="9"/><circle cx="242" cy="124" r="9"/><circle cx="260" cy="129" r="9"/></g><path d="M240 112 q8-14 20-12" stroke="#3f7d34" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'},
+ {h:'ทุกก้าวคือการพัฒนาฟาร์ม',kicker:'',p:'คุณไม่จำเป็นต้องเริ่มใหม่ทั้งหมด เราจะนำสิ่งที่คุณทำอยู่แล้วมาต่อยอด และค่อย ๆ พัฒนาไปตามความพร้อมของฟาร์ม',btn:'มาเริ่มรู้จักฟาร์มกันเลย',
+  svg:'<svg viewBox="0 0 300 170" role="img" aria-label="ภาพประกอบ: ทางเดินคดเคี้ยวขึ้นเนิน มีต้นไม้โตขึ้นตามทาง"><rect width="300" height="170" fill="#e6f2f7"/><circle cx="52" cy="38" r="20" fill="#ffd54a"/><path d="M0 150 Q80 110 150 120 T300 70 V170 H0Z" fill="#8cc56b"/><path d="M20 160 Q90 128 140 136 T270 82" stroke="#e8d9b5" stroke-width="14" fill="none" stroke-linecap="round"/><g stroke="#3f7d34" stroke-width="3" fill="none" stroke-linecap="round"><path d="M70 130 v-10"/><path d="M130 124 v-18"/><path d="M200 108 v-26"/><path d="M262 82 v-34"/></g><g fill="#3f7d34"><circle cx="70" cy="116" r="6"/><circle cx="130" cy="100" r="10"/><circle cx="200" cy="74" r="14"/><circle cx="262" cy="38" r="18"/></g></svg>'}
+];
+function vWel(){
+ var i=S.wel.i,w=WEL[i];
+ var h='<main><div class="wel"><div>'+w.svg+'</div>'+(w.kicker?'<div class="mut" style="margin-top:10px"><b>'+w.kicker+'</b></div>':'')+'<h2>'+w.h+'</h2><p>'+w.p+'</p>';
+ h+='<div class="dots" role="img" aria-label="หน้า '+(i+1)+' จาก 3">'+WEL.map(function(_,k){return '<i'+(k===i?' class="on"':'')+'></i>'}).join('')+'</div><div class="mut" aria-live="polite">หน้า '+(i+1)+' จาก 3</div>';
+ h+='<div class="navrow">'+(i>0?'<button data-act="welprev">ย้อนกลับ</button>':'')+'<button class="p" data-act="welnext">'+(i===2&&S.wel.ret==='replay'?'ปิดบทแนะนำ':w.btn)+'</button></div>';
+ h+='<button class="l" data-act="welskip">'+(S.wel.ret==='first'?'ข้ามบทแนะนำ':'ปิดบทแนะนำ')+'</button></div></main>';
+ return h;
+}
+function demoBar(){
+ return '<details class="demo" data-demo="1"'+(S.demoOpen?' open':'')+'><summary>เครื่องมือเดโม (ไม่ใช่ส่วนของเกษตรกร)</summary><div class="row"><button class="s" data-act="reset">รีเซ็ตเดโม</button><button class="s" data-act="comeback">จำลอง: กลับมาอีกวัน</button><button class="s" data-act="replay">ดูบทแนะนำอีกครั้ง</button></div><label class="ck"><input type="checkbox" data-act="ids"'+(S.showIds?' checked':'')+'><span>แสดงรหัสอ้างอิงเทคนิค (DT/AQ/RP/ชนิดหลักฐาน) สำหรับผู้ทบทวน</span></label><label class="ck"><input type="checkbox" data-act="proj"'+(S.project?' checked':'')+'><span>จำลอง: เป็นผู้เข้าร่วมโครงการที่ได้รับอนุญาต <span class="mut">(สวิตช์เดโม ไม่ใช่การยืนยันตัวตนหรือสิทธิ์จริง)</span></span></label></details>';
+}
+function stepsFor(){return S.review?['aq01','ctx','docs','aq22','aq05','done']:['aq01','ctx','docs','aq22','journey']}
+function vFU(){
+ var steps=stepsFor(),i=Math.max(0,steps.indexOf(S.step));
+ var h='<header class="top"><h1>'+(S.review?'ทบทวนข้อมูลฟาร์ม':'ทำความรู้จักฟาร์ม')+'</h1><small>'+esc(SCN[S.scn].p)+' · ตอบเท่าที่สะดวก ข้ามได้</small></header><main><div class="prog" aria-hidden="true"><i style="width:'+Math.round((i+1)/steps.length*100)+'%"></i></div>';
+ var nx=steps[Math.min(i+1,steps.length-1)];
+ if(S.review&&S.step==='aq01')h+='<div class="card" style="background:var(--pri2)">งานและบันทึกที่คุณทำไว้ยังอยู่ครบ การทบทวนนี้ไม่ล้างอะไรทั้งนั้น</div>';
+ if(S.step==='aq01'){
+  h+='<div class="card"><span class="chip">ข้อเดียวที่ต้องตอบ'+(S.showIds?' · AQ-01':'')+'</span><h2 style="margin-top:0">พืชที่คุณปลูกเป็นพืชอาหารหรือไม่?</h2>';
+  ['ใช่','ไม่ใช่','ยังไม่แน่ใจ'].forEach(function(o){h+='<button class="opt" aria-pressed="'+(S.aq01===o)+'" data-act="aq01" data-v="'+o+'">'+o+'</button>'});
+  if(S.aq01==='ไม่ใช่')h+='<div class="card" style="background:var(--info)">พืชที่ไม่ใช่พืชอาหารอยู่นอกขอบเขตของต้นแบบนี้ (ข้อความสาธิต) ถ้าเลือกผิดเปลี่ยนคำตอบได้เลย</div>';
+  if(S.aq01==='ยังไม่แน่ใจ')h+='<div class="card" style="background:var(--info)">ไม่เป็นไร เราจดไว้ว่ายังไม่แน่ใจ แล้วเริ่มกันต่อได้เลย</div>';
+  h+='<button class="p big" data-act="fu" data-s="'+nx+'"'+(S.aq01&&S.aq01!=='ไม่ใช่'?'':' disabled')+'>ถัดไป</button></div>';
+ }else if(S.step==='ctx'){
+  h+='<div class="card"><span class="chip g">ไม่บังคับ</span><h2 style="margin-top:0">ตอนนี้ฟาร์มของคุณได้รับ GAP แล้วหรือยัง?</h2><p class="mut">นี่คือสิ่งที่คุณบอกเรา ไม่ใช่การตรวจสถานะ เราใช้เพื่อเลือกสิ่งที่เหมาะกับคุณเท่านั้น</p>';
+  ['none','has','renew','unk'].forEach(function(k){h+='<button class="opt" aria-pressed="'+(S.ctx===k)+'" data-act="ctx" data-v="'+k+'">'+CTX[k]+'</button>'});
+  h+='<button class="p big" data-act="fu" data-s="'+nx+'">ถัดไป</button></div>';
+ }else if(S.step==='docs'){
+  var av=SCN[S.scn].docs;
+  h+='<div class="card"><span class="chip g">ไม่บังคับ</span><h2 style="margin-top:0">บันทึกและเอกสารที่มีอยู่แล้ว</h2><p class="mut">เลือกอันที่คุณมี เราจะนำไปใช้กับงานที่เกี่ยวข้อง คุณไม่ต้องทำซ้ำ การมีเอกสารเดิมไม่ได้แปลว่างานนั้นผ่านการตรวจ</p>';
+  if(!av.length)h+='<p>ตัวอย่างนี้ยังไม่มีเอกสารเดิม เพิ่มทีหลังได้</p>';
+  av.forEach(function(d){h+='<label class="ck"><input type="checkbox" data-act="doc" data-d="'+d+'"'+(S.docs.indexOf(d)>=0?' checked':'')+'><span>'+esc(DOCS[d].n)+'</span></label>'});
+  h+='<button class="p big" data-act="fu" data-s="'+nx+'">ถัดไป</button></div>';
+ }else if(S.step==='aq22'){
+  h+='<div class="card"><span class="chip g">ข้ามได้'+(S.showIds?' · AQ-22':'')+'</span><h2 style="margin-top:0">สะดวกจดบันทึกแบบไหน?</h2>';
+  ['กระดาษ','โทรศัพท์','มีผู้ช่วยจดให้'].forEach(function(v){h+='<button class="opt" aria-pressed="'+(S.aq22===v)+'" data-act="aq22" data-v="'+v+'">'+v+'</button>'});
+  h+='<button class="p big" data-act="fu" data-s="'+nx+'">'+(S.aq22?'ถัดไป':'ข้ามไปก่อน')+'</button></div>';
+ }else if(S.step==='aq05'){
+  h+='<div class="card"><h2 style="margin-top:0">ที่ฟาร์มมีสารเคมีเกษตรเก็บไว้หรือใช้อยู่ไหม?</h2><p class="mut">คำตอบเดิมของคุณ: <b>'+esc(S.aq05||'ยังไม่ได้ตอบ')+'</b> เปลี่ยนได้ทุกเมื่อ ถ้าตอบ "ยังไม่แน่ใจ" เราจะไม่ถือว่าไม่เกี่ยวกับฟาร์มคุณ และเรื่องความปลอดภัยที่ยังไม่จบจะยังแสดงอยู่</p>';
+  ['มี','ไม่มี','ยังไม่แน่ใจ'].forEach(function(v){h+='<button class="opt" aria-pressed="'+(S.aq05===v)+'" data-act="aq05r" data-v="'+v+'">'+v+'</button>'});
+  h+='<button class="p big" data-act="fu" data-s="done">ถัดไป</button></div>';
+ }else if(S.step==='done'){
+  h+='<div class="card"><h2 style="margin-top:0">อัปเดตข้อมูลฟาร์มแล้ว</h2><p>งาน บันทึก และเรื่องที่ควรติดตามที่มีอยู่เดิมยังอยู่ครบ</p><button class="p big" data-act="reviewdone">กลับไปที่ฟาร์ม</button></div>';
+ }else{
+  h+='<div class="card"><h2 style="margin-top:0">เส้นทางเริ่มต้นของคุณ</h2><p><b>สิ่งที่เราจะให้ความสำคัญในช่วงนี้:</b> '+esc(FOCUS[S.ctx||'unk'])+'</p><ol><li>ทำความรู้จักฟาร์ม (เสร็จแล้ว)</li><li>ถามเพิ่มเฉพาะเรื่องที่จำเป็น ตอนที่ถึงงานนั้น</li><li>งานประจำวันที่เหมาะกับฟาร์มคุณ</li><li>จดบันทึกจากงานที่ทำ</li><li>พัฒนาต่อเนื่องตามความพร้อม</li></ol>';
+  if(S.docs.length)h+='<p class="chip">มีบันทึกและเอกสารเดิม '+S.docs.length+' รายการ เราจะนำไปใช้กับงานที่เกี่ยวข้อง</p>';
+  h+='<button class="p big" data-act="start">เริ่มวันนี้</button></div>';
+ }
+ return h+'</main>';
+}
+function chipFor(id){var s=tk(id).st;var m={done:'ทำแล้ว',partial:'ทำบางส่วน',deferred:'เก็บไว้ก่อน',nottoday:'วันนี้ไม่ได้',setaside:'พักไว้ (เปิดกลับได้)',unknown:'ยังไม่แน่ใจ (ยังไม่ถือว่าไม่เกี่ยวกับฟาร์มคุณ)'};
+ var h=s==='open'?'':'<span class="chip '+(s==='done'?'':'w')+'">'+m[s]+'</span>';
+ if(hasSupport(id))h+='<span class="chip">มีข้อมูลประกอบ</span>';
+ else if(s==='done')h+='<span class="chip g">ยังไม่มีข้อมูลประกอบ</span>';
+ return h}
+function taskBtn(id){var x=TASKS[id];
+ return '<button class="task" data-act="open" data-id="'+id+'"><span class="t">'+esc(x.t)+'</span>'+R(id)+'<br><span class="mut">'+esc(x.why)+'</span><br><span class="chip'+(x.sig==='ความปลอดภัย'?' w':' g')+'">'+x.sig+'</span>'+chipFor(id)+'</button>'}
+function visible(id){var s=tk(id).st;return s==='open'||s==='partial'}
+function propCards(){var h='';S.props.forEach(function(p){h+='<div class="card" style="background:var(--info)"><b>ข้อเสนอ (คุณเลือกเอง)</b><p>'+esc(p.tx)+'</p>'+(p.names&&p.names.length?'<p class="mut">เกี่ยวข้องกับ: '+p.names.map(esc).join(', ')+'<br>งานและบันทึกที่ทำไว้แล้วจะอยู่ครบ</p>':'')+'<div class="row"><button class="s p" data-act="propok" data-id="'+p.id+'">รับข้อเสนอ</button><button class="s" data-act="propno" data-id="'+p.id+'">ไม่ใช่ตอนนี้</button></div></div>'});return h}
+function vApp(){
+ var names={today:'วันนี้',farm:'ฟาร์ม',route:'เส้นทาง',rec:'บันทึก'};
+ var h='<header class="top"><h1>FarmERP Lite <small style="font-weight:400">· Roadmap to GAP</small></h1><small>'+esc(SCN[S.scn].p)+' · วันที่ '+S.day+' ของเดโม</small></header>'+demoBar()+'<main>';
+ h+=S.tab==='today'?vToday():S.tab==='farm'?vFarm():S.tab==='route'?vRoute():vRec();
+ h+='</main><nav class="bottom" aria-label="เมนูหลัก">';
+ ['today','farm','route','rec'].forEach(function(k){h+='<button data-act="tab" data-k="'+k+'"'+(S.tab===k?' aria-current="page"':'')+'>'+names[k]+'</button>'});
+ return h+'</nav>';
+}
+function vToday(){
+ var h='';
+ if(S.ret)h+='<div class="card" style="background:var(--pri2)"><b>ยินดีต้อนรับกลับ</b><p>ช่วงที่ผ่านมาฟาร์มมีอะไรเปลี่ยนแปลงบ้างไหม?</p><div class="row"><button class="s p" data-act="retok">ไม่มี ดูงานวันนี้</button><button class="s" data-act="retchg">มี ขอทบทวนข้อมูลฟาร์ม</button></div><p class="mut">งานที่ไม่รีบเก็บไว้ในพับ "ไว้ทีหลัง" ให้แล้ว</p></div>';
+ var live=S.safety.filter(function(x){return x.st!=='reported'});
+ h+='<section class="card zone1" aria-label="ควรรู้ก่อน"><h2 style="margin:0 0 6px">ควรรู้ก่อน</h2>';
+ if(!live.length)h+='<p class="mut" style="margin:0">ตอนนี้ยังไม่มีเรื่องความปลอดภัยที่เกี่ยวกับสิ่งที่คุณบอกไว้</p>';
+ live.forEach(function(x){h+=safetyCard(x)});
+ h+='</section>';
+ var ids=Object.keys(S.tasks);
+ var z2=ids.filter(function(i){return tk(i).z===2&&visible(i)});
+ var z3=ids.filter(function(i){return tk(i).z===3&&visible(i)});
+ var over=z2.slice(4).concat(z3.slice(2));z2=z2.slice(0,4);z3=z3.slice(0,2);
+ h+='<h2>งานวันนี้</h2>';
+ if(!z2.length)h+='<p class="mut">วันนี้ยังไม่มีงานที่ผูกกับช่วงเวลา</p>';
+ z2.forEach(function(i){h+=taskBtn(i)});
+ h+='<h2>พัฒนาฟาร์ม</h2>';
+ if(!z3.length)h+='<p class="mut">ยังไม่มีงานพัฒนาที่เสนอ</p>';
+ z3.forEach(function(i){h+=taskBtn(i)});
+ h+=propCards();
+ var folded=ids.filter(function(i){var s=tk(i).st;return s==='deferred'||s==='nottoday'||s==='setaside'||s==='unknown'||(tk(i).z===4&&visible(i))}).concat(over);
+ h+='<details class="card" data-fold="1"'+(S.foldOpen?' open':'')+'><summary style="min-height:40px;cursor:pointer">ไว้ทีหลัง ('+folded.length+')</summary>';
+ if(!folded.length)h+='<p class="mut">ยังไม่มี</p>';
+ folded.forEach(function(i){h+=taskBtn(i)});
+ h+='<p class="mut">งานที่เก็บไว้ก่อน กลับมาทำเมื่อสะดวก ไม่ใช่งานค้างหรือความผิดพลาด</p></details>';
+ var dn=ids.filter(function(i){return tk(i).st==='done'});
+ if(dn.length){h+='<details class="card"><summary style="min-height:40px;cursor:pointer">ทำแล้ว ('+dn.length+')</summary>';dn.forEach(function(i){h+=taskBtn(i)});h+='</details>'}
+ return h;
+}
+function safetyCard(x){
+ var lab=x.st==='open'?'<span class="chip w">ยังไม่ได้กดรับทราบ</span>':x.st==='ack'?'<span class="chip w">รับทราบแล้ว · เรื่องนี้ยังไม่จบ</span>':'<span class="chip w">ยังไม่แน่ใจ · เก็บงานที่เกี่ยวข้องไว้ก่อนแล้ว</span>';
+ var h='<div class="card" style="margin:6px 0">'+lab+'<p style="margin:4px 0">'+esc(x.tx)+'</p>';
+ if(x.k==='harvest'&&x.st==='ack')h+='<p class="mut"><b>กดรับทราบแปลว่าคุณเห็นข้อมูลแล้ว ไม่ได้แปลว่าเก็บเกี่ยวได้</b> ตัดสินใจเองหลังอ่านฉลาก ถ้ายังไม่แน่ใจ เก็บงานนี้ไว้ก่อนได้</p>';
+ if(x.st==='unsure')h+='<p class="mut">เก็บงานเก็บเกี่ยวและงานขายไว้ก่อนแล้ว หาข้อมูลเพิ่มจากแหล่งที่เหมาะสม เราไม่ตัดสินแทนคุณ</p>';
+ h+='<div class="row">';
+ if(x.st==='open')h+='<button class="s p" data-act="ack" data-id="'+x.id+'">รับทราบ</button>';
+ if(x.k==='harvest'&&x.st!=='unsure')h+='<button class="s" data-act="unsure" data-id="'+x.id+'">ยังไม่แน่ใจ</button>';
+ if(x.st!=='open')h+='<button class="s" data-act="reported" data-id="'+x.id+'">'+(x.k==='harvest'?'ฉันได้ข้อมูลชัดเจนแล้ว':'ฉันจัดการแล้ว')+'</button>';
+ return h+'<button class="s l" data-act="help" data-ref="'+x.id+'">ขอความช่วยเหลือ / จดไว้ถาม</button></div></div>';
+}
+function vFarm(){
+ var h='<h2 style="margin-top:6px">ฟาร์มของฉัน</h2><div class="card"><p class="mut" style="margin-top:0">สิ่งที่คุณบอกเรา เปลี่ยนได้ทุกเมื่อ ไม่ใช่สถานะที่ตรวจสอบแล้ว สิ่งที่เรายังไม่รู้ไม่ได้แปลว่าคุณไม่เคยทำ</p><b>ตอนนี้ฟาร์มของคุณได้รับ GAP แล้วหรือยัง?</b>';
+ ['none','has','renew','unk'].forEach(function(k){h+='<button class="opt s" aria-pressed="'+(S.ctx===k)+'" data-act="ctx2" data-v="'+k+'">'+CTX[k]+'</button>'});
+ h+='</div>'+propCards();
+ h+='<div class="card"><b>คำตอบที่ให้ไว้</b><ul><li>พืชที่ปลูกเป็นพืชอาหาร: '+esc(S.aq01||'ยังไม่ได้ตอบ')+(S.showIds?' [AQ-01]':'')+'</li><li>มีสารเคมีเกษตรที่ฟาร์ม: '+esc(S.aq05||'ยังไม่ได้ถาม (จะถามก่อนงานที่เกี่ยวข้อง)')+(S.showIds?' [AQ-05]':'')+' <button class="s l" data-act="aq05open">ทบทวนคำตอบ</button></li><li>วิธีจดที่สะดวก: '+esc(S.aq22||'ยังไม่ระบุ')+(S.showIds?' [AQ-22]':'')+'</li></ul></div>';
+ h+='<div class="card"><b>บันทึกและเอกสารที่มีอยู่แล้ว</b>';
+ if(!SCN[S.scn].docs.length)h+='<p class="mut">ยังไม่มี</p>';
+ SCN[S.scn].docs.forEach(function(d){h+='<label class="ck"><input type="checkbox" data-act="doc2" data-d="'+d+'"'+(S.docs.indexOf(d)>=0?' checked':'')+'><span>'+esc(DOCS[d].n)+'<br><span class="mut">ใช้ต่อกับงาน "'+esc(TASKS[DOCS[d].tk].t)+'"'+R(DOCS[d].tk)+' · ไม่ได้แปลว่าผ่านการตรวจ</span></span></label>'});
+ h+='</div>';
+ var oi=S.issues.filter(function(x){return x.st==='open'});
+ if(S.ctx==='renew'||oi.length){h+='<div class="card"><b>เรื่องที่ควรติดตาม (จากบันทึกของคุณเอง)</b>';if(!oi.length)h+='<p class="mut">ไม่มี</p>';oi.forEach(function(x){h+='<p>'+esc(x.tx)+'</p><button class="s" data-act="open" data-id="'+x.tk+'">เปิดงาน "'+esc(TASKS[x.tk].t)+'"</button>'});h+='<p class="mut">ต้นแบบนี้ยังไม่มีวันหมดอายุ กำหนดต่ออายุ หรือเงื่อนไขการต่ออายุ เพราะยังไม่ได้ตรวจสอบ</p></div>'}
+ return h+'<button class="l" data-act="review">ทบทวนข้อมูลฟาร์มทีละข้อ</button>';
+}
+function vRoute(){
+ var h='<h2 style="margin-top:6px">เส้นทางของฉัน</h2><div class="card" style="background:var(--pri2)"><b>สิ่งที่เราจะให้ความสำคัญในช่วงนี้</b><p style="margin:2px 0">'+esc(FOCUS[S.ctx||'unk'])+'</p><span class="mut">Roadmap to GAP เป็นเส้นทางร่วมของทุกคน ปรับตามที่คุณบอก ไม่มีคะแนน เปอร์เซ็นต์ หรือการทำนายผล</span></div>'+propCards();
+ ['RP0','RP1','RP2','RP3'].forEach(function(p){
+  var ids=Object.keys(S.tasks).filter(function(i){return TASKS[i].ph===p});
+  h+='<h3>'+PHN[p]+(S.showIds?' <span class="ref">['+p+']</span>':'')+'</h3>';
+  if(!ids.length)h+='<p class="mut">ยังไม่มีงานที่แสดงในตัวอย่างนี้</p>';
+  ids.forEach(function(i){var t=tk(i);var ex=(TASKS[i].doc&&S.docs.indexOf(TASKS[i].doc)>=0)?'<span class="chip">มีเอกสารเดิม</span>':'';
+   h+='<button class="task" data-act="open" data-id="'+i+'"><span class="t">'+esc(TASKS[i].t)+'</span>'+R(i)+'<br>'+(t.st==='open'?'<span class="chip g">ยังไม่เริ่ม</span>':'')+chipFor(i)+ex+'</button>'});
+ });
+ var op=S.safety.filter(function(x){return x.st!=='reported'}),op2=S.issues.filter(function(x){return x.st==='open'});
+ h+='<h3>เรื่องที่ควรติดตาม</h3>';
+ if(!op.length&&!op2.length)h+='<p class="mut">ยังไม่มี</p>';
+ op.forEach(function(x){h+='<p>• '+esc(x.tx)+'</p>'});op2.forEach(function(x){h+='<p>• '+esc(x.tx)+'</p>'});
+ return h+'<p class="mut">ต้นแบบนี้แสดงเฉพาะบางงาน เราไม่ปรับแผนให้เอง ทุกการปรับเป็นข้อเสนอที่คุณเลือก</p>';
+}
+function vRec(){
+ var h='<h2 style="margin-top:6px">บันทึกของฉัน</h2><div class="layer"><span><b>ทำแล้ว</b> = คุณบอกว่าทำแล้ว</span><span><b>มีข้อมูลประกอบ</b> = มีรูป ติ๊ก ข้อมูลที่จด หรือเอกสารที่คุณเก็บไว้</span><span><b>การตรวจสอบ</b> = อยู่นอกระบบนี้ ไม่แสดงที่นี่</span></div>';
+ if(!S.ev.length)h+='<p class="mut">ยังไม่มีบันทึก ลองทำงานในหน้า "วันนี้" แล้วบันทึกจะมาอยู่ที่นี่</p>';
+ S.ev.forEach(function(e){h+='<div class="card"><b>'+e.tasks.map(function(i){return esc(TASKS[i].t)+R(i)}).join(' + ')+'</b> '+(e.ex?'<span class="chip">เอกสารเดิม</span>':'')+'<p style="margin:4px 0">'+esc(e.sum)+'</p><span class="mut">'+e.layers+'</span></div>'});
+ h+='<h3>เรื่องที่ควรติดตามและเรื่องที่คุณแจ้งว่าจัดการแล้ว</h3>';
+ var any=false;
+ S.safety.forEach(function(x){any=true;h+='<div class="card"><span class="chip w">'+(x.st==='reported'?'คุณแจ้งว่าเรียบร้อยแล้ว (ยังไม่ได้รับการตรวจสอบ)':'ยังไม่จบ')+'</span><p style="margin:4px 0">'+esc(x.tx)+'</p></div>'});
+ S.issues.forEach(function(x){any=true;h+='<div class="card"><span class="chip w">ควรติดตาม</span><p style="margin:4px 0">'+esc(x.tx)+'</p></div>'});
+ if(!any)h+='<p class="mut">ยังไม่มี</p>';
+ h+='<h3>บันทึกส่วนตัว (ไว้ถามผู้รู้)</h3>';
+ if(!S.notes.length)h+='<p class="mut">ยังไม่มี เห็นเฉพาะคุณ</p>';
+ S.notes.forEach(function(n){h+='<div class="card">'+esc(n)+'</div>'});
+ h+='<h3>คำขอความช่วยเหลือ (จำลอง)</h3>';
+ if(!S.help.length)h+='<p class="mut">ยังไม่มี</p>';
+ S.help.forEach(function(n){h+='<div class="card">'+esc(n)+'</div>'});
+ return h+'<button class="s" data-act="help" data-ref="">มีเรื่องไหนที่อยากให้ช่วยบ้าง?</button>';
+}
+/* ---------- Sheets ---------- */
+function closeX(){return '<button class="x" data-act="close" aria-label="ปิด">ปิด</button>'}
+function liveSafetyFor(id){return S.safety.filter(function(x){return x.st!=='reported'&&x.tk.indexOf(id)>=0})}
+function needsAq05(id){return TASKS[id].needs==='AQ-05'}
+function aq05Block(id){
+ if(!needsAq05(id))return '';
+ var a=S.aq05,h='<div class="card" style="background:var(--info)"><b>ก่อนทำงานนี้</b><p style="margin:4px 0">ที่ฟาร์มมีสารเคมีเกษตรเก็บไว้หรือใช้อยู่ไหม? <span class="mut">คำตอบเดิม: <b>'+esc(a||'ยังไม่ได้ตอบ')+'</b></span></p>';
+ if(a==='ไม่มี')h+='<p class="mut" style="margin:4px 0">คุณตอบไว้ว่าไม่มี งานนี้จึงอาจไม่เกี่ยวกับฟาร์มคุณ แต่เรายังไม่พักงานให้เอง ถ้าคำตอบเปลี่ยนไป แก้ได้เลย</p>';
+ if(a==='ยังไม่แน่ใจ')h+='<p class="mut" style="margin:4px 0">ยังไม่แน่ใจไม่ได้แปลว่าไม่เกี่ยวกับฟาร์มคุณ เรื่องนี้จึงยังอยู่ในรายการที่ควรติดตาม</p>';
+ if(!a)h+='<p class="mut" style="margin:4px 0">ตอบสั้น ๆ ได้ ตอบทีหลังก็ได้</p>';
+ ['มี','ไม่มี','ยังไม่แน่ใจ'].forEach(function(v){h+='<button class="opt s" aria-pressed="'+(a===v)+'" data-act="aq05set" data-v="'+v+'">'+v+'</button>'});
+ return h+'</div>';
+}
+function cardSheet(){
+ var id=S.sheet.id,x=TASKS[id],t=tk(id),m=S.sheet.mode;
+ var h=closeX()+'<h2 id="sheettitle" style="margin-top:0">'+esc(x.t)+R(id)+'</h2><div>'+chipFor(id)+(t.began&&t.st==='open'?'<span class="chip">เริ่มแล้ว</span>':'')+'</div>';
+ h+='<p><b>ทำแล้วดีอย่างไร:</b> '+esc(x.why)+'</p><p><b>สิ่งที่ทำ:</b> '+esc(x.what)+'</p>';
+ h+='<p><b>สิ่งที่ควรจดไว้:</b> '+tv(x.rec)+'</p>';
+ liveSafetyFor(id).forEach(function(s){h+='<div class="card zone1"><b>ควรรู้ก่อน</b><p style="margin:4px 0">'+esc(s.tx)+'</p>'+(s.st==='ack'?'<p class="mut">รับทราบแล้ว แต่เรื่องนี้ยังไม่จบ ไม่ได้แปลว่าเก็บเกี่ยวหรือขายได้</p>':'')+'</div>'});
+ h+=aq05Block(id);
+ if(x.doc&&S.docs.indexOf(x.doc)>=0)h+='<div class="card"><b>มีเอกสารเดิม</b><p style="margin:4px 0">'+esc(DOCS[x.doc].n)+'<br><span class="mut">ใช้ต่อได้ ไม่ต้องทำซ้ำ ไม่ได้แปลว่างานนี้ผ่านการตรวจ</span></p></div>';
+ if(m==='view'){
+  if(t.began&&t.st==='open')h+='<div class="card" style="background:var(--pri2)">เริ่มแล้ว ทำตามที่ระบุด้านบน เสร็จแล้วกลับมากด "ทำแล้ว" หรือ "ทำบางส่วน" ได้เลย</div>';
+  h+='<div class="stack"><button class="p big" data-act="begin">ทำเลย<br><span class="sub">เริ่มทำตอนนี้</span></button><button class="big" data-act="mode" data-m="done">ทำแล้ว<br><span class="sub">ทำเสร็จแล้ว (รวมที่ทำไปก่อนเปิดแอป)</span></button><button class="big" data-act="mode" data-m="partial">ทำบางส่วน<br><span class="sub">ทำไปแล้วบางอย่าง</span></button><button class="big" data-act="mode" data-m="rec">บันทึก<br><span class="sub">จดข้อมูลหรือแนบหลักฐาน</span></button></div>';
+  h+='<div class="row"><button class="s" data-act="st" data-v="deferred">เก็บไว้ก่อน</button><button class="s" data-act="st" data-v="nottoday">วันนี้ไม่ได้</button><button class="s" data-act="st" data-v="unknown">ยังไม่แน่ใจ</button><button class="s" data-act="st" data-v="setaside">พักไว้</button>'+(t.st!=='open'?'<button class="s" data-act="st" data-v="open">เปิดงานนี้กลับมา</button>':'')+'<button class="s l" data-act="help" data-ref="'+id+'">ขอความช่วยเหลือ / จดไว้ถาม</button></div>';
+  if(t.st==='done'&&!hasSupport(id))h+='<p class="mut">งานนี้บันทึกว่าทำแล้ว แต่ยังไม่มีข้อมูลประกอบ เพิ่มทีหลังได้ด้วยปุ่ม "บันทึก"</p>';
+  h+='<p class="mut">'+esc(x.next)+'</p>';
+  return h;
+ }
+ var T=S.tmp||{};
+ h+='<h3>'+({done:'บอกว่าทำแล้ว',partial:'บอกว่าทำบางส่วน',rec:'บันทึกข้อมูล'})[m]+'</h3>';
+ if(m==='done')h+='<p class="mut">ไม่ต้องกรอกอะไรก็บันทึกได้ จะบันทึกว่า "ทำแล้ว ยังไม่มีข้อมูลประกอบ" เพิ่มข้อมูลทีหลังได้</p>';
+ (x.fields||[]).forEach(function(f,i){h+='<label class="fld">'+esc(f[0])+'<input type="text" data-in="f'+i+'" value="'+esc(T['f'+i]||'')+'" placeholder="'+esc(f[1])+'"></label>'});
+ (x.check||[]).forEach(function(c,i){h+='<label class="ck"><input type="checkbox" data-act="chk" data-i="'+i+'"'+(T.ck&&T.ck[i]?' checked':'')+'><span>'+esc(c)+'</span></label>'});
+ h+='<div class="row"><button class="s" aria-pressed="'+!!T.photo+'" data-act="tog" data-k="photo">ถ่ายรูป (จำลอง)</button>';
+ if(x.doc&&S.docs.indexOf(x.doc)>=0)h+='<button class="s" aria-pressed="'+!!T.doc+'" data-act="tog" data-k="doc">ใช้เอกสารเดิม</button>';
+ h+='</div><label class="fld">หมายเหตุ<textarea data-in="note" rows="2">'+esc(T.note||'')+'</textarea></label>';
+ h+='<div class="row"><button class="p big" data-act="save">บันทึก</button><button class="s" data-act="back">ย้อนกลับ</button></div>';
+ return h;
+}
+function helpSheet(){
+ var ref=S.sheet.ref,T=S.tmp||{};
+ var h=closeX()+'<h2 id="sheettitle" style="margin-top:0">มีเรื่องไหนที่อยากให้ช่วยบ้าง?</h2><label class="fld">เล่าสั้น ๆ<textarea data-in="note" rows="3">'+esc(T.note||'')+'</textarea></label>';
+ h+='<div class="row"><button class="s p" data-act="privnote">จดไว้ถามเอง (เห็นเฉพาะฉัน)</button></div>';
+ if(S.project){
+  h+='<div class="card"><b>ขอความช่วยเหลือจากผู้ประสานงานโครงการ (จำลอง)</b><p class="mut" style="margin:4px 0">ไม่มีข้อมูลใดถูกแนบหรือส่งไปด้วยโดยอัตโนมัติ จะส่งเมื่อคุณยืนยันเท่านั้น</p><label class="ck"><input type="checkbox" data-act="helpconf"'+(T.conf?' checked':'')+'><span>ยืนยันว่าอยากส่งข้อความนี้ (จำลอง)</span></label><button class="s p" data-act="helpsend"'+(T.conf?'':' disabled')+'>ส่งคำขอ (จำลอง)</button></div>';
+ }else h+='<p class="mut">ตอนนี้ต้นแบบนี้ให้จดไว้ถามเองและอ่านคำอธิบายเท่านั้น ยังไม่มีช่องส่งคำขอถึงผู้ช่วยในโครงการ</p>';
+ return h;
+}
+function aq05Sheet(){
+ var a=S.aq05;
+ var h=closeX()+'<h2 id="sheettitle" style="margin-top:0">ทบทวนคำตอบเรื่องสารเคมีเกษตร</h2><p>ที่ฟาร์มมีสารเคมีเกษตรเก็บไว้หรือใช้อยู่ไหม?</p><p class="mut">คำตอบตอนนี้: <b>'+esc(a||'ยังไม่ได้ตอบ')+'</b> เปลี่ยนได้ทุกเมื่อ ยังไม่แน่ใจไม่ได้แปลว่าไม่เกี่ยวกับฟาร์มคุณ</p>';
+ ['มี','ไม่มี','ยังไม่แน่ใจ'].forEach(function(v){h+='<button class="opt" aria-pressed="'+(a===v)+'" data-act="aq05set" data-v="'+v+'">'+v+'</button>'});
+ return h;
+}
+function renderSheet(){
+ var w=$('#sheetwrap'),sh=$('#sheet');
+ if(!S.sheet){w.classList.remove('on');w.setAttribute('aria-hidden','true');return}
+ var k=S.sheet.k,h=k==='card'?cardSheet():k==='help'?helpSheet():aq05Sheet();
+ var was=w.classList.contains('on');
+ sh.innerHTML=h;w.classList.add('on');w.setAttribute('aria-hidden','false');
+ if(!was){sh.scrollTop=0;try{sh.focus()}catch(e){}}
+}
+function draw(){render();renderSheet()}
+/* ---------- Actions ---------- */
+function applyAq05(v){
+ S.aq05=v;
+ S.issues=S.issues.filter(function(x){return x.id!=='aq05u'});
+ if(v==='ยังไม่แน่ใจ')S.issues.push({id:'aq05u',tk:'DT-010',tx:'ยังไม่แน่ใจว่าที่ฟาร์มมีสารเคมีเกษตรหรือไม่ เรื่องนี้ยังไม่ถูกตัดออก และเรายังไม่ถือว่าไม่เกี่ยวกับฟาร์มคุณ',st:'open'});
+ toast('บันทึกเรียบร้อยแล้ว');
+}
+function setCtx(v){
+ S.ctx=v;
+ if(S.started){
+  S.props=S.props.filter(function(p){return p.id!=='adj'});
+  var a=adjFor(v);
+  if(a){S.props.push(a);toast('มีข้อเสนอให้เหมาะกับสิ่งที่คุณบอก คุณเลือกรับหรือไม่รับเองได้ งานและบันทึกเดิมอยู่ครบ')}
+  else toast('บันทึกเรียบร้อยแล้ว');
+ }
+}
+function startApp(){
+ var sc=SCN[S.scn];
+ if(!S.started){
+  S.tasks={};Object.keys(sc.tasks).forEach(function(i){S.tasks[i]={st:'open',z:sc.tasks[i]}});
+  S.safety=sc.safety.map(function(x){return JSON.parse(JSON.stringify(x))});
+  S.issues=sc.issues.map(function(x){return JSON.parse(JSON.stringify(x))});
+  S.aq05=sc.aq05;S.started=true;
+ }
+ S.step='app';S.tab='today';
+}
+function finishWel(){
+ var back=S.wel&&S.wel.back;S.welSeen=true;S.wel=null;
+ S.step=back||'aq01';
+}
+function saveReport(){
+ var id=S.sheet.id,x=TASKS[id],t=tk(id),m=S.sheet.mode,T=S.tmp||{},parts=[];
+ (x.fields||[]).forEach(function(f,i){if(T['f'+i]&&T['f'+i].trim())parts.push(f[0]+': '+T['f'+i].trim())});
+ var unt=[];
+ (x.check||[]).forEach(function(c,i){if(T.ck&&T.ck[i])parts.push('ติ๊ก: '+c);else unt.push(c)});
+ if(T.photo)parts.push('รูป (จำลอง)');
+ if(T.doc)parts.push('ใช้เอกสารเดิม');
+ if(T.note&&T.note.trim())parts.push('หมายเหตุ: '+T.note.trim());
+ var sup=parts.length>0;
+ if(m==='rec'&&!sup){toast('ยังไม่มีอะไรให้บันทึก ใส่ข้อมูลอย่างน้อยหนึ่งอย่าง');return}
+ if(m==='done')t.st='done';else if(m==='partial')t.st='partial';
+ var lab={done:'ทำแล้ว',partial:'ทำบางส่วน',rec:'บันทึกข้อมูล'}[m];
+ S.ev.push({tasks:[id],rec:sup,ex:!!T.doc,sum:sup?parts.join(' · '):'บอกว่าทำแล้ว ยังไม่มีข้อมูลประกอบ',layers:lab+' · '+(sup?'มีข้อมูลประกอบ':'ยังไม่มีข้อมูลประกอบ')+' · การตรวจสอบอยู่นอกระบบนี้'});
+ if((m==='done'||m==='partial')&&unt.length&&x.sig==='ความปลอดภัย'){
+  S.issues=S.issues.filter(function(i){return i.id!=='ck-'+id});
+  S.issues.push({id:'ck-'+id,tk:id,tx:'ยังไม่ได้ติ๊ก: '+unt.join(', ')+' (จากงาน "'+x.t+'")',st:'open'});
+ }
+ S.sheet=null;S.tmp=null;
+ toast(m==='partial'?'บันทึกส่วนที่ทำไว้แล้ว กลับมาทำต่อได้เมื่อพร้อม':(m==='done'&&!sup)?'บันทึกว่าทำแล้ว ยังไม่มีข้อมูลประกอบ':'บันทึกเรียบร้อยแล้ว');
+}
+var STMSG={deferred:'เก็บงานนี้ไว้ก่อน กลับมาทำต่อได้เมื่อสะดวก',nottoday:'ไม่เป็นไร กลับมาทำเมื่อสะดวก',unknown:'จดไว้ว่ายังไม่แน่ใจ ยังไม่ถือว่าไม่เกี่ยวกับฟาร์มคุณ',setaside:'พักงานนี้ไว้ เปิดกลับมาได้ทุกเมื่อ',open:'เปิดงานนี้กลับมาแล้ว'};
+function act(a,el,e){
+ var d=el.dataset;
+ switch(a){
+ case 'pick':S.scn=d.k;S.ctx=null;if(S.welSeen)S.step='aq01';else{S.step='wel';S.wel={i:0,ret:'first'}}break;
+ case 'welnext':if(S.wel.i<2)S.wel.i++;else finishWel();break;
+ case 'welprev':if(S.wel.i>0)S.wel.i--;break;
+ case 'welskip':finishWel();break;
+ case 'replay':S.wel={i:0,ret:'replay',back:S.step};S.step='wel';S.demoOpen=true;break;
+ case 'aq01':S.aq01=d.v;break;
+ case 'ctx':setCtx(d.v);break;
+ case 'ctx2':setCtx(d.v);break;
+ case 'doc':case 'doc2':var di=S.docs.indexOf(d.d);if(di>=0)S.docs.splice(di,1);else S.docs.push(d.d);break;
+ case 'aq22':S.aq22=S.aq22===d.v?null:d.v;break;
+ case 'aq05r':applyAq05(d.v);break;
+ case 'fu':S.step=d.s;break;
+ case 'start':startApp();break;
+ case 'review':S.review=true;S.step='aq01';break;
+ case 'reviewdone':S.review=false;S.step='app';S.tab='farm';toast('บันทึกเรียบร้อยแล้ว');break;
+ case 'tab':S.tab=d.k;break;
+ case 'reset':init();return;
+ case 'comeback':S.day++;S.ret=true;S.tab='today';Object.keys(S.tasks).forEach(function(i){if(S.tasks[i].z===3&&S.tasks[i].st==='open')S.tasks[i].z=4});break;
+ case 'retok':S.ret=false;break;
+ case 'retchg':S.ret=false;S.review=true;S.step='aq01';break;
+ case 'ids':S.showIds=el.checked;S.demoOpen=true;break;
+ case 'proj':S.project=el.checked;S.demoOpen=true;break;
+ case 'propok':
+  var p=S.props.filter(function(q){return q.id===d.id})[0];
+  if(p){p.add.forEach(function(i){if(!S.tasks[i])S.tasks[i]={st:'open',z:TASKS[i].ph==='RP2'?2:3}});p.defer.forEach(function(i){if(S.tasks[i]&&S.tasks[i].st==='open')S.tasks[i].st='deferred'});S.props=S.props.filter(function(q){return q.id!==d.id});toast('รับข้อเสนอแล้ว งานและบันทึกเดิมอยู่ครบ')}break;
+ case 'propno':S.props=S.props.filter(function(q){return q.id!==d.id});toast('ไม่เป็นไร คงงานเดิมไว้ทั้งหมด');break;
+ case 'open':S.sheet={k:'card',id:d.id,mode:'view'};S.tmp=null;break;
+ case 'close':S.sheet=null;S.tmp=null;break;
+ case 'begin':tk(S.sheet.id).began=true;toast('เริ่มแล้ว ทำเสร็จแล้วกลับมากด "ทำแล้ว" หรือ "ทำบางส่วน" ได้');break;
+ case 'mode':S.sheet.mode=d.m;S.tmp={ck:[]};break;
+ case 'back':S.sheet.mode='view';S.tmp=null;break;
+ case 'tog':S.tmp[d.k]=!S.tmp[d.k];break;
+ case 'chk':S.tmp.ck=S.tmp.ck||[];S.tmp.ck[+d.i]=el.checked;break;
+ case 'save':saveReport();break;
+ case 'st':tk(S.sheet.id).st=d.v;S.sheet=null;S.tmp=null;toast(STMSG[d.v]);break;
+ case 'aq05set':applyAq05(d.v);break;
+ case 'aq05open':S.sheet={k:'aq05'};break;
+ case 'ack':S.safety.forEach(function(x){if(x.id===d.id)x.st='ack'});break;
+ case 'unsure':S.safety.forEach(function(x){if(x.id===d.id){x.st='unsure';x.tk.forEach(function(i){if(S.tasks[i]&&S.tasks[i].st==='open')S.tasks[i].st='deferred'})}});break;
+ case 'reported':S.safety.forEach(function(x){if(x.id===d.id)x.st='reported'});toast('จดไว้ว่าคุณแจ้งว่าเรียบร้อยแล้ว ยังไม่ได้รับการตรวจสอบ');break;
+ case 'help':S.sheet={k:'help',ref:d.ref};S.tmp={};break;
+ case 'privnote':var nt=((S.tmp&&S.tmp.note)||'').trim();if(!nt){toast('เขียนอะไรสั้น ๆ ก่อน');return}S.notes.push(nt);S.sheet=null;S.tmp=null;toast('จดไว้แล้ว เห็นเฉพาะคุณ');break;
+ case 'helpconf':S.tmp.conf=el.checked;break;
+ case 'helpsend':var ht=((S.tmp&&S.tmp.note)||'').trim();if(!ht){toast('เขียนอะไรสั้น ๆ ก่อน');return}S.help.push(ht+' (จำลอง ไม่ได้ส่งจริง)');S.sheet=null;S.tmp=null;toast('บันทึกคำขอแล้ว (จำลอง ไม่ได้ส่งออกจากอุปกรณ์)');break;
+ default:return;
+ }
+ draw();
+}
+document.addEventListener('click',function(e){
+ var el=e.target.closest('[data-act]');
+ if(el&&el.type!=='checkbox'&&!el.disabled){act(el.dataset.act,el,e);return}
+ if(e.target.id==='sheetwrap'){S.sheet=null;S.tmp=null;draw()}
+});
+document.addEventListener('change',function(e){
+ var el=e.target;
+ if(el.type==='checkbox'&&el.dataset.act)act(el.dataset.act,el,e);
+});
+document.addEventListener('input',function(e){
+ var k=e.target.dataset&&e.target.dataset['in'];
+ if(k&&S.tmp)S.tmp[k]=e.target.value;
+});
+document.addEventListener('toggle',function(e){
+ var el=e.target;
+ if(el.dataset&&el.dataset.demo)S.demoOpen=el.open;
+ if(el.dataset&&el.dataset.fold)S.foldOpen=el.open;
+},true);
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&S&&S.sheet){S.sheet=null;S.tmp=null;draw()}
+});
+init();
+</script>
+</body></html>
