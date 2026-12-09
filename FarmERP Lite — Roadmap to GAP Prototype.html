@@ -92,15 +92,46 @@ input[type=text],textarea,select{font:inherit;width:100%;padding:9px;border:2px 
 .rm .rt{font-weight:600;display:inline-block;padding-top:3px}
 .chip.here{background:var(--pri);color:#fff;border-color:var(--pri)}
 @media(max-width:340px){html{font-size:17px}}
+/* ===== v0.5 (WS4-R4) Visual First · Guided Daily Journey · Coach Marks ===== */
+.ic{width:22px;height:22px;vertical-align:-5px;flex:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+nav.bottom button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.84rem;padding:4px 2px}
+nav.bottom .ic{width:24px;height:24px}
+.hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hbtn{min-height:40px;padding:4px 10px;font-size:.85rem;display:inline-flex;gap:4px;align-items:center;flex:none}
+.sec{display:flex;align-items:center;gap:8px;font-size:1.02rem;margin:22px 0 6px}
+.ttl{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.ill{flex:none;border-radius:14px;display:block}
+.feat{border:2px solid var(--pri);padding:14px;scroll-margin-top:12px}
+.fhead{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:600;color:var(--pri)}
+.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700;align-items:center;justify-content:center;flex:none;font-size:.95rem}
+.num.s{width:26px;height:26px;background:#fff;color:var(--pri);border:2px solid var(--pri);font-size:.85rem}
+.fbody{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.fbody h3{font-size:1.12rem;margin:0 0 2px}
+.fbody p{margin:0}
+.fsafe{display:flex;gap:6px;align-items:center;color:var(--warn);font-size:.88rem;margin:0 0 10px}
+.task{display:flex;gap:10px;align-items:center}
+.task .tx{flex:1;min-width:0}
+.hint{background:#fffbe6;border-color:#e8d27a}
+.hint p{margin:6px 0}
+.rc .ill{margin-top:-2px}
+#coach{display:none}
+#coach.on{display:block}
+#coach .spot{position:fixed;z-index:30;border-radius:16px;box-shadow:0 0 0 9999px rgba(20,25,20,.58);outline:3px solid #ffd54a;pointer-events:none}
+#coach .tip{position:fixed;z-index:32;background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;width:min(320px,calc(100vw - 24px));box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#coach .tip p{margin:4px 0 6px}
+.coach-keep{position:relative;z-index:31}
+@media(prefers-reduced-motion:no-preference){#coach .spot,#coach .tip{transition:top .2s,left .2s,width .2s,height .2s}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="sheetwrap" aria-hidden="true"><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheettitle" tabindex="-1"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="coach"></div>
 <script>
 "use strict";
-/* ต้นแบบเชิงแนวคิด v0.4 — ข้อมูลสังเคราะห์ทั้งหมด ไม่มี network / backend / persistence / การยืนยันตัวตนจริง
+/* ต้นแบบเชิงแนวคิด v0.5 (WS4-R4) — ข้อมูลสังเคราะห์ทั้งหมด ไม่มี network / backend / persistence / การยืนยันตัวตนจริง
    status ของงานใช้สาธิตการโต้ตอบเท่านั้น ไม่ใช่การออกแบบ Task State Machine
    รหัสอ้างอิง (DT/AQ/RP/R-P-D-C-N) เก็บไว้ภายในเพื่อ traceability และแสดงเฉพาะเมื่อเปิดในเครื่องมือเดโม */
 var $=function(s){return document.querySelector(s)};
@@ -146,6 +177,82 @@ var SCN={
    safety:[{id:'s2',k:'storage',st:'open',tk:['DT-010'],tx:'ที่เก็บสาร: ก่อนหน้านี้คุณจดไว้ว่า "ป้ายคำแนะนำเมื่อเกิดอุบัติเหตุยังไม่ครบ" (ข้อมูลตัวอย่าง) ยังไม่มีบันทึกว่าจัดการแล้ว'}],
    issues:[{id:'i1',tk:'DT-008',tx:'ผลตรวจน้ำเดิม: คุณจดไว้ว่า "ไม่แน่ใจว่าเป็นฉบับล่าสุดหรือไม่" (ข้อมูลตัวอย่าง)',st:'open'}]}
 };
+/* ===== v0.5 (WS4-R4) ===== */
+/* UX-18: ประโยชน์สั้น 1 บรรทัดสำหรับ Home (รายละเอียดเต็มแสดงเมื่อเปิดกิจกรรม) */
+var BEN={'DT-001':'บอกครั้งเดียว บันทึกอื่นเติมให้เอง','DT-010':'ลดโอกาสหยิบผิดหรือหกรั่ว','DT-014':'เครื่องมือพร้อมใช้ ไม่ปนกับสารเคมี','DT-011':'รู้ว่ามีสารอะไร หยิบใช้ได้ถูกตัว','DT-008':'รู้ว่าน้ำที่ใช้เหมาะกับการผลิตแค่ไหน','DT-024':'ย้อนดูได้ก่อนเก็บเกี่ยวหรือขาย','DT-027':'รู้ที่มาของผลผลิต','DT-028':'ผลผลิตสะอาด ไม่ปะปน','DT-031':'ย้อนดูได้ว่าผลผลิตไปที่ไหน','DT-038':'ผลิตตรงกับที่ผู้รับซื้อต้องการ'};
+/* UX-20: ข้อความหน้าเลือกรูปแบบ — รหัส A/B/C เก็บภายใน ไม่แสดง */
+var SCNV={A:{t:'ยังไม่ได้รับ GAP',s:'อยากเริ่มพัฒนาฟาร์มและเตรียมความพร้อมเพื่อขอ GAP'},B:{t:'ได้รับ GAP แล้ว',s:'อยากดูแลฟาร์มให้ได้มาตรฐานและพัฒนาต่อไป'},C:{t:'กำลังเตรียมต่ออายุ GAP',s:'อยากทบทวนข้อมูลและเตรียมความพร้อมสำหรับการต่ออายุ'}};
+/* UX-18: Icon เส้น 24px (Embedded SVG ไม่มีไฟล์/URL ภายนอก) — ใช้คู่กับข้อความกำกับเสมอ */
+var IC={
+ today:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ farm:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+ route:'<path d="M6 21V4"/><path d="M6 4h11l-2 3.5L17 11H6"/><circle cx="17" cy="18" r="2"/><path d="M6 18h9"/>',
+ rec:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/><path d="M9 8h6"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16v.5"/>',
+ person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+ flag:'<path d="M5 21V4h12l-2 4 2 4H5"/>',
+ doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
+ alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+ refresh:'<path d="M20 11a8 8 0 10-2 6"/><path d="M20 4v7h-7"/>',
+ chart:'<path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/>',
+ pin:'<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17v.5"/>',
+ camera:'<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ pen:'<path d="M4 20l4-1L19 8l-3-3L5 16z"/>',
+ check:'<path d="M5 12l4 4 10-10"/>',
+ later:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+function ic(k){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>'}
+/* UX-18: ภาพประกอบกิจกรรม 64×64 (แปลง เครื่องมือ พื้นที่จัดเก็บ สมุดบันทึก ฯลฯ) สื่อความหมายของงาน ไม่ใช่ตกแต่ง */
+var TI={
+ 'DT-001':'<rect width="64" height="64" rx="14" fill="#e6f2f7"/><path d="M0 34h64v30H0z" fill="#9ccc7a"/><path d="M6 60l10-24M20 60l6-24M34 60l2-24M48 60l-2-24M60 60l-6-24" stroke="#5c9a45" stroke-width="3"/><circle cx="48" cy="15" r="7" fill="#ffd54a"/><path d="M16 32V22" stroke="#3f7d34" stroke-width="3"/><path d="M16 24c-5 0-8-3-8-7 5 0 8 3 8 7zM16 22c5 0 8-3 8-7-5 0-8 3-8 7z" fill="#3f7d34"/>',
+ 'DT-010':'<rect width="64" height="64" rx="14" fill="#fff3dc"/><rect x="9" y="9" width="46" height="47" rx="4" fill="#fff" stroke="#7a4300" stroke-width="3"/><path d="M9 33h46" stroke="#7a4300" stroke-width="3"/><rect x="15" y="17" width="8" height="14" rx="2" fill="#4c8bd6"/><rect x="27" y="15" width="8" height="16" rx="2" fill="#e24a3b"/><rect x="39" y="19" width="8" height="12" rx="2" fill="#6fae52"/><rect x="15" y="39" width="12" height="12" rx="2" fill="#d9b27a"/><rect x="30" y="39" width="12" height="12" rx="2" fill="#d9b27a"/><rect x="45" y="43" width="7" height="7" rx="1.5" fill="#7a4300"/><path d="M46.5 43v-2.5a2 2 0 014 0V43" stroke="#7a4300" stroke-width="1.8" fill="none"/>',
+ 'DT-014':'<rect width="64" height="64" rx="14" fill="#eef3ea"/><path d="M14 54L36 14" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><path d="M30 9l13 6-4 6-11-4z" fill="#6b7a6b"/><path d="M36 34h20l-3 20H39z" fill="#4c8bd6"/><path d="M38 34q8-11 16 0" stroke="#33302a" stroke-width="2" fill="none"/>',
+ 'DT-011':'<rect width="64" height="64" rx="14" fill="#e8eef7"/><rect x="14" y="10" width="36" height="46" rx="4" fill="#fff" stroke="#3d5a80" stroke-width="3"/><rect x="24" y="6" width="16" height="8" rx="3" fill="#3d5a80"/><path d="M20 24l3 3 5-6M20 36l3 3 5-6" stroke="#2b6a38" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 25h11M33 37h11M20 48h24" stroke="#9aa59a" stroke-width="3" stroke-linecap="round"/>',
+ 'DT-008':'<rect width="64" height="64" rx="14" fill="#e6f2f7"/><path d="M32 7c8 12 14 19 14 27a14 14 0 01-28 0c0-8 6-15 14-27z" fill="#4c8bd6"/><path d="M26 35a6 6 0 006 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M6 57q6-4 12 0t12 0 12 0 12 0" stroke="#4c8bd6" stroke-width="3" fill="none"/>',
+ 'DT-024':'<rect width="64" height="64" rx="14" fill="#fff3dc"/><rect x="9" y="11" width="30" height="42" rx="3" fill="#fff" stroke="#7a4300" stroke-width="3"/><path d="M15 21h18M15 29h18M15 37h12" stroke="#9aa59a" stroke-width="3" stroke-linecap="round"/><rect x="44" y="25" width="12" height="27" rx="3" fill="#e24a3b"/><rect x="47" y="18" width="6" height="8" fill="#7a4300"/><path d="M47 36h6" stroke="#fff" stroke-width="2"/>',
+ 'DT-027':'<rect width="64" height="64" rx="14" fill="#eef3ea"/><circle cx="22" cy="28" r="8" fill="#e24a3b"/><circle cx="33" cy="23" r="8" fill="#6fae52"/><circle cx="44" cy="29" r="8" fill="#e24a3b"/><path d="M9 32h46l-6 22H15z" fill="#b97a3f"/><path d="M15 40h34M17 47h30" stroke="#8a5a2b" stroke-width="2"/>',
+ 'DT-028':'<rect width="64" height="64" rx="14" fill="#e8eef7"/><path d="M11 30h42v23H11z" fill="#6fae52"/><path d="M11 38h42M11 46h42" stroke="#3f7d34" stroke-width="2"/><path d="M20 11v9M15.5 15.5h9M44 8v7M40.5 11.5h7M53 20v5M50.5 22.5h5" stroke="#4c8bd6" stroke-width="3" stroke-linecap="round"/>',
+ 'DT-031':'<rect width="64" height="64" rx="14" fill="#fff3dc"/><rect x="6" y="20" width="32" height="22" rx="2" fill="#2b6a38"/><path d="M38 27h10l9 9v6H38z" fill="#4c8bd6"/><circle cx="16" cy="46" r="5.5" fill="#33302a"/><circle cx="47" cy="46" r="5.5" fill="#33302a"/>',
+ 'DT-038':'<rect width="64" height="64" rx="14" fill="#e8eef7"/><path d="M12 8h25l8 8v40H12z" fill="#fff" stroke="#3d5a80" stroke-width="3"/><path d="M18 22h18M18 30h18M18 38h10" stroke="#9aa59a" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="43" r="9" fill="#fff" stroke="#2b6a38" stroke-width="3"/><path d="M48.5 49.5l6.5 6.5" stroke="#2b6a38" stroke-width="4" stroke-linecap="round"/>',
+ A:'<rect width="64" height="64" rx="14" fill="#eef3ea"/><path d="M8 52h48" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><path d="M32 52V30" stroke="#3f7d34" stroke-width="4"/><path d="M32 34c-10 0-14-8-14-14 8 0 14 6 14 14zM32 30c8 0 13-7 13-13-8 0-13 5-13 13z" fill="#6fae52"/>',
+ B:'<rect width="64" height="64" rx="14" fill="#e6f2f7"/><rect x="9" y="11" width="44" height="32" rx="4" fill="#fff" stroke="#2b6a38" stroke-width="3"/><path d="M17 21h20M17 29h14" stroke="#9aa59a" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="44" r="10" fill="#2b6a38"/><path d="M39 44l4 4 7-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ C:'<rect width="64" height="64" rx="14" fill="#fff3dc"/><rect x="9" y="13" width="40" height="38" rx="4" fill="#fff" stroke="#7a4300" stroke-width="3"/><path d="M9 23h40M19 9v8M39 9v8" stroke="#7a4300" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="46" r="10" fill="#fff" stroke="#2b6a38" stroke-width="3"/><path d="M41.5 45a5 5 0 018.5-3M50 38.5v4h-4" stroke="#2b6a38" stroke-width="2.5" fill="none" stroke-linecap="round"/>'};
+function ill(k,sz){return '<svg class="ill" width="'+sz+'" height="'+sz+'" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+(TI[k]||'')+'</svg>'}
+/* UX-21: Home Walkthrough (Coach Marks) — ข้อความตามตัวอย่างของ Owner */
+var GUIDE=[
+ {sel:'[data-coach="first"]',t:'กิจกรรมแรก',p:'เราเลือกเรื่องที่เหมาะกับฟาร์มของคุณไว้ให้แล้ว ลองเริ่มจากเรื่องนี้ก่อนนะครับ'},
+ {sel:'nav.bottom [data-k="farm"]',t:'ฟาร์ม',p:'ดูและเพิ่มเติมข้อมูลฟาร์มของคุณได้ที่นี่'},
+ {sel:'nav.bottom [data-k="route"]',t:'เส้นทาง',p:'ย้อนดูสิ่งที่คุณทำสำเร็จ และเรื่องที่เราจะพัฒนาต่อไป'},
+ {sel:'nav.bottom [data-k="rec"]',t:'บันทึก',p:'สิ่งที่คุณจดไว้จากการทำงาน จะถูกรวบรวมไว้ที่นี่'}];
+/* UX-21 §5.2: Contextual First-time Guidance — แสดงครั้งละหนึ่งเรื่อง ไม่บังคับ */
+var HINTS={
+ plot:'เริ่มจากชื่อแปลงกับพืชที่ปลูกก็พอ ข้อมูลนี้จะถูกเติมให้ในบันทึกอื่นเอง',
+ photo:'ถ่ายสิ่งที่เห็นจริง เช่น ที่เก็บของ ป้าย หรือแปลง เพื่อย้อนดูภายหลัง (ต้นแบบนี้เป็นการจำลอง ยังไม่เก็บภาพจริง)',
+ first:'ทำสำเร็จเรื่องแรกแล้ว ลองไปดูความก้าวหน้าของคุณในหน้า "เส้นทาง"',
+ rec:'ทุกอย่างที่คุณลงมือทำและจดไว้จะรวมอยู่ที่นี่ ยิ่งสะสมมาก ยิ่งย้อนดูการพัฒนาฟาร์มได้ชัด และใช้เตรียมความพร้อมเมื่อถึงเวลา'};
+function hint(key,extra){
+ if(S.guide||S.hints[key])return '';
+ if(S.hintOn&&S.hintOn.key!==key)return '';
+ S.hintOn={key:key,ctx:S._cx};
+ return '<div class="card hint" role="note"><span class="ttl">'+ic('help')+'<b>แนะนำครั้งแรก</b></span><p>'+HINTS[key]+'</p><div class="row">'+(extra||'')+'<button class="s" data-act="hintok" data-h="'+key+'">เข้าใจแล้ว</button></div></div>';
+}
+/* UX-19: ลำดับแนะนำ — ใช้หลัก WS3 เดิม (Safety → Time-sensitive → Event-based → Follow-up → Roadmap development)
+   ไม่ใช่ Priority Algorithm ใหม่ ไม่ใช่คะแนน ไม่บังคับลำดับ ไม่ใช่ลำดับการผ่าน GAP */
+function journey(){
+ var ids=Object.keys(S.tasks).filter(function(i){return visible(i)&&tk(i).z!==4});
+ function rank(i){var t=tk(i);
+  if(liveSafetyFor(i).length)return 0;
+  if(t.z===2)return 1;
+  if(t.evt)return 2;
+  if(t.st==='partial'||t.st==='problem'||S.issues.some(function(x){return x.st==='open'&&x.tk===i}))return 3;
+  return 4}
+ return ids.map(function(i,k){return [rank(i),k,i]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}).map(function(x){return x[2]});
+}
+/* UX-17: Context-aware — พักกิจกรรมที่ขึ้นกับ AQ-05 เมื่อตอบ "ไม่มี" (ไม่ใช่ Applicability Engine ไม่ใช่การยกเว้นข้อกำหนด)
+   ไม่พักงานที่เริ่มแล้ว มีข้อมูลประกอบ หรือมีเรื่องความปลอดภัยที่ยังไม่จบ */
+function ctxPause(){var p=[];Object.keys(S.tasks).forEach(function(i){var t=tk(i);if(needsAq05(i)&&t.st==='open'&&!t.began&&!hasSupport(i)&&!liveSafetyFor(i).length){t.st='ctxpause';p.push(i)}});return p}
+function ctxResume(){var r=[];Object.keys(S.tasks).forEach(function(i){if(tk(i).st==='ctxpause'){tk(i).st='open';r.push(i)}});return r}
 var PHN={RP0:'เริ่มต้น',RP1:'พื้นฐานความปลอดภัย',RP2:'ทำตามรอบการผลิต',RP3:'ทบทวนและรับมือเหตุผิดปกติ'};
 
 /* F-02: ข้อเสนอปรับกิจกรรมตามบริบท GAP — ใช้ Task เดิม ไม่ใช่ Task Engine เกษตรกรเลือกรับหรือไม่รับเอง */
@@ -163,8 +270,9 @@ function adjFor(ctx){
 
 var S;
 function init(){S={step:'pick',scn:null,tab:'today',day:1,ctx:null,aq01:null,aq22:null,aq05:null,docs:[],project:true,started:false,review:false,welSeen:false,wel:null,showIds:false,pickSel:null,rec:null,name:'',nameHi:false,notesOpen:false,
- tasks:{},ev:[],safety:[],issues:[],notes:[],help:[],props:[],sheet:null,tmp:null,ret:false,sec:false,foldOpen:false,moreOpen:false};
- $('#sheetwrap').classList.remove('on');$('#toast').classList.remove('on');render();}
+ tasks:{},ev:[],safety:[],issues:[],notes:[],help:[],props:[],sheet:null,tmp:null,ret:false,sec:false,foldOpen:false,moreOpen:false,
+ guide:null,guideSeen:false,hints:{},hintOn:null,_cx:''};
+ $('#sheetwrap').classList.remove('on');$('#toast').classList.remove('on');draw();}
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},5000)}
 function tk(id){return S.tasks[id]}
 function dnm(){var n=S.name;return n?(/^คุณ./.test(n)?n:'คุณ'+n):''}
@@ -173,12 +281,13 @@ function hasSupport(id){return S.ev.some(function(e){return e.rec&&e.tasks.index
 function tv(types){return types.map(function(t){return VB[t]+(S.showIds?'('+t+')':'')}).join(' · ')}
 
 function notes(){return '<details class="card mut" data-notes="1"'+(S.notesOpen?' open':'')+'><summary style="min-height:40px;cursor:pointer;display:flex;align-items:center"><b>หมายเหตุเกี่ยวกับต้นแบบ</b>&nbsp;(กดเพื่ออ่าน)</summary><ul><li>ไม่มี backend ไม่เรียก API หรือ AI ไม่เก็บข้อมูลถาวร ปิดหน้าแล้วข้อมูลหาย</li><li>รูป เอกสาร และการขอความช่วยเหลือเป็นการจำลอง</li><li>ถ้อยคำด้านความปลอดภัยและ "ทำแล้วดีอย่างไร" เป็นร่าง ยังไม่ผ่านผู้เชี่ยวชาญ ไม่ใช่คำแนะนำเกษตรกรรม</li><li>ไม่มีคะแนน เปอร์เซ็นต์ หรือการทำนายผลการรับรอง ไม่มีวันหมดอายุหรือเงื่อนไขการต่ออายุ</li><li>ทำแล้ว ≠ บันทึกแล้ว ≠ ผ่านการตรวจ</li><li>ยังไม่ได้ทดสอบกับเกษตรกรจริง</li></ul></details>'}
-function rc(act,v,label,sel,sub,name){return '<label class="rc'+(sel?' sel':'')+'"><input type="radio" name="'+name+'" data-act="'+act+'" data-v="'+esc(v)+'"'+(sel?' checked':'')+'><span><b>'+label+'</b>'+(sub?'<br><span class="mut">'+sub+'</span>':'')+(sel?'<br><span class="chip">✓ เลือกแล้ว</span>':'')+'</span></label>'}
+function rc(act,v,label,sel,sub,name,pic){return '<label class="rc'+(sel?' sel':'')+'"><input type="radio" name="'+name+'" data-act="'+act+'" data-v="'+esc(v)+'"'+(sel?' checked':'')+'>'+(pic?ill(pic,52):'')+'<span><b>'+label+'</b>'+(sub?'<br><span class="mut">'+sub+'</span>':'')+(sel?'<br><span class="chip">✓ เลือกแล้ว</span>':'')+'</span></label>'}
 function vPick(){
- var h='<header class="top"><h1>FarmERP Lite</h1><small>Roadmap to GAP · ต้นแบบเพื่อทบทวนแนวคิด</small></header><main>';
- h+='<div class="card"><span class="chip w">ต้นแบบ · ข้อมูลตัวอย่าง</span><h2 id="pickq" style="margin:6px 0 2px">เลือกเกษตรกรตัวอย่าง</h2><p class="mut" style="margin-top:2px">ทุกคนเริ่มจากการทำความรู้จักฟาร์ม เพราะเรายังไม่รู้จักฟาร์มของคุณ รวมถึงคนที่ได้รับ GAP แล้ว ข้อมูลทั้งหมดเป็นข้อมูลตัวอย่าง</p><div role="radiogroup" aria-labelledby="pickq">';
- ['A','B','C'].forEach(function(k){h+=rc('scnsel',k,esc(SCN[k].n),S.pickSel===k,esc(SCN[k].d),'scn')});
- h+='</div><p class="mut" aria-live="polite">'+(S.pickSel?'เลือกแล้ว กด "ถัดไป" เพื่อไปต่อ':'เลือกหนึ่งรายการ แล้วกด "ถัดไป"')+'</p><button class="p big" data-act="scnnext"'+(S.pickSel?'':' disabled')+'>ถัดไป</button></div>';
+ /* UX-20: Natural & Visual Entry — ใช้กับ Prototype เท่านั้น ไม่ใช่การตัดสินใจ Production Onboarding */
+ var h='<header class="top"><h1>FarmERP Lite</h1><small>Roadmap to GAP</small></header><main>';
+ h+='<div class="card"><h2 id="pickq" style="margin:4px 0 8px">คุณอยากทดลองใช้งานในรูปแบบไหน?</h2><div role="radiogroup" aria-labelledby="pickq">';
+ ['A','B','C'].forEach(function(k){h+=rc('scnsel',k,esc(SCNV[k].t)+R(k),S.pickSel===k,esc(SCNV[k].s),'scn',k)});
+ h+='</div><p class="mut" aria-live="polite">'+(S.pickSel?'พร้อมแล้ว กด "เริ่มต้นการเดินทาง"':'เลือกหนึ่งรูปแบบ')+'</p><button class="p big" data-act="scnnext"'+(S.pickSel?'':' disabled')+'>เริ่มต้นการเดินทาง</button></div>';
  return h+notes()+'</main>';
 }
 var WEL=[
@@ -242,13 +351,14 @@ function vFU(){
  }
  return h+'</main>';
 }
-function chipFor(id){var s=tk(id).st;var m={done:'ทำแล้ว',partial:'ทำบางส่วน',deferred:'เก็บไว้ก่อน',nottoday:'วันนี้ไม่ได้',setaside:'พักไว้ (เปิดกลับได้)',unknown:'ยังไม่แน่ใจ (ยังไม่ถือว่าไม่เกี่ยวกับฟาร์มคุณ)',problem:'พบปัญหา · ติดตามต่อ'};
+function chipFor(id){var s=tk(id).st;var m={done:'ทำแล้ว',partial:'ทำบางส่วน',deferred:'เก็บไว้ก่อน',nottoday:'วันนี้ไม่ได้',setaside:'พักไว้ (เปิดกลับได้)',unknown:'ยังไม่แน่ใจ (ยังไม่ถือว่าไม่เกี่ยวกับฟาร์มคุณ)',problem:'พบปัญหา · ติดตามต่อ',ctxpause:'พักไว้ตามบริบทฟาร์ม (เปิดกลับได้)'};
  var h=s==='open'?'':'<span class="chip '+(s==='done'?'':'w')+'">'+m[s]+'</span>';
  if(hasSupport(id))h+='<span class="chip">มีข้อมูลประกอบ</span>';
  else if(s==='done')h+='<span class="chip g">ยังไม่มีข้อมูลประกอบ</span>';
  return h}
-function taskBtn(id){var x=TASKS[id];
- return '<button class="task" data-act="open" data-id="'+id+'"><span class="t">'+esc(x.t)+'</span>'+R(id)+'<br><span class="mut">'+esc(x.sum)+'</span><br><span class="chip'+(x.sig==='ความปลอดภัย'?' w':' g')+'">'+x.sig+'</span>'+chipFor(id)+'</button>'}
+/* UX-18/19: Compact Card — ภาพ + ชื่อสั้น + ประโยชน์ 1 บรรทัด (รายละเอียดอยู่ในหน้ากิจกรรม) */
+function taskBtn(id,n){var x=TASKS[id],c=chipFor(id),sf=x.sig==='ความปลอดภัย';
+ return '<button class="task" data-act="open" data-id="'+id+'">'+(n?'<span class="num s" aria-hidden="true">'+n+'</span><span class="vh">ลำดับที่ '+n+' </span>':'')+ill(id,44)+'<span class="tx"><span class="t">'+esc(x.t)+'</span>'+R(id)+'<br><span class="mut">'+esc(BEN[id])+'</span>'+(sf||c?'<br>':'')+(sf?'<span class="chip w">ความปลอดภัย</span>':'')+c+'</span></button>'}
 function propCards(){var h='';S.props.forEach(function(p){h+='<div class="card" style="background:var(--info)"><b>ข้อเสนอ (คุณเลือกเอง)</b><p>'+esc(p.tx)+'</p>'+(p.names&&p.names.length?'<p class="mut">เกี่ยวข้องกับ: '+p.names.map(esc).join(', ')+'<br>งานและบันทึกที่ทำไว้แล้วจะอยู่ครบ</p>':'')+'<div class="row"><button class="s p" data-act="propok" data-id="'+p.id+'">รับข้อเสนอ</button><button class="s" data-act="propno" data-id="'+p.id+'">ไม่ใช่ตอนนี้</button></div></div>'});return h}
 /* ---------- Sheets ---------- */
 /* ===== v0.4 additions (WS4-R3) ===== */
@@ -302,12 +412,7 @@ function rmIdx(){
  if(i>=2&&didEv().length>=3&&milestones().length>=4)i=3;
  return i;
 }
-function nextStep(){
- var ids=Object.keys(S.tasks).filter(visible);
- if(!ids.length)return null;
- ids.sort(function(a,b){return (tk(a).z||9)-(tk(b).z||9)});
- return ids[0];
-}
+function nextStep(){return journey()[0]||null}
 
 function render(){
  var h='<div class="proto"><b>ต้นแบบ</b><span>ข้อมูลตัวอย่าง · ไม่ใช่ระบบจริง</span><button data-act="tester" aria-haspopup="dialog">เครื่องมือทดสอบ</button></div>';
@@ -320,10 +425,10 @@ function render(){
 /* UX-09/10: เมนูเดียว ไม่แสดง Reset ซ้ำ ไม่ใช่ส่วนของเกษตรกร */
 function testerSheet(){
  var inApp=S.step==='app';
- return closeX()+'<h2 id="sheettitle" style="margin-top:0">เครื่องมือทดสอบ</h2><p class="mut">ไม่ใช่ส่วนของเกษตรกร ใช้ตรวจต้นแบบเท่านั้น</p><div class="stack"><button class="big" data-act="restartask">เริ่มทดลองใหม่<br><span class="sub">ล้างข้อมูลจำลองทั้งหมด แล้วกลับไปเลือก A/B/C</span></button><button class="big" data-act="comeback"'+(inApp?'':' disabled')+'>จำลอง: กลับมาอีกวัน<br><span class="sub">ใช้ได้หลังเข้าสู่หน้าหลักแล้ว</span></button><button class="big" data-act="replay"'+(S.step==='wel'?' disabled':'')+'>ดูบทแนะนำอีกครั้ง</button></div><label class="ck"><input type="checkbox" data-act="ids"'+(S.showIds?' checked':'')+'><span>แสดงรหัสอ้างอิงเทคนิค (DT/AQ/RP/ชนิดหลักฐาน) สำหรับผู้ทบทวน</span></label><label class="ck"><input type="checkbox" data-act="proj"'+(S.project?' checked':'')+'><span>จำลอง: เป็นผู้เข้าร่วมโครงการที่ได้รับอนุญาต <span class="mut">(สวิตช์เดโม ไม่ใช่การยืนยันตัวตนหรือสิทธิ์จริง)</span></span></label>';
+ return closeX()+'<h2 id="sheettitle" style="margin-top:0">เครื่องมือทดสอบ</h2><p class="mut">ไม่ใช่ส่วนของเกษตรกร ใช้ตรวจต้นแบบเท่านั้น</p><div class="stack"><button class="big" data-act="restartask">เริ่มทดลองใหม่<br><span class="sub">ล้างข้อมูลจำลองทั้งหมด แล้วกลับไปหน้าเลือกรูปแบบ</span></button><button class="big" data-act="comeback"'+(inApp?'':' disabled')+'>จำลอง: กลับมาอีกวัน<br><span class="sub">ใช้ได้หลังเข้าสู่หน้าหลักแล้ว</span></button><button class="big" data-act="replay"'+(S.step==='wel'?' disabled':'')+'>ดูบทแนะนำอีกครั้ง<br><span class="sub">Welcome Journey 3 หน้า</span></button><button class="big" data-act="guide"'+(inApp?'':' disabled')+'>ดูคำแนะนำการใช้งานอีกครั้ง<br><span class="sub">Coach Marks หน้า "วันนี้" · ข้อมูลกิจกรรมไม่ถูกล้าง</span></button></div><label class="ck"><input type="checkbox" data-act="ids"'+(S.showIds?' checked':'')+'><span>แสดงรหัสอ้างอิงเทคนิค (DT/AQ/RP/ชนิดหลักฐาน) สำหรับผู้ทบทวน</span></label><label class="ck"><input type="checkbox" data-act="proj"'+(S.project?' checked':'')+'><span>จำลอง: เป็นผู้เข้าร่วมโครงการที่ได้รับอนุญาต <span class="mut">(สวิตช์เดโม ไม่ใช่การยืนยันตัวตนหรือสิทธิ์จริง)</span></span></label>';
 }
 function restartSheet(){
- return '<h2 id="sheettitle" style="margin-top:0">เริ่มทดลองใหม่?</h2><p>ข้อมูลที่ทดลองไว้จะถูกล้าง และคุณสามารถเลือกเกษตรกรตัวอย่างใหม่ได้</p><div class="row"><button class="big" data-act="close">ยกเลิก</button><button class="p big" data-act="restartgo">เริ่มทดลองใหม่</button></div>';
+ return '<h2 id="sheettitle" style="margin-top:0">เริ่มทดลองใหม่?</h2><p>ข้อมูลที่ทดลองไว้จะถูกล้าง และคุณสามารถเลือกรูปแบบการทดลองใหม่ได้</p><div class="row"><button class="big" data-act="close">ยกเลิก</button><button class="p big" data-act="restartgo">เริ่มทดลองใหม่</button></div>';
 }
 function roadmapHTML(journey){
  var dest=DEST[S.ctx||'unk'],cur=journey?0:rmIdx();
@@ -338,36 +443,33 @@ function roadmapHTML(journey){
 }
 function vApp(){
  var names={today:'วันนี้',farm:'ฟาร์ม',route:'เส้นทาง',rec:'บันทึก'};
- var h='<header class="top"><h1>FarmERP Lite <small style="font-weight:400">· Roadmap to GAP</small></h1><small>'+(S.name?esc(dnm())+' · ':'')+'วันที่ '+S.day+' ของเดโม</small></header><main>';
+ var h='<header class="top hdr"><div><h1>FarmERP Lite <small style="font-weight:400">· Roadmap to GAP</small></h1><small>'+(S.name?esc(dnm())+' · ':'')+'วันที่ '+S.day+' ของเดโม</small></div><button class="s hbtn" data-act="guide" aria-label="วิธีใช้ ดูคำแนะนำการใช้งานอีกครั้ง">'+ic('help')+'วิธีใช้</button></header><main>';
  h+=S.tab==='today'?vToday():S.tab==='farm'?vFarm():S.tab==='route'?vRoute():vRec();
  h+='</main><nav class="bottom" aria-label="เมนูหลัก">';
- ['today','farm','route','rec'].forEach(function(k){h+='<button data-act="tab" data-k="'+k+'"'+(S.tab===k?' aria-current="page"':'')+'>'+names[k]+'</button>'});
+ ['today','farm','route','rec'].forEach(function(k){h+='<button data-act="tab" data-k="'+k+'"'+(S.tab===k?' aria-current="page"':'')+'>'+ic(k)+'<span>'+names[k]+'</span></button>'});
  return h+'</nav>';
 }
 function vToday(){
+ /* UX-19 Guided Daily Journey: ทักทาย → ความปลอดภัย → กิจกรรมแนะนำ (Featured) → ถัดไป (Compact) → เก็บไว้ทำวันหลัง */
  var h='<div class="greet"><h2 style="margin:6px 0 2px">'+(S.name?'สวัสดี '+esc(dnm()):'สวัสดี')+'</h2><p class="mut" style="margin:0 0 6px">ค่อย ๆ ไปทีละก้าว ตามความพร้อมของคุณ</p></div>';
- if(S.ret)h+='<div class="card" style="background:var(--pri2)"><b>ยินดีต้อนรับกลับ</b><p>ช่วงที่ผ่านมาฟาร์มมีอะไรเปลี่ยนแปลงบ้างไหม?</p><div class="row"><button class="s p" data-act="retok">ไม่มี ดูงานวันนี้</button><button class="s" data-act="retchg">มี ขอทบทวนข้อมูลฟาร์ม</button></div><p class="mut">งานที่ไม่รีบเก็บไว้ในพับ "เก็บไว้ทำวันหลัง" ให้แล้ว</p></div>';
+ if(S.ret)h+='<div class="card" style="background:var(--pri2)"><b>ยินดีต้อนรับกลับ</b><p>ช่วงที่ผ่านมาฟาร์มมีอะไรเปลี่ยนแปลงบ้างไหม?</p><div class="row"><button class="s p" data-act="retok">ไม่มี ดูงานวันนี้</button><button class="s" data-act="retchg">มี ขอทบทวนข้อมูลฟาร์ม</button></div><p class="mut">งานที่ไม่รีบเก็บไว้ใน "เก็บไว้ทำวันหลัง" ให้แล้ว</p></div>';
  var live=S.safety.filter(function(x){return x.st!=='reported'});
- h+='<section class="card zone1" aria-label="ดูแลฟาร์มอย่างปลอดภัย"><h2 style="margin:0 0 6px">ดูแลฟาร์มอย่างปลอดภัย</h2>';
- if(!live.length)h+='<p class="mut" style="margin:0">ตอนนี้เรายังไม่มีข้อมูลความปลอดภัยที่ต้องเตือนจากสิ่งที่คุณบอกไว้ ซึ่งไม่ได้แปลว่าฟาร์มไม่มีความเสี่ยง ถ้าสงสัยเรื่องไหน จดไว้ถามได้</p>';
+ h+='<section class="card zone1'+(S.guide&&live.length?' coach-keep':'')+'" aria-label="ดูแลฟาร์มอย่างปลอดภัย"><h2 class="ttl" style="margin:0 0 6px">'+ic('shield')+'ดูแลฟาร์มอย่างปลอดภัย</h2>';
+ if(!live.length)h+='<p class="mut" style="margin:0">ยังไม่มีเรื่องที่ต้องเตือนจากสิ่งที่คุณบอกไว้ ไม่ได้แปลว่าฟาร์มไม่มีความเสี่ยง สงสัยเรื่องไหน จดไว้ถามได้</p>';
  live.forEach(function(x){h+=safetyCard(x)});
  h+='</section>';
- var ids=Object.keys(S.tasks);
- var z2=ids.filter(function(i){return tk(i).z===2&&visible(i)});
- var z3=ids.filter(function(i){return tk(i).z===3&&visible(i)});
- var over=z2.slice(4).concat(z3.slice(2));z2=z2.slice(0,4);z3=z3.slice(0,2);
- h+='<h2>วันนี้เรามาทำอะไรกันดี?</h2>';
- if(!z2.length)h+='<p class="mut">วันนี้ยังไม่มีงานที่ผูกกับช่วงเวลา</p>';
- z2.forEach(function(i){h+=taskBtn(i)});
- h+='<h2>อีกก้าวของการพัฒนาฟาร์ม</h2>';
- if(!z3.length)h+='<p class="mut">ยังไม่มีงานพัฒนาที่เสนอ</p>';
- z3.forEach(function(i){h+=taskBtn(i)});
+ var ids=Object.keys(S.tasks),j=journey(),f=j[0],nx=j.slice(1,5),over=j.slice(5);
+ h+='<h2 class="sec">'+ic('flag')+'วันนี้เริ่มจากเรื่องนี้</h2>';
+ if(f){var fx=TASKS[f],fs=liveSafetyFor(f).length,ft=tk(f);
+  h+='<section class="card feat" data-coach="first" aria-labelledby="featT"><div class="fhead"><span class="num" aria-hidden="true">1</span><span>แนะนำให้เริ่ม<span class="vh"> ลำดับที่ 1</span></span></div><div class="fbody">'+ill(f,84)+'<div><h3 id="featT">'+esc(fx.t)+R(f)+'</h3><p>'+esc(BEN[f])+'</p><div>'+chipFor(f)+(ft.began&&ft.st==='open'?'<span class="chip">เริ่มแล้ว</span>':'')+'</div></div></div>'+(fs?'<p class="fsafe">'+ic('shield')+'มีเรื่องความปลอดภัยที่เกี่ยวข้อง ดูด้านบน</p>':'')+'<button class="p big" data-act="open" data-id="'+f+'">'+(ft.began&&ft.st==='open'?'ทำต่อ':'เริ่มเรื่องนี้')+'</button></section>';
+ }else h+='<section class="card feat" data-coach="first"><p style="margin:0">ตอนนี้ยังไม่มีเรื่องที่แนะนำเพิ่ม ดูเรื่องที่เก็บไว้ด้านล่าง หรือทบทวนข้อมูลฟาร์มได้ที่หน้า "ฟาร์ม"</p></section>';
+ if(nx.length){h+='<h2 class="sec">'+ic('route')+'เรื่องถัดไป</h2>';nx.forEach(function(i,k){h+=taskBtn(i,k+2)});h+='<p class="mut" style="margin-top:2px">เลือกทำเรื่องไหนก่อนก็ได้ ลำดับเป็นเพียงคำแนะนำ</p>'}
  h+=propCards();
- var folded=ids.filter(function(i){var s=tk(i).st;return s==='deferred'||s==='nottoday'||s==='setaside'||s==='unknown'||(tk(i).z===4&&visible(i))}).concat(over);
- h+='<details class="card" data-fold="1"'+(S.foldOpen?' open':'')+'><summary style="min-height:40px;cursor:pointer">เก็บไว้ทำวันหลัง ('+folded.length+')</summary>';
+ var folded=ids.filter(function(i){var s=tk(i).st;return s==='deferred'||s==='nottoday'||s==='setaside'||s==='unknown'||s==='ctxpause'||(tk(i).z===4&&visible(i))}).concat(over);
+ h+='<details class="card" data-fold="1"'+(S.foldOpen?' open':'')+'><summary style="min-height:40px;cursor:pointer;display:flex;align-items:center;gap:8px">'+ic('later')+'เก็บไว้ทำวันหลัง ('+folded.length+')</summary>';
  if(!folded.length)h+='<p class="mut">ยังไม่มี</p>';
  folded.forEach(function(i){h+=taskBtn(i)});
- h+='<p class="mut">งานที่เก็บไว้ก่อน กลับมาทำเมื่อสะดวก ไม่ใช่งานค้างหรือความผิดพลาด</p></details>';
+ h+='<p class="mut">กลับมาทำเมื่อสะดวก ไม่ใช่งานค้างหรือความผิดพลาด</p></details>';
  var dn=ids.filter(function(i){return tk(i).st==='done'});
  if(dn.length){h+='<details class="card"><summary style="min-height:40px;cursor:pointer">ทำแล้ว ('+dn.length+')</summary>';dn.forEach(function(i){h+=taskBtn(i)});h+='</details>'}
  return h;
@@ -384,26 +486,27 @@ function safetyCard(x){
  if(x.st!=='open')h+='<button class="s" data-act="reported" data-id="'+x.id+'">'+(x.k==='harvest'?'ฉันได้ข้อมูลชัดเจนแล้ว':'ฉันจัดการแล้ว')+'</button>';
  return h+'<button class="s l" data-act="help" data-ref="'+x.id+'">'+(S.project?'จดไว้ / ขอความช่วยเหลือ':'จดไว้ถาม')+'</button></div></div>';
 }
-function sumCard(title,body,btn){return '<div class="card"><b>'+title+'</b>'+body+(btn||'')+'</div>'}
+function sumCard(title,body,btn,ico){return '<div class="card"><b class="ttl">'+(ico?ic(ico):'')+title+'</b>'+body+(btn||'')+'</div>'}
 function editBtn(topic,label){return '<div class="row"><button class="s" data-act="edit" data-t="'+topic+'">'+(label||'แก้ไข')+'</button></div>'}
 function vFarm(){
- var h='<h2 style="margin-top:6px">ฟาร์มของฉัน</h2><p class="mut" style="margin-top:0">สิ่งที่คุณบอกเรา เปลี่ยนได้ทุกเมื่อ ไม่ใช่สถานะที่ตรวจสอบแล้ว สิ่งที่เรายังไม่รู้ไม่ได้แปลว่าคุณไม่เคยทำ</p>'+propCards();
- h+=sumCard('ชื่อที่ให้เราเรียก','<p style="margin:4px 0">'+(S.name?esc(dnm()):'ยังไม่ได้ระบุ เราจะทักทายทั่วไป')+'</p>',editBtn('name'));
+ var h='<h2 class="ttl" style="margin-top:6px">'+ic('farm')+'ฟาร์มของฉัน</h2><p class="mut" style="margin-top:0">สิ่งที่คุณบอกเรา แก้ได้ทุกเมื่อ ไม่ใช่สถานะที่ตรวจสอบแล้ว</p>'+propCards();
+ h+=sumCard('ชื่อที่ให้เราเรียก','<p style="margin:4px 0">'+(S.name?esc(dnm()):'ยังไม่ได้ระบุ เราจะทักทายทั่วไป')+'</p>',editBtn('name'),'person');
  var p=plots();
  var pb=p.length?'<ul>'+p.map(function(x){return '<li>'+esc(x.n)+(x.c?' · '+esc(x.c):'')+'</li>'}).join('')+'</ul><p class="mut">ดึงมาจากสิ่งที่คุณบันทึกในหน้า "วันนี้" ไม่ต้องกรอกซ้ำ</p>':'<p class="mut" style="margin:4px 0">ยังไม่มีข้อมูลแปลง เมื่อคุณบันทึกข้อมูลแปลง แปลงจะมาอยู่ที่นี่เอง และถูกเติมให้ในบันทึกอื่น</p>';
- h+=sumCard('แปลงของฉัน',pb,'<div class="row"><button class="s'+(p.length?'':' p')+'" data-act="plotstart">'+(p.length?'เพิ่มหรือแก้ไขข้อมูลแปลง':'เริ่มบันทึกข้อมูลแปลง')+'</button></div>');
- h+=sumCard('เป้าหมายของฉัน','<p style="margin:4px 0">'+esc(DEST[S.ctx||'unk'])+'</p><p class="mut" style="margin:0">บริบทตอนนี้: '+esc(CTX[S.ctx||'unk'])+'</p>',editBtn('ctx','เปลี่ยนเป้าหมาย'));
+ h+=sumCard('แปลงของฉัน',pb,'<div class="row"><button class="s'+(p.length?'':' p')+'" data-act="plotstart">'+(p.length?'เพิ่มหรือแก้ไขข้อมูลแปลง':'เริ่มบันทึกข้อมูลแปลง')+'</button></div>','pin');
+ h+=sumCard('เป้าหมายของฉัน','<p style="margin:4px 0">'+esc(DEST[S.ctx||'unk'])+'</p><p class="mut" style="margin:0">บริบทตอนนี้: '+esc(CTX[S.ctx||'unk'])+'</p>',editBtn('ctx','เปลี่ยนเป้าหมาย'),'flag');
+ var paused=Object.keys(S.tasks).filter(function(i){return tk(i).st==='ctxpause'});
  var dc=S.docs.map(function(d){return '<li>'+esc(DOCS[d].n)+'</li>'}).join('');
- h+=sumCard('ข้อมูลและเอกสารของฟาร์ม','<ul style="margin:4px 0"><li>พืชที่ปลูกเป็นพืชอาหาร: '+esc(S.aq01||'ยังไม่ได้ตอบ')+(S.showIds?' [AQ-01]':'')+'</li><li>มีสารเคมีเกษตรที่ฟาร์ม: '+esc(S.aq05||'ยังไม่ได้ถาม')+(S.showIds?' [AQ-05]':'')+'</li><li>เคยจดบันทึกเกี่ยวกับฟาร์ม: '+esc(RECL[S.rec]||'ยังไม่ได้ตอบ')+'</li><li>วิธีจดที่สะดวก: '+esc(S.aq22||'ยังไม่ระบุ')+(S.showIds?' [AQ-22]':'')+'</li></ul>'+(dc?'<p style="margin:4px 0"><b>บันทึกและเอกสารเดิม</b> <span class="mut">(ไม่ได้แปลว่าผ่านการตรวจ)</span></p><ul>'+dc+'</ul>':'<p class="mut">ยังไม่มีบันทึกหรือเอกสารเดิมที่เลือกไว้</p>'),'<div class="row"><button class="s" data-act="edit" data-t="ans">แก้คำตอบ</button><button class="s" data-act="edit" data-t="docs">เลือกเอกสารเดิม</button></div>');
+ h+=sumCard('ข้อมูลและเอกสารของฟาร์ม','<ul style="margin:4px 0"><li>พืชที่ปลูกเป็นพืชอาหาร: '+esc(S.aq01||'ยังไม่ได้ตอบ')+(S.showIds?' [AQ-01]':'')+'</li><li>มีสารเคมีเกษตรที่ฟาร์ม: '+esc(S.aq05||'ยังไม่ได้ถาม')+(S.showIds?' [AQ-05]':'')+(paused.length?'<br><span class="mut">พักกิจกรรมที่เกี่ยวข้องไว้ '+paused.length+' เรื่องตามคำตอบนี้ ไม่ใช่การยกเว้นข้อกำหนด GAP</span>':'')+'</li><li>เคยจดบันทึกเกี่ยวกับฟาร์ม: '+esc(RECL[S.rec]||'ยังไม่ได้ตอบ')+'</li><li>วิธีจดที่สะดวก: '+esc(S.aq22||'ยังไม่ระบุ')+(S.showIds?' [AQ-22]':'')+'</li></ul>'+(dc?'<p style="margin:4px 0"><b>บันทึกและเอกสารเดิม</b> <span class="mut">(ไม่ได้แปลว่าผ่านการตรวจ)</span></p><ul>'+dc+'</ul>':'<p class="mut">ยังไม่มีบันทึกหรือเอกสารเดิมที่เลือกไว้</p>'),'<div class="row"><button class="s" data-act="edit" data-t="ans">แก้คำตอบ</button><button class="s" data-act="aq05open">คำตอบเรื่องสารเคมี</button><button class="s" data-act="edit" data-t="docs">เลือกเอกสารเดิม</button></div>','doc');
  var oi=openFollow();
- if(oi.length)h+=sumCard('เรื่องที่ควรติดตาม (จากบันทึกของคุณเอง)',oi.map(function(x){return '<p style="margin:4px 0">• '+esc(x.tx)+'</p>'}).join('')+(S.ctx==='renew'?'<p class="mut">ต้นแบบนี้ยังไม่มีวันหมดอายุ กำหนดต่ออายุ หรือเงื่อนไขการต่ออายุ เพราะยังไม่ได้ตรวจสอบ</p>':''));
- h+=sumCard('ทบทวนข้อมูลฟาร์ม','<p class="mut" style="margin:4px 0">ฟาร์มเปลี่ยนไปไหม? ไล่ทบทวนทีละข้อได้ งานและบันทึกเดิมอยู่ครบ</p>','<div class="row"><button class="s" data-act="review">ทบทวนข้อมูลฟาร์มทีละข้อ</button></div>');
+ if(oi.length)h+=sumCard('เรื่องที่ควรติดตาม (จากบันทึกของคุณเอง)',oi.map(function(x){return '<p style="margin:4px 0">• '+esc(x.tx)+'</p>'}).join('')+(S.ctx==='renew'?'<p class="mut">ต้นแบบนี้ยังไม่มีวันหมดอายุ กำหนดต่ออายุ หรือเงื่อนไขการต่ออายุ เพราะยังไม่ได้ตรวจสอบ</p>':''),'','alert');
+ h+=sumCard('ทบทวนข้อมูลฟาร์ม','<p class="mut" style="margin:4px 0">ฟาร์มเปลี่ยนไปไหม? ไล่ทบทวนทีละข้อได้ งานและบันทึกเดิมอยู่ครบ</p>','<div class="row"><button class="s" data-act="review">ทบทวนข้อมูลฟาร์มทีละข้อ</button></div>','refresh');
  return h;
 }
 function vRoute(){
- var h='<h2 style="margin-top:6px">เส้นทางของฉัน</h2>'+roadmapHTML(false)+propCards();
+ var h='<h2 class="ttl" style="margin-top:6px">'+ic('route')+'เส้นทางของฉัน</h2>'+roadmapHTML(false)+propCards();
  var did=didEv(),rec=recEv(),dev=Object.keys(S.tasks).filter(function(i){return tk(i).st==='partial'||tk(i).st==='problem'||(tk(i).began&&tk(i).st==='open')}),fl=openFollow(),ns=nextStep();
- h+='<div class="card"><h2 style="margin-top:0">ความก้าวหน้าของ'+(S.name?esc(dnm()):'คุณ')+'</h2>';
+ h+='<div class="card"><h2 class="ttl" style="margin-top:0">'+ic('chart')+'ความก้าวหน้าของ'+(S.name?esc(dnm()):'คุณ')+'</h2>';
  if(!S.ev.length)h+='<p class="mut">ยังไม่มีกิจกรรมในการทดลองนี้ ลองเริ่มจากหน้า "วันนี้" เมื่อคุณลงมือทำหรือบันทึก ความก้าวหน้าจะมาแสดงที่นี่</p>';
  else{
   h+='<p><b>สิ่งที่ลงมือทำแล้ว:</b> '+(did.length?did.map(function(e){return esc(TASKS[e.tasks[0]].t)+(e.kind==='partial'?' (ทำบางส่วน)':'')}).join(', '):'ยังไม่มี')+'</p>';
@@ -413,11 +516,11 @@ function vRoute(){
  h+='<p><b>เรื่องที่ควรติดตาม:</b> '+(fl.length?fl.length+' เรื่อง (ดูที่ "บันทึก")':'ยังไม่มี')+'</p>';
  h+='<p style="margin-bottom:0"><b>ก้าวต่อไป:</b> '+(ns?'<button class="s l" data-act="open" data-id="'+ns+'">'+esc(TASKS[ns].t)+'</button>':'ยังไม่มีงานที่เสนอ')+'</p><p class="mut" style="margin-bottom:0">ความก้าวหน้านี้นับจากกิจกรรมของคุณเท่านั้น ไม่ใช่ความสอดคล้องกับ GAP</p></div>';
  var m=milestones();
- h+='<div class="card"><h2 style="margin-top:0">หมุดหมายของคุณ</h2>';
+ h+='<div class="card"><h2 class="ttl" style="margin-top:0">'+ic('pin')+'หมุดหมายของคุณ</h2>';
  if(!m.length)h+='<p class="mut">ยังไม่มีหมุดหมายตอนนี้ หมุดหมายจะปรากฏเมื่อคุณลงมือทำและมีข้อมูลรองรับ</p>';
  m.forEach(function(x){h+='<p style="margin:6px 0"><span class="chip">✓</span> <b>'+esc(x[0])+'</b><br><span class="mut">'+esc(x[1])+'</span></p>'});
  h+='</div>';
- h+='<div class="card" style="background:var(--pri2)"><h2 style="margin-top:0">ทบทวนความพร้อมของฟาร์ม</h2><p style="margin:4px 0">คุณค่อย ๆ ทบทวนและพัฒนาฟาร์มระหว่างทางได้ ไม่ต้องรอเตรียมทุกอย่างในวันตรวจ GAP</p><p class="mut" style="margin:4px 0">'+esc(FOCUS[S.ctx||'unk'])+'</p><div class="row"><button class="s p" data-act="assess">ดูตัวอย่างการทบทวน (จำลอง)</button></div></div>';
+ h+='<div class="card" style="background:var(--pri2)"><h2 class="ttl" style="margin-top:0">'+ic('search')+'ทบทวนความพร้อมของฟาร์ม</h2><p style="margin:4px 0">คุณค่อย ๆ ทบทวนและพัฒนาฟาร์มระหว่างทางได้ ไม่ต้องรอเตรียมทุกอย่างในวันตรวจ GAP</p><p class="mut" style="margin:4px 0">'+esc(FOCUS[S.ctx||'unk'])+'</p><div class="row"><button class="s p" data-act="assess">ดูตัวอย่างการทบทวน (จำลอง)</button></div></div>';
  return h;
 }
 function assessSheet(){
@@ -431,12 +534,12 @@ function assessSheet(){
  return h;
 }
 function vRec(){
- var h='<h2 style="margin-top:6px">บันทึกของฉัน</h2><p class="mut" style="margin-top:0">สิ่งที่คุณลงมือทำ เรียงตามเวลา ย้อนกลับมาดูได้ <b>ทำแล้ว</b> = คุณบอกว่าทำ · <b>มีข้อมูลประกอบ</b> = มีข้อมูลที่จด รูป หรือเอกสาร · การตรวจสอบอยู่นอกระบบนี้</p><div class="row"><button class="s p" data-act="help" data-ref="" data-intent="note">จดบันทึก</button><button class="s" data-act="photo">บันทึกภาพ (จำลอง)</button></div>';
+ var h='<h2 class="ttl" style="margin-top:6px">'+ic('rec')+'บันทึกของฉัน</h2>'+hint('rec')+'<p class="mut" style="margin-top:0">เรียงตามเวลา · <b>ทำแล้ว</b> = คุณบอกว่าทำ · <b>มีข้อมูลประกอบ</b> = มีข้อมูลที่จด รูป หรือเอกสาร · การตรวจสอบอยู่นอกระบบนี้</p><div class="row"><button class="s p" data-act="help" data-ref="" data-intent="note">'+ic('pen')+' จดบันทึก</button><button class="s" data-act="photo">'+ic('camera')+' บันทึกภาพ (จำลอง)</button></div>';
  if(!S.ev.length)h+='<p class="mut">ยังไม่มีบันทึก ลองทำงานในหน้า "วันนี้" แล้วเรื่องราวของฟาร์มจะมาอยู่ที่นี่</p>';
  var KL={done:'ลงมือทำแล้ว',partial:'ทำบางส่วน',problem:'พบปัญหา',rec:'บันทึกข้อมูล'},lastDay=0;
  S.ev.forEach(function(e){
   if(e.day!==lastDay){lastDay=e.day;h+='<h3>วันที่ '+e.day+' ของเดโม</h3>'}
-  h+='<div class="card"><b>'+esc(TASKS[e.tasks[0]].t)+R(e.tasks[0])+'</b><br><span class="chip'+(e.kind==='problem'?' w':'')+'">'+KL[e.kind]+'</span>'+(e.rec?'<span class="chip">มีข้อมูลประกอบ</span>':'<span class="chip g">ยังไม่มีข้อมูลประกอบ</span>')+(e.photo?'<span class="chip g">ภาพ (จำลอง)</span>':'')+(e.ex?'<span class="chip">เอกสารเดิม</span>':'')+'<p style="margin:4px 0">'+esc(e.sum)+'</p></div>';
+  h+='<div class="card" style="display:flex;gap:10px;align-items:flex-start">'+ill(e.tasks[0],40)+'<div style="flex:1;min-width:0"><b>'+esc(TASKS[e.tasks[0]].t)+R(e.tasks[0])+'</b><br><span class="chip'+(e.kind==='problem'?' w':'')+'">'+KL[e.kind]+'</span>'+(e.rec?'<span class="chip">มีข้อมูลประกอบ</span>':'<span class="chip g">ยังไม่มีข้อมูลประกอบ</span>')+(e.photo?'<span class="chip g">ภาพ (จำลอง)</span>':'')+(e.ex?'<span class="chip">เอกสารเดิม</span>':'')+'<p style="margin:4px 0">'+esc(e.sum)+'</p></div></div>';
  });
  h+='<h3>เรื่องที่ควรติดตาม</h3>';
  var any=false;
@@ -450,7 +553,7 @@ function vRec(){
  return h;
 }
 function photoSheet(){
- return closeX()+'<h2 id="sheettitle" style="margin-top:0">บันทึกภาพ</h2><div class="card" style="background:var(--warnbg)"><b>ตัวอย่างหน้าจอ (Prototype Placeholder)</b><p style="margin:4px 0">ต้นแบบนี้ยังไม่มีระบบเก็บภาพ ปัจจุบันเพิ่มภาพ (จำลอง) ได้ตอนบันทึกงานในหน้า "วันนี้"</p></div><button class="big" data-act="close">เข้าใจแล้ว</button>';
+ return closeX()+'<h2 id="sheettitle" style="margin-top:0">บันทึกภาพ</h2>'+hint('photo')+'<div class="card" style="background:var(--warnbg)"><b>ตัวอย่างหน้าจอ (Prototype Placeholder)</b><p style="margin:4px 0">ต้นแบบนี้ยังไม่มีระบบเก็บภาพ ปัจจุบันเพิ่มภาพ (จำลอง) ได้ตอนบันทึกงานในหน้า "วันนี้"</p></div><button class="big" data-act="close">เข้าใจแล้ว</button>';
 }
 function editSheet(){
  var t=S.sheet.t,h=closeX();
@@ -475,25 +578,36 @@ function formFields(id,T){
  var x=TASKS[id],h='';
  (x.fields||[]).forEach(function(f,i){h+='<label class="fld">'+esc(f[0])+'<input type="text" data-in="f'+i+'" value="'+esc(T['f'+i]||'')+'" placeholder="'+esc(f[1])+'"></label>'});
  (x.check||[]).forEach(function(c,i){h+='<label class="ck"><input type="checkbox" data-act="chk" data-i="'+i+'"'+(T.ck&&T.ck[i]?' checked':'')+'><span>'+esc(c)+'</span></label>'});
- h+='<div class="row"><button class="s" aria-pressed="'+!!T.photo+'" data-act="tog" data-k="photo">ถ่ายรูป (จำลอง)</button>';
+ h+=hint('photo')+'<div class="row"><button class="s" aria-pressed="'+!!T.photo+'" data-act="tog" data-k="photo">'+ic('camera')+' ถ่ายรูป (จำลอง)</button>';
  if(x.doc&&S.docs.indexOf(x.doc)>=0)h+='<button class="s" aria-pressed="'+!!T.doc+'" data-act="tog" data-k="doc">ใช้เอกสารเดิม</button>';
  return h+'</div><label class="fld">หมายเหตุ<textarea data-in="note" rows="2">'+esc(T.note||'')+'</textarea></label>';
 }
 function cardSheet(){
  var id=S.sheet.id,x=TASKS[id],t=tk(id),m=S.sheet.mode,ty=ACT[id],L=AL[ty],T=S.tmp||{};
- var h=closeX()+'<h2 id="sheettitle" style="margin-top:0">'+esc(x.t)+R(id)+'</h2><div>'+chipFor(id)+(t.began&&(t.st==='open')?'<span class="chip">เริ่มแล้ว</span>':'')+'</div>';
- if(m==='after')return h+'<div class="card" style="background:var(--pri2)"><b>'+esc(S.sheet.msg)+'</b>'+(S.sheet.use?'<p style="margin:6px 0 0">'+esc(S.sheet.use)+'</p>':'')+'</div><button class="p big" data-act="close">เรียบร้อย</button>';
+ var h=closeX()+'<div class="ttl" style="gap:12px">'+ill(id,56)+'<h2 id="sheettitle" style="margin:0">'+esc(x.t)+R(id)+'</h2></div><div>'+chipFor(id)+(t.began&&(t.st==='open')?'<span class="chip">เริ่มแล้ว</span>':'')+'</div>';
+ if(m==='after')return h+'<div class="card" style="background:var(--pri2)"><b>'+esc(S.sheet.msg)+'</b>'+(S.sheet.use?'<p style="margin:6px 0 0">'+esc(S.sheet.use)+'</p>':'')+'</div>'+(S.sheet.first?hint('first','<button class="s l" data-act="goroute">ไปดูเส้นทาง</button>'):'')+'<button class="p big" data-act="close">เรียบร้อย</button>';
  liveSafetyFor(id).forEach(function(s){h+='<div class="card zone1"><b>ดูแลฟาร์มอย่างปลอดภัย</b><p style="margin:4px 0">'+esc(s.tx)+'</p>'+(s.st==='ack'?'<p class="mut">รับทราบแล้ว แต่เรื่องนี้ยังไม่จบ ไม่ได้แปลว่าเก็บเกี่ยวหรือขายได้</p>':'')+'</div>'});
  if(m==='q'){
-  var a=S.aq05;
-  return h+'<div class="card" style="background:var(--info)"><b id="aq5q">ที่ฟาร์มมีสารเคมีเกษตรเก็บไว้หรือใช้อยู่ไหม?</b><p class="mut" style="margin:4px 0">ตอบสั้น ๆ เพื่อให้เราแสดงสิ่งที่เหมาะกับคุณ ยังไม่แน่ใจไม่ได้แปลว่าไม่เกี่ยวกับฟาร์มคุณ</p><div role="radiogroup" aria-labelledby="aq5q">'+['มี','ไม่มี','ยังไม่แน่ใจ'].map(function(v){return rc('aq05pick',v,v,a===v,'','aq05q')}).join('')+'</div></div><div class="stack"><button class="p big" data-act="qnext"'+(a?'':' disabled')+'>ถัดไป</button><button class="big" data-act="qlater">ขอตอบทีหลัง</button></div>';
+  var a=S.sheet.pick;
+  return h+'<div class="card" style="background:var(--info)"><b id="aq5q">ที่ฟาร์มมีสารเคมีเกษตรเก็บไว้หรือใช้อยู่ไหม?</b><p class="mut" style="margin:4px 0">ตอบสั้น ๆ เพื่อให้เราแสดงสิ่งที่เหมาะกับฟาร์มคุณ</p><div role="radiogroup" aria-labelledby="aq5q">'+[['มี','เข้าสู่การ'+(ACT[id]==='rec'?'บันทึก':'สำรวจ')+'ต่อ'],['ไม่มี','เราจะเก็บคำตอบไว้ แล้วไปดูเรื่องอื่นก่อน'],['ยังไม่แน่ใจ','เราจะอธิบายเพิ่ม และเก็บเรื่องนี้ไว้ทบทวน']].map(function(v){return rc('aq05pick',v[0],v[0],a===v[0],v[1],'aq05q')}).join('')+'</div></div><div class="stack"><button class="p big" data-act="qnext"'+(a?'':' disabled')+'>ถัดไป</button><button class="big" data-act="qlater">ขอตอบทีหลัง</button></div>';
+ }
+ /* UX-17: ตอบ "ไม่มี" — ไม่เข้าแบบสำรวจต่อทันที พักตามบริบท แนะนำเรื่องอื่น */
+ if(m==='ctxno'){
+  var pz=S.sheet.paused||[],sug=journey()[0];
+  h+='<div class="card" style="background:var(--pri2)"><p class="ttl" style="margin:0">'+ic('check')+'<b>เข้าใจแล้วครับ เราจะเก็บข้อมูลนี้ไว้ และไปดูเรื่องอื่นที่เหมาะกับฟาร์มของคุณกันก่อนนะ</b></p>'+(pz.length?'<p class="mut" style="margin:6px 0 0">พักไว้ก่อน: '+pz.map(function(i){return esc(TASKS[i].t)}).join(', ')+'</p>':'')+'<p class="mut" style="margin:6px 0 0">ไม่ได้แปลว่าผ่านหรือได้รับการยกเว้นข้อกำหนด GAP ถ้าวันหนึ่งมีสารเคมีเกษตร แก้คำตอบได้ที่หน้า "ฟาร์ม" แล้วเรื่องนี้จะกลับมา</p></div>';
+  if(sug)return h+'<div class="card task" style="cursor:default">'+ill(sug,44)+'<span class="tx"><span class="mut">เรื่องที่แนะนำต่อ</span><br><b>'+esc(TASKS[sug].t)+'</b><br><span class="mut">'+esc(BEN[sug])+'</span></span></div><div class="stack"><button class="p big" data-act="open" data-id="'+sug+'">ไปที่เรื่องนี้</button><button class="big" data-act="home">กลับหน้าหลัก</button></div><button class="s l" data-act="aq05open">เปลี่ยนคำตอบ</button>';
+  return h+'<button class="p big" data-act="home">กลับหน้าหลัก</button><button class="s l" data-act="aq05open">เปลี่ยนคำตอบ</button>';
+ }
+ /* UX-17: ยังไม่แน่ใจ — อธิบายเพิ่มและเก็บไว้ทบทวน (ไม่เท่ากับไม่เกี่ยวข้อง) */
+ if(m==='ctxunsure'){
+  return h+'<div class="card" style="background:var(--info)"><b>ไม่เป็นไร เราเก็บเรื่องนี้ไว้ทบทวนก่อน</b><p style="margin:6px 0">สารเคมีเกษตร หมายถึงสารที่ใช้กับพืชหรือศัตรูพืช เช่น สารกำจัดแมลง สารกำจัดวัชพืช หรือสารป้องกันโรคพืช ทั้งที่เก็บไว้และที่ใช้อยู่ <span class="mut">(คำอธิบายตัวอย่าง ยังไม่ผ่านผู้เชี่ยวชาญ)</span></p><p class="mut" style="margin:0">ยังไม่แน่ใจไม่ได้แปลว่าไม่เกี่ยวกับฟาร์มคุณ กิจกรรมนี้ยังอยู่ในรายการ และเรื่องนี้อยู่ใน "เรื่องที่ควรติดตาม" แล้ว</p></div><div class="stack"><button class="p big" data-act="home">กลับหน้าหลัก</button><button class="big" data-act="qcont">'+esc(L.p)+'เพื่อหาคำตอบ</button></div><button class="s l" data-act="aq05open">เปลี่ยนคำตอบ</button>';
  }
  if(m==='view'){
   h+='<p><b>ทำแล้วดีอย่างไร:</b> '+esc(x.why)+'</p><p><b>สิ่งที่ทำ:</b> '+esc(x.what)+'</p><p><b>สิ่งที่ควรจดไว้:</b> '+tv(x.rec)+'</p>';
   if(x.doc&&S.docs.indexOf(x.doc)>=0)h+='<div class="card"><b>มีเอกสารเดิม</b><p style="margin:4px 0">'+esc(DOCS[x.doc].n)+'<br><span class="mut">ใช้ต่อได้ ไม่ต้องทำซ้ำ ไม่ได้แปลว่างานนี้ผ่านการตรวจ</span></p></div>';
   if(needsAq05(id)&&S.aq05){
    h+='<p class="mut">คำตอบเรื่องสารเคมีเกษตร: <b>'+esc(S.aq05)+'</b> <button class="s l" data-act="aq05open">เปลี่ยน</button></p>';
-   if(S.aq05==='ไม่มี')h+='<p class="mut">คุณตอบไว้ว่าไม่มี งานนี้จึงอาจไม่เกี่ยวกับฟาร์มคุณ แต่เรายังไม่พักงานให้เอง</p>';
+   if(S.aq05==='ไม่มี')h+='<p class="mut">'+(t.st==='ctxpause'?'พักไว้ตามคำตอบของคุณว่าไม่มีสารเคมีเกษตร ไม่ใช่การผ่านหรือยกเว้นข้อกำหนด GAP เปิดกลับมาได้ทุกเมื่อ':'คุณตอบไว้ว่าไม่มี แต่ยังคงงานนี้ไว้'+(liveSafetyFor(id).length?' เพราะมีเรื่องความปลอดภัยที่ยังไม่จบ':(t.began||hasSupport(id))?' เพราะคุณเริ่มหรือมีบันทึกไว้แล้ว':''))+'</p>';
    if(S.aq05==='ยังไม่แน่ใจ')h+='<p class="mut">ยังไม่แน่ใจไม่ได้แปลว่าไม่เกี่ยวกับฟาร์มคุณ เรื่องนี้จึงยังอยู่ในรายการที่ควรติดตาม</p>';
   }
   if(t.began&&t.st==='open')h+='<div class="card" style="background:var(--pri2)">คุณเริ่มแล้ว เสร็จหรือได้บางส่วนแล้วมาบันทึกผลได้เลย</div>';
@@ -510,6 +624,7 @@ function cardSheet(){
  var ttl={rec:'บันทึกข้อมูล',go:ty==='review'?'ดูข้อมูล':ty==='survey'?'สำรวจ':'ลงมือทำ',past:'บอกสิ่งที่ทำไปแล้ว'}[m];
  h+='<h3>'+ttl+'</h3>';
  if(m==='go')h+='<p>'+esc(x.what)+'</p>';
+ if(m==='rec'&&id==='DT-001')h+=hint('plot');
  if(m==='past')h+='<p class="mut">ทำไปแล้วก่อนเปิดแอปก็บอกได้ ไม่ต้องกรอกอะไรก็บันทึกได้ จะบันทึกเพียงว่าคุณทำแล้ว ยังไม่มีข้อมูลประกอบ</p>';
  h+=formFields(id,T);
  if(m!=='rec')h+=resRadios(T);
@@ -567,7 +682,7 @@ function saveReport(){
  else if(kind==='partial'){msg='บันทึกส่วนที่ทำไว้แล้ว กลับมาทำต่อได้เมื่อพร้อม'}
  else{msg='จดไว้แล้วว่าพบปัญหา เก็บไว้ในเรื่องที่ควรติดตาม เรื่องนี้ยังไม่ถือว่าจบ';}
  if(wasFirst&&S.name)msg+=' · ขอบคุณที่ช่วยกันดูแลฟาร์ม '+dnm();
- S.sheet={k:'card',id:id,mode:'after',msg:msg,use:use};S.tmp=null;
+ S.sheet={k:'card',id:id,mode:'after',msg:msg,use:use,first:wasFirst};S.tmp=null;
  return true;
 }
 var STMSG={deferred:'เก็บงานนี้ไว้ก่อน กลับมาทำต่อได้เมื่อสะดวก',nottoday:'ไม่เป็นไร กลับมาทำเมื่อสะดวก',unknown:'จดไว้ว่ายังไม่แน่ใจ ยังไม่ถือว่าไม่เกี่ยวกับฟาร์มคุณ',setaside:'พักงานนี้ไว้ เปิดกลับมาได้ทุกเมื่อ',open:'เปิดงานนี้กลับมาแล้ว'};
@@ -577,6 +692,8 @@ function goNext(id,mode){
 }
 function act(a,el,e){
  var d=el.dataset;
+ /* UX-21: การกระทำอื่นใดระหว่าง Walkthrough = ข้าม (Learning by Doing) ไม่บังคับดูจนครบ */
+ if(S.guide&&!/^g(next|prev|skip|done)$/.test(a)){S.guide=null;S.guideSeen=true}
  switch(a){
  case 'scnsel':S.pickSel=d.v;break;
  case 'scnnext':if(!S.pickSel)return;S.scn=S.pickSel;S.ctx=SCN[S.scn].ctx;S.rec=null;if(S.welSeen)S.step='name';else{S.step='wel';S.wel={i:0,ret:'first'}}break;
@@ -589,7 +706,7 @@ function act(a,el,e){
  case 'namesave':S.name=cleanName($('#nameEdit')?$('#nameEdit').value:'');S.sheet=null;toast(S.name?'จดชื่อแล้ว':'ไม่ได้ระบุชื่อ เราจะใช้คำทักทายทั่วไป');break;
  case 'tester':S.sheet={k:'tester'};break;
  case 'restartask':S.sheet={k:'restart'};break;
- case 'restartgo':init();toast('เริ่มทดลองใหม่แล้ว เลือกเกษตรกรตัวอย่างได้เลย');return;
+ case 'restartgo':init();toast('เริ่มทดลองใหม่แล้ว เลือกรูปแบบการทดลองได้เลย');return;
  case 'welnext':if(S.wel.i<2)S.wel.i++;else finishWel();break;
  case 'welprev':if(S.wel.i>0)S.wel.i--;break;
  case 'welskip':finishWel();break;
@@ -612,18 +729,30 @@ function act(a,el,e){
  case 'proj':S.project=el.checked;break;
  case 'propok':
   var p=S.props.filter(function(q){return q.id===d.id})[0];
-  if(p){p.add.forEach(function(i){if(!S.tasks[i])S.tasks[i]={st:'open',z:TASKS[i].ph==='RP2'?2:3}});p.defer.forEach(function(i){if(S.tasks[i]&&S.tasks[i].st==='open'&&!S.tasks[i].began)S.tasks[i].st='deferred'});S.props=S.props.filter(function(q){return q.id!==d.id});toast('รับข้อเสนอแล้ว งานและบันทึกเดิมอยู่ครบ')}break;
+  if(p){p.add.forEach(function(i){if(!S.tasks[i])S.tasks[i]={st:'open',z:TASKS[i].ph==='RP2'?2:3,evt:true}});if(S.aq05==='ไม่มี')ctxPause();p.defer.forEach(function(i){if(S.tasks[i]&&S.tasks[i].st==='open'&&!S.tasks[i].began)S.tasks[i].st='deferred'});S.props=S.props.filter(function(q){return q.id!==d.id});toast('รับข้อเสนอแล้ว งานและบันทึกเดิมอยู่ครบ')}break;
  case 'propno':S.props=S.props.filter(function(q){return q.id!==d.id});toast('ไม่เป็นไร คงงานเดิมไว้ทั้งหมด');break;
  case 'open':S.sheet={k:'card',id:d.id,mode:'view'};S.tmp=null;break;
  case 'plotstart':if(!S.tasks['DT-001'])S.tasks['DT-001']={st:'open',z:3};S.sheet={k:'card',id:'DT-001',mode:'view'};S.tmp=null;break;
  case 'close':S.sheet=null;S.tmp=null;break;
  case 'primary':var pid=S.sheet.id,pt=tk(pid);
   S.sheet.next=(ACT[pid]==='rec')?'rec':'go';
-  if(pt.st==='open'&&!pt.began&&needsAq05(pid)&&!S.aq05&&!pt.aqSkip)S.sheet.mode='q';
+  if(pt.st==='open'&&!pt.began&&needsAq05(pid)&&!S.aq05)S.sheet.mode='q';
   else goNext(pid,S.sheet.next);break;
- case 'aq05pick':S.aq05=d.v;applyAq05(d.v);break;
- case 'qnext':goNext(S.sheet.id,S.sheet.next);break;
- case 'qlater':tk(S.sheet.id).aqSkip=true;goNext(S.sheet.id,S.sheet.next);break;
+ case 'aq05pick':S.sheet.pick=d.v;break;
+ case 'qnext':var qv=S.sheet.pick,qid=S.sheet.id;if(!qv)return;
+  if(qv==='มี'){applyAq05(qv);goNext(qid,S.sheet.next)}
+  else if(qv==='ไม่มี'){S.sheet.paused=applyAq05(qv,true);S.sheet.mode='ctxno'}
+  else{applyAq05(qv,true);S.sheet.mode='ctxunsure'}break;
+ case 'qlater':S.sheet=null;S.tmp=null;S.tab='today';toast('ไว้ค่อยตอบนะ เรายังไม่สรุปอะไรจากเรื่องนี้');break;
+ case 'qcont':goNext(S.sheet.id,S.sheet.next);break;
+ case 'home':S.sheet=null;S.tmp=null;S.tab='today';break;
+ case 'goroute':S.sheet=null;S.tmp=null;S.tab='route';S.hints.first=true;S.hintOn=null;break;
+ case 'hintok':S.hints[d.h]=true;S.hintOn=null;break;
+ case 'guide':if(S.step!=='app')return;S.sheet=null;S.tmp=null;S.tab='today';S.guide={i:0};break;
+ case 'gnext':if(S.guide&&S.guide.i<GUIDE.length-1)S.guide.i++;break;
+ case 'gprev':if(S.guide&&S.guide.i>0)S.guide.i--;break;
+ case 'gskip':S.guide=null;S.guideSeen=true;toast('ข้ามแล้ว เปิดดูอีกครั้งได้ที่ปุ่ม "วิธีใช้"');break;
+ case 'gdone':S.guide=null;S.guideSeen=true;break;
  case 'past':goNext(S.sheet.id,'past');tk(S.sheet.id).began=tk(S.sheet.id).began;break;
  case 'res':S.tmp.res=d.v;break;
  case 'back':S.sheet.mode='view';S.tmp=null;break;
@@ -661,13 +790,52 @@ function aq05Block(id){
  ['มี','ไม่มี','ยังไม่แน่ใจ'].forEach(function(v){h+='<button class="opt s" aria-pressed="'+(a===v)+'" data-act="aq05set" data-v="'+v+'">'+v+'</button>'});
  return h+'</div>';
 }
-function draw(){render();renderSheet()}
+function draw(){
+ var cx=S.step+'|'+S.tab+'|'+(S.sheet?S.sheet.k+':'+(S.sheet.id||S.sheet.t||'')+':'+(S.sheet.mode||''):'');
+ if(S.hintOn&&S.hintOn.ctx!==cx){S.hints[S.hintOn.key]=true;S.hintOn=null}
+ S._cx=cx;render();renderSheet();renderCoach();
+}
+/* UX-21: Coach Marks — HTML/CSS/JS เดิม ไม่มี Library ไม่มี Storage */
+function renderCoach(){
+ var c=$('#coach');if(!c)return;
+ if(!S.guide||S.step!=='app'||S.sheet){c.className='';c.innerHTML='';c.removeAttribute('data-target');return}
+ var i=S.guide.i,g=GUIDE[i],n=GUIDE.length,last=i===n-1;
+ c.className='on';c.dataset.target=g.sel;
+ c.innerHTML='<div class="spot"></div><div class="tip" role="dialog" aria-labelledby="coachT" aria-describedby="coachP"><div class="mut" aria-live="polite">ขั้นที่ '+(i+1)+' จาก '+n+'</div><b id="coachT">'+g.t+'</b><p id="coachP">'+g.p+'</p><div class="row" style="margin-bottom:0">'+(i>0?'<button class="s" data-act="gprev">ย้อนกลับ</button>':'')+'<button class="s p" data-act="'+(last?'gdone':'gnext')+'">'+(last?'เข้าใจแล้ว':'ถัดไป')+'</button><button class="s l" data-act="gskip">ข้าม</button></div></div>';
+ var t=document.querySelector(g.sel);
+ if(t&&!t.closest('nav')&&t.scrollIntoView)try{t.scrollIntoView({block:'nearest'})}catch(e){}
+ /* ไม่ให้ Tooltip ทับพื้นที่ความปลอดภัยด้านบน: เลื่อนเท่าที่จำเป็นให้ Tooltip อยู่ใต้องค์ประกอบ */
+ if(t&&!t.closest('nav')){var tp0=c.querySelector('.tip'),r0=t.getBoundingClientRect(),need=r0.bottom+18+(tp0.offsetHeight||0)+8-(window.innerHeight||640);if(need>0&&r0.top>8)try{window.scrollBy(0,Math.min(need,r0.top-8))}catch(e){}}
+ placeCoach();
+ var b=c.querySelector('button.p');if(b)try{b.focus({preventScroll:true})}catch(e){}
+}
+function placeCoach(){
+ var c=$('#coach');if(!c||!c.classList.contains('on'))return;
+ var t=document.querySelector(c.dataset.target),sp=c.querySelector('.spot'),tp=c.querySelector('.tip');
+ if(!t){sp.style.display='none';return}
+ var r=t.getBoundingClientRect(),W=window.innerWidth||360,H=window.innerHeight||640,pd=6,gap=12;
+ sp.style.top=(r.top-pd)+'px';sp.style.left=(r.left-pd)+'px';sp.style.width=(r.width+2*pd)+'px';sp.style.height=(r.height+2*pd)+'px';
+ var tw=tp.offsetWidth||300,th=tp.offsetHeight||160,below=H-r.bottom-pd,above=r.top-pd,top;
+ if(below>=th+gap)top=r.bottom+pd+gap;else if(above>=th+gap)top=r.top-pd-gap-th;else top=below>=above?r.bottom+pd+gap:r.top-pd-gap-th;
+ top=Math.max(8,Math.min(H-th-8,top));
+ tp.style.top=top+'px';tp.style.left=Math.max(12,Math.min(W-tw-12,r.left+r.width/2-tw/2))+'px';
+ tp.dataset.place=top>=r.bottom?'below':'above';
+}
+window.addEventListener('resize',placeCoach);
+window.addEventListener('scroll',placeCoach,true);
 /* ---------- Actions ---------- */
-function applyAq05(v){
+/* UX-17: คำตอบ AQ-05 ใช้กับคำแนะนำใน Session เดียวกัน · เปลี่ยนคำตอบ = ทบทวนกิจกรรมที่เกี่ยวข้อง */
+function applyAq05(v,quiet){
  S.aq05=v;
  S.issues=S.issues.filter(function(x){return x.id!=='aq05u'});
  if(v==='ยังไม่แน่ใจ')S.issues.push({id:'aq05u',tk:'DT-010',tx:'ยังไม่แน่ใจว่าที่ฟาร์มมีสารเคมีเกษตรหรือไม่ เรื่องนี้ยังไม่ถูกตัดออก และเรายังไม่ถือว่าไม่เกี่ยวกับฟาร์มคุณ',st:'open'});
- toast('บันทึกเรียบร้อยแล้ว');
+ var ch=[],msg='บันทึกเรียบร้อยแล้ว';
+ if(S.started){
+  if(v==='ไม่มี'){ch=ctxPause();if(ch.length)msg='บันทึกแล้ว พักกิจกรรมเรื่องสารเคมีไว้ '+ch.length+' เรื่องตามคำตอบ เปิดกลับได้ทุกเมื่อ'}
+  else{ch=ctxResume();if(ch.length)msg='บันทึกแล้ว นำกิจกรรมเรื่องสารเคมี '+ch.length+' เรื่องกลับมาให้ทบทวน'}
+ }
+ if(!quiet)toast(msg);
+ return ch;
 }
 function setCtx(v){
  S.ctx=v;
@@ -687,6 +855,7 @@ function startApp(){
   S.aq05=sc.aq05;S.started=true;
  }
  S.step='app';S.tab='today';
+ if(!S.guideSeen)S.guide={i:0};
 }
 function finishWel(){
  var back=S.wel&&S.wel.back;S.welSeen=true;S.wel=null;
@@ -714,7 +883,8 @@ document.addEventListener('toggle',function(e){
  if(el.dataset&&el.dataset.more)S.moreOpen=el.open;
 },true);
 document.addEventListener('keydown',function(e){
- if(e.key==='Escape'&&S&&S.sheet){S.sheet=null;S.tmp=null;draw()}
+ if(e.key==='Escape'&&S&&S.guide&&!S.sheet){S.guide=null;S.guideSeen=true;draw()}
+ else if(e.key==='Escape'&&S&&S.sheet){S.sheet=null;S.tmp=null;draw()}
  else if(e.key==='Enter'&&e.target&&e.target.id==='nameIn'){var nb=$('#nameBtn');if(nb)nb.click()}
 });
 init();
