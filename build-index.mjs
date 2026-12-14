@@ -53,7 +53,19 @@ const items = walk(root)
   .map(({ full, st }) => ({ ...describe(full, st), href: relative(root, full).split(sep).map(encodeURIComponent).join('/'), path: relative(root, full).split(sep).join('/'), mtime: st.mtime }))
   .sort((a, b) => b.mtime - a.mtime || a.path.localeCompare(b.path));
 
-const cards = items.map(i => `  <a class="card" href="${i.href}" data-q="${esc((i.title + ' ' + i.desc + ' ' + i.path).toLowerCase())}">
+// A sub-folder with index.html is one site (its pages link to each other): show a single card named
+// after the folder, dated by its newest file, and hide everything else inside it.
+const isFolderIndex = i => /\/index\.html?$/i.test(i.path);
+const dirOf = i => i.path.slice(0, i.path.lastIndexOf('/') + 1);
+const siteDirs = items.filter(isFolderIndex).map(dirOf);
+const docs = items
+  .filter(i => !siteDirs.some(d => i.path.startsWith(d) && !(isFolderIndex(i) && dirOf(i) === d)))
+  .map(i => isFolderIndex(i)
+    ? { ...i, title: i.path.split('/').at(-2), mtime: new Date(Math.max(...items.filter(x => x.path.startsWith(dirOf(i))).map(x => x.mtime))) }
+    : i)
+  .sort((a, b) => b.mtime - a.mtime || a.path.localeCompare(b.path));
+
+const cards = docs.map(i =>`  <a class="card" href="${i.href}" data-q="${esc((i.title + ' ' + i.desc + ' ' + i.path).toLowerCase())}">
     <div class="meta"><span class="tag">${i.kind}</span><time datetime="${i.mtime.toISOString()}">อัปเดต ${fmt(i.mtime)}</time></div>
     <h2>${esc(i.title)}</h2>${i.desc ? `\n    <p>${esc(i.desc)}</p>` : ''}
     <div class="file">${esc(i.path)}</div>
@@ -99,7 +111,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 <p class="lead">เรียงตามแก้ไขล่าสุดก่อน เปิดดูได้โดยไม่ต้องใช้ internet, backend หรือ login</p>
 <div class="bar">
   <input id="q" type="search" placeholder="ค้นหาชื่อเอกสาร…" aria-label="ค้นหาเอกสาร">
-  <span id="count">${items.length} ไฟล์</span>
+  <span id="count">${docs.length} ไฟล์</span>
 </div>
 <div class="grid" id="list">
 ${cards}
