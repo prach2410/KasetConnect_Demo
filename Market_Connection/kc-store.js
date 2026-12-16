@@ -1,4 +1,4 @@
-/* Kaset Connect v0.10 — Shared Demo State (หน่วยความจำเท่านั้น · ข้อมูลสมมติ)
+/* Kaset Connect v0.10.1 — Shared Demo State (หน่วยความจำเท่านั้น · ข้อมูลสมมติ)
    ไม่มี network / storage / backend · การแยกมุมมองเป็นการจำลอง ไม่ใช่ระบบสิทธิ์จริง
    เปิดผ่าน index.html: Shell ถือ state กลาง · เปิดไฟล์แอปเดี่ยว: ใช้ state ของหน้านั้นเอง */
 (function(w){
@@ -32,7 +32,7 @@ function seed(){
  var d={id:'DEM-001',productId:'lime',product:'ใบมะกรูดสด',qty:10000,freq:'รายเดือน',gapCond:'required',quality:['คัดแยกขนาดตามข้อกำหนดของผู้ซื้อ'],start:'1–3 เดือน',area:'ภาคกลาง',codev:'ยินดีร่วมพัฒนา',note:'',seed:true,reviewed:true,oppId:'OPP-001',
   questions:[{id:'Q1',q:DEFAULTQ,answer:null}],updates:[]};
  Object.assign(d,newCase('lime'));
- return {v:'0.10',rev:0,demands:[d],opps:[oppFromDemand(d,'OPP-001','published')],interests:[],inboxAnswered:false};
+ return {v:'0.10.1',rev:0,demands:[d],opps:[oppFromDemand(d,'OPP-001','published')],interests:[],inboxAnswered:false};
 }
 function demand(s,id){return s.demands.filter(function(x){return x.id===id})[0]||null}
 function opp(s,id){return s.opps.filter(function(x){return x.id===id})[0]||null}
@@ -58,6 +58,23 @@ function stage(s,d){
  var o=d.oppId&&opp(s,d.oppId);
  if(o&&o.status==='published')return 2;
  return d.reviewed?1:0;
+}
+/* ภาพรวมเครือข่าย (v0.10.1): รวมเฉพาะคำขอสินค้าเดียวกันที่เทียบต่อเดือนได้ · นับกลุ่มผู้ผลิตครั้งเดียว · ไม่จัดสรร Supply ให้คำขอใด */
+function overview(s){
+ var map={},list=[];
+ s.demands.forEach(function(d){
+  var c=cat(d.productId),name=String(d.product).trim(),exact=!!c&&c.name===name,key=exact?'id:'+c.id:'name:'+name.toLowerCase();
+  var g=map[key];if(!g){g=map[key]={key:key,name:name,cat:exact?c:null,near:!exact&&c?c.name:null,demands:[],excluded:[]};list.push(g)}
+  (monthly(d)==null?g.excluded:g.demands).push(d);
+ });
+ list.forEach(function(g){
+  g.total=g.demands.reduce(function(a,d){return a+monthly(d)},0);
+  g.groups=((g.cat||{}).groups||[]).map(function(x){return {k:x.k,qty:x.qty,level:x.level,used:g.demands.filter(function(d){return d.groups[x.k]}).length}});
+  g.potential=g.groups.reduce(function(a,x){return a+(x.used?x.qty:0)},0);
+  g.known=!!g.cat&&g.groups.some(function(x){return x.qty>0});
+  g.gap=g.known?Math.max(g.total-g.potential,0):null;
+ });
+ return list;
 }
 /* reducer: คืน true เมื่อรับการเปลี่ยนแปลง · ไม่มี action ใดตั้ง Confirmed Supply หรือสมาชิกโครงการ */
 var A={
@@ -99,7 +116,7 @@ if(inShell){
 }
 w.KC={
  STEPS:STEPS,LEVEL:LEVEL,CATALOG:CATALOG,GAPCOND:GAPCOND,RESULT:RESULT,FARMTASKS:FARMTASKS,MTASKS:MTASKS,QOPTS:QOPTS,
- seed:seed,reduce:reduce,clone:clone,cat:cat,matchProduct:matchProduct,demand:demand,opp:opp,interest:interest,interestsFor:interestsFor,monthly:monthly,supply:supply,stats:stats,stage:stage,
+ seed:seed,overview:overview,reduce:reduce,clone:clone,cat:cat,matchProduct:matchProduct,demand:demand,opp:opp,interest:interest,interestsFor:interestsFor,monthly:monthly,supply:supply,stats:stats,stage:stage,
  inShell:inShell,
  get state(){return state},
  dispatch:function(a){var ok=reduce(state,a);if(ok&&inShell)w.parent.postMessage({kc:'action',action:a},'*');return ok},

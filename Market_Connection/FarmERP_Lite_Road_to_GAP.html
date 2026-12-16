@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FarmERP Lite — Road to GAP (Prototype v0.9 · ข้อมูลสังเคราะห์)</title>
 <style>
@@ -309,9 +309,8 @@ details.od{margin:0 0 10px}details.od>summary{cursor:pointer;font-weight:700;dis
 .badge{display:inline-block;min-width:22px;border-radius:12px;background:#e6a800;color:#1f2a24;font-size:.74rem;font-weight:800;padding:0 6px}
 .fb{border:2px solid #e6a800;background:#fff9e8}
 #homelink[hidden]{display:none!important}
-[data-act=tester]{display:none!important} /* web demo: ซ่อนเครื่องมือทดสอบ */
 </style></head>
-<body><div class="shellbar"><div class="r1"><span>FarmERP Lite — Road to GAP</span><a href="index.html" id="homelink">← หน้ารวม Demo</a></div><div class="ver">Prototype v0.10 · Road to GAP engine v0.14 · ข้อมูลสมมติ</div></div>
+<body><div class="shellbar"><div class="r1"><span>FarmERP Lite — Road to GAP</span><a href="index.html" id="homelink">← หน้ารวม Demo</a></div><div class="ver">Prototype v0.10.1 · Road to GAP engine v0.14 · ข้อมูลสมมติ</div></div>
 <div id="app"></div>
 <div id="viewMkt" class="pane" hidden></div>
 <div id="viewPrj" class="pane" hidden></div>
@@ -2290,7 +2289,7 @@ var FREQW={'รายสัปดาห์':'ทุกสัปดาห์','�
 var PREP=[['DT-001','ระบุแปลงและพื้นที่ปลูกโดยประมาณ'],['DT-024','จดการใช้สารเคมีเกษตร'],['DT-027','จดการเก็บเกี่ยว']];
 function num(n){return Number(n).toLocaleString('th-TH')}
 function published(){return KC.state.opps.filter(function(o){return o.status==='published'}).map(view).reverse()}
-function view(o){return {id:o.id,t:o.product,img:o.img,buyer:o.buyer,need:o.need,area:o.area,when:o.when,gapCond:o.gapCond,
+function view(o){return {id:o.id,t:o.product,img:o.img,buyer:o.buyer,quality:o.quality,need:o.need,area:o.area,when:o.when,gapCond:o.gapCond,
  qty:'รวมทั้งเครือข่ายประมาณ '+num(o.qty)+' '+(o.freq==='รายสัปดาห์'?'กก./สัปดาห์':o.freq==='รายเดือน'?'กก./เดือน':'กก.'),
  freq:FREQW[o.freq]+' ผู้ปลูกแต่ละรายส่งตามความพร้อมของตัวเอง ไม่ต้องส่งทั้งหมดรายเดียว',
  q:[KC.GAPCOND[o.gapCond],'ยังไม่ได้ GAP หรือกำลังเตรียม ก็แสดงความสนใจและเข้าแผนพัฒนาได้'].concat(o.quality)}}
@@ -2306,6 +2305,9 @@ function ctxToGap(){var c=window.S&&S.ctx;return c==='none'?'prep':c==='has'?'ha
 function taskState(id){var t=S&&S.tasks&&S.tasks[id];return !t?'ยังไม่อยู่ในรายการของคุณ':t.st==='done'?'ทำแล้ว':(t.began?'เริ่มแล้ว':'ยังไม่ได้เริ่ม')}
 
 /* ---------- Shell ---------- */
+function oppFacts(o){return '<dl class="kv" data-oppfacts="'+o.id+'"><dt>รหัสโอกาส</dt><dd>'+o.id+'</dd><dt>ผู้ซื้อ</dt><dd>'+esc(o.buyer)+'</dd><dt>เริ่ม</dt><dd>'+esc(o.when)+'</dd><dt>รับสินค้า</dt><dd>'+esc(o.area)+'</dd><dt>ตอนส่งมอบ</dt><dd>'+KC.GAPCOND[o.gapCond]+'</dd><dt>คุณภาพ</dt><dd>'+esc(o.quality.join(', '))+'</dd></dl>'}
+/* โอกาสที่เกี่ยวกับบริบทของเกษตรกร: ความสนใจที่ตอบกลับล่าสุด หรือที่ส่งล่าสุด */
+function ctxInt(){var L=myList();return L.filter(function(x){return x.status==='feedback'}).slice(-1)[0]||L.slice(-1)[0]||null}
 function mainNavHTML(){var fresh=published().filter(function(o){return !myInt(o.id)&&o.id!=='OPP-001'}).length,fb=myList().filter(function(i){return i.status==='feedback'&&!i.dev}).length;
  return MAINTABS.map(function(t){var n=t[0]==='mkt'?fresh:t[0]==='prj'?fb:0;return '<button type="button" data-mk="main" data-k="'+t[0]+'"'+(MK.main===t[0]?' aria-current="page"':'')+'>'+mki(t[0])+'<span>'+t[1]+(n?' <span class="badge">'+n+'</span>':'')+'</span></button>'}).join('')}
 function syncShell(){
@@ -2343,17 +2345,17 @@ function wsNav(){
 function mkFarmStatus(){
  var i=rmIdx(),n=RM.length,ctx=S.ctx||'unk',j=journey(),next=j&&j[0]&&TASKS[j[0]]?TASKS[j[0]].t:'ยังไม่มีงานที่แนะนำเพิ่ม';
  var done=Object.keys(S.tasks).filter(function(k){return S.tasks[k].st==='done'}).length,all=Object.keys(S.tasks).length;
- var L=myList(),it=L.filter(function(x){return x.status==='feedback'}).slice(-1)[0]||L.slice(-1)[0];
- var opp=it&&getOpp(it.opp)?esc(getOpp(it.opp).t)+' · '+intChip(it):'เปิดรับความสนใจ '+published().length+' โอกาส';
+ var it=ctxInt();
+ var opp=it&&getOpp(it.opp)?esc(getOpp(it.opp).t)+' ('+it.opp+') · '+intChip(it):'เปิดรับความสนใจ '+published().length+' โอกาส';
  var dots='';for(var k=0;k<n;k++)dots+='<i class="'+(k<i?'dn':k===i?'on':'')+'"></i>';
  return '<section class="card fstat" aria-label="สถานะการพัฒนาฟาร์ม"><p class="ttl" style="margin:0 0 4px"><b>สถานะการพัฒนาฟาร์ม</b></p><div class="fsd" aria-hidden="true">'+dots+'</div><p style="margin:6px 0 2px"><b>ก้าวที่ '+(i+1)+' จาก '+n+': '+esc(RM[i])+'</b></p><dl class="kv" id="fsum"><dt>ความก้าวหน้า</dt><dd>ทำแล้ว '+done+' จาก '+all+' งาน</dd><dt>งานถัดไป</dt><dd>'+esc(next)+'</dd><dt>โอกาส</dt><dd>'+opp+'</dd></dl>'+(it&&it.status==='feedback'?'<button class="s p" data-mk="viewint" data-id="'+it.id+'">ดูผลตอบกลับจากผู้ประสานงาน</button>':'')+'<p class="mut" style="margin:6px 0 0">เส้นทางนี้บอกทิศทาง ไม่ใช่คะแนนหรือการประเมิน</p></section>';
 }
 function mkFarmOpp(){
  var P=published();if(!P.length)return '';
- var o=P.filter(function(x){return !myInt(x.id)})[0]||P[0],it=myInt(o.id);
+ var cx=ctxInt(),o=(cx&&getOpp(cx.opp))||P[0],it=myInt(o.id);
  var pick=null;PREP.forEach(function(p){var t=S.tasks[p[0]];if(!pick&&t&&t.st!=='done')pick=p[0]});
  var why=pick?'งาน "'+esc(TASKS[pick].t)+'" ช่วยให้ฟาร์มมีข้อมูลที่ใช้ตอนตรวจความพร้อม':'การพัฒนาฟาร์มใน Road to GAP คือการเตรียมความพร้อมต่อโอกาสนี้';
- return '<h2 class="sec">'+mki('mkt')+'ตลาดและโอกาสที่เกี่ยวข้องกับฟาร์ม</h2><section class="card oppc" data-mkopp="1"><div class="oppr"><img src="'+o.img+'" alt="" width="64" height="64"><div><b>'+esc(o.t)+'</b><br><span class="mut">'+o.qty+'</span><div>'+(it?'<span class="chip w">แสดงความสนใจแล้ว · '+intChip(it)+'</span>':'<span class="chip">ยังไม่ต้องมี GAP ก็แสดงความสนใจได้</span>')+'</div></div></div><p style="margin:8px 0 4px">'+why+'</p><p class="mut" style="margin:0 0 8px">ไม่ใช่การรับประกันการรับซื้อ</p><div class="row"><button class="s p" data-mk="gopp" data-id="'+o.id+'">'+(it?'ดูสถานะความสนใจ':'ดูโอกาสนี้')+'</button></div></section>';
+ return '<h2 class="sec">'+mki('mkt')+'ตลาดและโอกาสที่เกี่ยวข้องกับฟาร์ม</h2><section class="card oppc" data-mkopp="1"><div class="oppr"><img src="'+o.img+'" alt="" width="64" height="64"><div><b>'+esc(o.t)+'</b><br><span class="mut" data-homeopp="'+o.id+'">'+o.id+' · เริ่ม '+esc(o.when)+' · รับสินค้า '+esc(o.area)+'</span><br><span class="mut">'+o.qty+'</span><div>'+(it?'<span class="chip w">แสดงความสนใจแล้ว · '+intChip(it)+'</span>':'<span class="chip">ยังไม่ต้องมี GAP ก็แสดงความสนใจได้</span>')+'</div></div></div><p style="margin:8px 0 4px">'+why+'</p><p class="mut" style="margin:0 0 8px">ไม่ใช่การรับประกันการรับซื้อ</p><div class="row"><button class="s p" data-mk="gopp" data-id="'+o.id+'">'+(it?'ดูสถานะความสนใจ':'ดูโอกาสนี้')+'</button></div></section>';
 }
 
 /* ---------- ตลาดและโอกาส ---------- */
@@ -2372,7 +2374,7 @@ function mkResults(){
   if(MK.fgap==='open'&&o.gapCond==='required')return false;
   if(MK.fgap==='mine'&&!myInt(o.id))return false;return true});
  var h='<p class="mut" role="status" id="mkcount">พบ '+P.length+' โอกาสที่เปิดรับความสนใจ</p>';
- P.forEach(function(o){var it=myInt(o.id);h+='<section class="card feat" data-oppcard="'+o.id+'"><img class="mkph" src="'+o.img+'" alt=""><h2 style="margin:8px 0 2px">ร่วมเป็นผู้ผลิต'+esc(o.t)+'</h2><p style="margin:0 0 4px"><b>'+o.qty+'</b></p><p class="mut" style="margin:0 0 6px">รับสินค้า '+esc(o.area)+' · เริ่ม '+esc(o.when)+'</p><div><span class="chip">ยังไม่ต้องมี GAP ก็สนใจได้</span>'+(it?'<span class="chip w">แสดงความสนใจแล้ว · '+intChip(it)+'</span>':'')+'</div><button class="p big" data-mk="gopp" data-id="'+o.id+'" style="margin-top:10px">'+(it?'ดูสถานะความสนใจของคุณ':'ดูรายละเอียดและแสดงความสนใจ')+'</button></section>'});
+ P.forEach(function(o){var it=myInt(o.id);h+='<section class="card feat" data-oppcard="'+o.id+'"><img class="mkph" src="'+o.img+'" alt=""><h2 style="margin:8px 0 2px">ร่วมเป็นผู้ผลิต'+esc(o.t)+'</h2><p style="margin:0 0 4px"><b>'+o.qty+'</b></p>'+oppFacts(o)+'<div><span class="chip">ยังไม่ต้องมี GAP ก็สนใจได้</span>'+(it?'<span class="chip w">แสดงความสนใจแล้ว · '+intChip(it)+'</span>':'<span class="chip">คุณยังไม่ได้แสดงความสนใจ</span>')+'</div><button class="p big" data-mk="gopp" data-id="'+o.id+'" style="margin-top:10px">'+(it?'ดูสถานะความสนใจของคุณ':'ดูรายละเอียดและแสดงความสนใจ')+'</button></section>'});
  if(!P.length)h+='<section class="card" id="mknone"><p style="margin:0">ไม่พบโอกาสตามตัวกรอง</p><button class="s" data-mk="clear" style="margin-top:8px">ล้างตัวกรอง</button></section>';
  var have=KC.state.opps.filter(function(o){return o.status==='published'}).map(function(o){return o.productId});
  var X=EXPLORE.filter(function(x){return have.indexOf(x.pid)<0&&(!q||x.t.toLowerCase().indexOf(q)>=0)&&!MK.farea&&!MK.fgap});
@@ -2392,7 +2394,7 @@ function mkList(){
 function mkDetail(){
  var o=getOpp(MK.oid);if(!o){MK.scr='list';return mkList()}
  var it=myInt(o.id);
- var h='<header class="top"><button class="s l" data-mk="list" style="padding-left:0">← กลับไปตลาดและโอกาส</button><h1>'+esc(o.t)+'</h1><small>'+esc(o.buyer)+'</small></header><main>';
+ var h='<header class="top"><button class="s l" data-mk="list" style="padding-left:0">← กลับไปตลาดและโอกาส</button><h1>'+esc(o.t)+'</h1><small id="mkoid">'+o.id+' · '+esc(o.buyer)+'</small></header><main>';
  h+='<img class="mkph" src="'+o.img+'" alt="'+esc(o.t)+'"><section class="card" id="mkkey"><h3 style="margin:0">สรุปสั้น ๆ</h3><dl class="kv"><dt>ปริมาณ</dt><dd>'+o.qty+'</dd><dt>ตอนส่งมอบ</dt><dd>'+KC.GAPCOND[o.gapCond]+'</dd><dt>รับสินค้า</dt><dd>'+esc(o.area)+'</dd><dt>เริ่ม</dt><dd>'+esc(o.when)+'</dd></dl><p class="mut" style="margin:0 0 8px"><b>ไม่มีการรับประกันการรับซื้อ</b> และยังไม่กำหนดราคา</p>'+(it?'<button class="p big" data-mk="viewint" data-id="'+it.id+'">ดูสถานะความสนใจของคุณ</button>':'<button class="p big" data-mk="goform">แสดงความสนใจโอกาสนี้</button>')+'</section>';
  h+='<details class="card od"><summary>ตลาดต้องการอะไร</summary><p>'+esc(o.need)+'</p><p>'+o.freq+'</p></details>';
  h+='<details class="card od"><summary>เงื่อนไขคุณภาพและ GAP</summary><ul>'+o.q.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>';
@@ -2406,7 +2408,7 @@ function chips(group,list,cur,label){
 function mkForm(){
  var f=MK.f,o=getOpp(MK.oid),pre=ctxToGap();
  if(!o){MK.scr='list';return mkList()}
- var h='<header class="top"><button class="s l" data-mk="gopp" data-id="'+o.id+'" style="padding-left:0">← กลับไปรายละเอียด</button><h1>แสดงความสนใจ: '+esc(o.t)+'</h1><small>แตะเลือกได้เลย ไม่ต้องพิมพ์</small></header><main><form id="mkform" novalidate>';
+ var h='<header class="top"><button class="s l" data-mk="gopp" data-id="'+o.id+'" style="padding-left:0">← กลับไปรายละเอียด</button><h1>แสดงความสนใจ: '+esc(o.t)+'</h1><small>'+o.id+' · เริ่ม '+esc(o.when)+' · แตะเลือกได้เลย ไม่ต้องพิมพ์</small></header><main><form id="mkform" novalidate>';
  if(MK.err)h+='<div class="card mkerr" role="alert" id="mkerr"><b>'+esc(MK.err)+'</b></div>';
  h+=chips('grow',GROWOPT,f.grow,'1. ตอนนี้คุณ…');
  h+=chips('area',AREAOPT,f.area,'2. พื้นที่โดยประมาณ');
@@ -2438,7 +2440,7 @@ function mkDone(){
  var L=myList(),it=L.filter(function(x){return x.id===MK.last})[0]||L[0];
  if(!it||!getOpp(it.opp)){MK.scr='list';return mkList()}
  var nx=nextRoadStep();
- var h='<header class="top"><button class="s l" data-mk="list" style="padding-left:0">← กลับไปตลาดและโอกาส</button><h1>สถานะความสนใจของคุณ</h1><small>'+esc(getOpp(it.opp).t)+' · '+esc(it.id)+'</small></header><main>';
+ var h='<header class="top"><button class="s l" data-mk="list" style="padding-left:0">← กลับไปตลาดและโอกาส</button><h1>สถานะความสนใจของคุณ</h1><small id="mkdoneref">'+esc(getOpp(it.opp).t)+' · '+esc(it.opp)+' · '+esc(it.id)+' · เริ่ม '+esc(getOpp(it.opp).when)+'</small></header><main>';
  h+='<section class="card mkok" role="status" id="mkstatus"><p class="ttl" style="margin:0"><b>✓ ส่งความสนใจแล้ว</b></p><p style="margin:2px 0 0"><span class="chip w">สถานะ: '+intChip(it)+'</span></p><p class="mut" style="margin:4px 0 0">ยังไม่ใช่การอนุมัติเข้าร่วมโครงการหรือการรับประกันการรับซื้อ</p></section>';
  h+=mkFeedback(it);
  if(it.status!=='feedback')h+='<section class="card" id="mknext" style="border:2px solid var(--pri)"><p class="ttl" style="margin:0 0 2px"><b>ขั้นต่อไปที่ทำได้เลย</b></p><p style="margin:0 0 8px">ทุกอย่างที่ทำไว้ใน Road to GAP ยังอยู่ครบ ไม่ต้องเริ่มใหม่</p><button class="p big" data-mk="togap" id="mkgo">'+esc(nx.lbl)+'</button></section>';
@@ -2459,7 +2461,7 @@ function prjView(){
  h+='<h2 class="sec">โอกาสที่คุณแสดงความสนใจ</h2><p class="mut" style="margin:0 0 6px">ยังไม่ใช่สมาชิกโครงการ จนกว่าจะได้รับการยืนยัน</p>';
  var L=myList();
  if(!L.length)h+='<section class="card"><p style="margin:0">ยังไม่มี</p><button class="s" data-mk="main" data-k="mkt" style="margin-top:8px">ดูตลาดและโอกาส</button></section>';
- L.forEach(function(it){var o=getOpp(it.opp);if(!o)return;h+='<section class="card mkint"><span class="chip w">แสดงความสนใจ · '+intChip(it)+'</span><h3 style="margin:6px 0 2px">'+esc(o.t)+' <span class="mut">'+it.id+'</span></h3>'+(it.status==='feedback'?'<p style="margin:0 0 6px"><b>'+KC.RESULT[it.result]+'</b>'+(it.task?'<br>งานถัดไป: '+KC.FARMTASKS[it.task]:'')+'</p>':'')+'<p style="margin:0 0 6px"><b>ยังไม่ใช่สมาชิกโครงการ</b></p><button class="s" data-mk="viewint" data-id="'+it.id+'">ดูสถานะ'+(it.status==='feedback'?'และงานถัดไป':'')+'</button></section>'});
+ L.forEach(function(it){var o=getOpp(it.opp);if(!o)return;h+='<section class="card mkint"><span class="chip w">แสดงความสนใจ · '+intChip(it)+'</span><h3 style="margin:6px 0 2px">'+esc(o.t)+' <span class="mut">'+o.id+' · '+it.id+'</span></h3><p class="mut" style="margin:0 0 6px">'+esc(o.buyer)+' · เริ่ม '+esc(o.when)+' · รับสินค้า '+esc(o.area)+'</p>'+(it.status==='feedback'?'<p style="margin:0 0 6px"><b>'+KC.RESULT[it.result]+'</b>'+(it.task?'<br>งานถัดไป: '+KC.FARMTASKS[it.task]:'')+'</p>':'')+'<p style="margin:0 0 6px"><b>ยังไม่ใช่สมาชิกโครงการ</b></p><button class="s" data-mk="viewint" data-id="'+it.id+'">ดูสถานะ'+(it.status==='feedback'?'และงานถัดไป':'')+'</button></section>'});
  return h+'</main>';
 }
 
