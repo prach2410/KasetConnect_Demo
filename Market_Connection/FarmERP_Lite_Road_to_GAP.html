@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FarmERP Lite — Road to GAP (ต้นแบบ · ข้อมูลสังเคราะห์)</title>
+<title>FarmERP Lite — Road to GAP (Prototype v0.9 · ข้อมูลสังเคราะห์)</title>
 <style>
 :root{--bg:#f5f2e8;--card:#fff;--ink:#1f2a1f;--mut:#5a665a;--pri:#2b6a38;--pri2:#e3f0e5;--warn:#7a4300;--warnbg:#fff3dc;--line:#d7d2c2;--info:#e8eef7;--r:14px}
 *{box-sizing:border-box}
@@ -262,9 +262,60 @@ body.pvon{overflow:hidden}
 .olvl.crt li{display:block}
 .cpv .msg{font-size:.78rem;padding:5px 8px;margin:4px 0}
 </style>
-</head>
-<body>
+<style id="shellcss">.shellbar{max-width:480px;margin:0 auto;background:#1f4d2b;color:#fff;padding:6px 14px;font:600 .82rem/1.3 "Noto Sans Thai","Sarabun","Leelawadee UI",Tahoma,system-ui,sans-serif}
+.shellbar .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.shellbar a{color:#fff;min-height:36px;display:inline-flex;align-items:center;text-decoration:underline}
+.shellbar .ver{font-weight:400;opacity:.9;font-size:.74rem}
+#app[hidden],.pane[hidden],#mainnav[hidden]{display:none}
+.pane{max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:104px}
+#app{padding-bottom:104px}
+@media(min-width:520px){.pane{box-shadow:0 0 18px rgba(0,0,0,.25)}}
+#mainnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:3px solid var(--pri);display:flex;z-index:8;box-shadow:0 -4px 14px rgba(0,0,0,.12)}
+#mainnav button{flex:1;border:none;border-radius:0;min-height:68px;color:var(--mut);font-size:.88rem;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px;background:#fff}
+#mainnav button .ic{width:26px;height:26px}
+#mainnav button[aria-current=page]{color:#fff;background:var(--pri)}
+nav.bottom{position:sticky;top:0;bottom:auto;left:auto;transform:none;width:auto;max-width:none;margin:0;background:var(--bg);border-top:0;border-bottom:2px solid var(--line);gap:4px;padding:4px 8px 0;z-index:4}
+nav.bottom button{min-height:56px;border:none;border-bottom:4px solid transparent;border-radius:10px 10px 0 0;background:transparent;font-size:.84rem}
+nav.bottom button[aria-current="page"]{background:var(--pri2);border-bottom-color:var(--pri);color:var(--pri);font-weight:700}
+#toast{bottom:92px}
+body.xp-other #app{padding-bottom:24px}
+.fsd{display:flex;gap:6px}.fsd i{flex:1;height:8px;border-radius:6px;background:#d3dccf}.fsd i.dn{background:var(--pri)}.fsd i.on{background:#e6a800}
+.oppr{display:flex;gap:12px;align-items:center}.oppr img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+.mkph{width:100%;height:140px;object-fit:cover;border-radius:12px;display:block}.mkph.mini{height:110px}
+.mk2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mk2 .card{margin:0}
+@media(max-width:400px){.mk2{grid-template-columns:1fr}}
+.chip.w{background:var(--warnbg);color:var(--warn);border-color:#e3c48a}
+fieldset.mkq{border:0;padding:0;margin:12px 0}fieldset.mkq legend,label.mkq .lg{font-weight:700;margin-bottom:6px;display:block}
+label.mkq{display:block;margin:12px 0}
+.mkopts{display:flex;flex-wrap:wrap;gap:8px}
+.mkopt{min-height:50px;padding:8px 14px;border:2px solid #9aa59a;background:#fff;color:var(--ink);font-size:1rem}
+.mkopt[aria-pressed=true]{border:3px solid var(--pri);background:var(--pri2);color:#14401e;font-weight:700}
+.mkerr{background:#fde9e7;border-color:#b3261e;color:#7a1510}
+.mkok{background:#f2faf3;border:2px solid var(--pri)}
+.mst{list-style:none;margin:6px 0;padding:0}.mst li{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.mst .dot{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #9aa59a;display:flex;align-items:center;justify-content:center;font-size:.85rem;background:#fff;font-weight:700}
+.mst li.dn .dot{background:var(--pri);border-color:var(--pri);color:#fff}.mst li.on .dot{border-color:#e6a800;background:#fff3dc;color:var(--warn)}
+ul.prep{list-style:none;padding:0;margin:4px 0 8px}ul.prep li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+ol.aft{padding-left:22px;margin:4px 0}ol.aft li{margin:4px 0}
+.pane .proto,#app .proto{position:static}
+button.s{min-height:44px}
+
+.shellbar a{min-height:44px}
+.proto button{min-height:44px!important}
+details>summary{min-height:44px!important}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:8px 0;padding:0}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:700}
+details.od{margin:0 0 10px}details.od>summary{cursor:pointer;font-weight:700;display:flex;align-items:center;gap:6px}
+.mksearch{width:100%;min-height:48px;font:inherit;padding:8px 12px;border:2px solid #9aa59a;border-radius:12px}
+.badge{display:inline-block;min-width:22px;border-radius:12px;background:#e6a800;color:#1f2a24;font-size:.74rem;font-weight:800;padding:0 6px}
+.fb{border:2px solid #e6a800;background:#fff9e8}
+#homelink[hidden]{display:none!important}
+[data-act=tester]{display:none!important} /* web demo: ซ่อนเครื่องมือทดสอบ */
+</style></head>
+<body><div class="shellbar"><div class="r1"><span>FarmERP Lite — Road to GAP</span><a href="index.html" id="homelink">← หน้ารวม Demo</a></div><div class="ver">Prototype v0.10 · Road to GAP engine v0.14 · ข้อมูลสมมติ</div></div>
 <div id="app"></div>
+<div id="viewMkt" class="pane" hidden></div>
+<div id="viewPrj" class="pane" hidden></div>
+<nav id="mainnav" aria-label="เมนูหลัก FarmERP Lite"></nav>
 <div id="sheetwrap" aria-hidden="true"><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheettitle" tabindex="-1"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="coach"></div>
@@ -362,7 +413,7 @@ function ill(k,sz){return '<svg class="ill" width="'+sz+'" height="'+sz+'" viewB
 /* UX-21: Home Walkthrough (Coach Marks) — ข้อความตามตัวอย่างของ Owner */
 var GUIDE=[
  {sel:'[data-coach="first"]',t:'กิจกรรมแรก',p:'เราเลือกเรื่องที่เหมาะกับฟาร์มของคุณไว้ให้แล้ว ลองเริ่มจากเรื่องนี้ก่อนนะครับ'},
- {sel:'nav.bottom [data-k="farm"]',t:'ฟาร์ม',p:'ดูและเพิ่มเติมข้อมูลฟาร์มของคุณได้ที่นี่'},
+ {sel:'nav.bottom [data-k="farm"]',t:'ข้อมูลฟาร์ม',p:'ดูและเพิ่มเติมข้อมูลฟาร์มของคุณได้ที่นี่'},
  {sel:'nav.bottom [data-k="route"]',t:'เส้นทาง',p:'ย้อนดูสิ่งที่คุณทำสำเร็จ และเรื่องที่เราจะพัฒนาต่อไป'},
  {sel:'nav.bottom [data-k="rec"]',t:'บันทึก',p:'สิ่งที่คุณจดไว้จากการทำงาน จะถูกรวบรวมไว้ที่นี่'}];
 /* UX-21 §5.2: Contextual First-time Guidance — แสดงครั้งละหนึ่งเรื่อง ไม่บังคับ */
@@ -422,7 +473,7 @@ function R(id){return S.showIds?' <span class="ref">['+id+']</span>':''}
 function hasSupport(id){return S.ev.some(function(e){return e.rec&&e.tasks.indexOf(id)>=0})}
 function tv(types){return types.map(function(t){return VB[t]+(S.showIds?'('+t+')':'')}).join(' · ')}
 
-function notes(){return '<details class="card mut" data-notes="1"'+(S.notesOpen?' open':'')+'><summary style="min-height:40px;cursor:pointer;display:flex;align-items:center"><b>หมายเหตุเกี่ยวกับต้นแบบ</b>&nbsp;(กดเพื่ออ่าน)</summary><ul><li>ไม่มี backend ไม่เรียก API หรือ AI ไม่เก็บข้อมูลถาวร ปิดหน้าแล้วข้อมูลหาย</li><li>รูป เอกสาร และการขอความช่วยเหลือเป็นการจำลอง</li><li>ถ้อยคำด้านความปลอดภัยและ "ทำแล้วดีอย่างไร" เป็นร่าง ยังไม่ผ่านผู้เชี่ยวชาญ ไม่ใช่คำแนะนำเกษตรกรรม</li><li>ไม่มีคะแนน เปอร์เซ็นต์ หรือการทำนายผลการรับรอง ไม่มีวันหมดอายุหรือเงื่อนไขการต่ออายุ</li><li>ทำแล้ว ≠ บันทึกแล้ว ≠ ผ่านการตรวจ</li><li>ยังไม่ได้ทดสอบกับเกษตรกรจริง</li></ul></details>'}
+function notes(){return '<details class="card mut" data-notes="1"'+(S.notesOpen?' open':'')+'><summary style="min-height:40px;cursor:pointer;display:flex;align-items:center"><b>หมายเหตุเกี่ยวกับต้นแบบ</b>&nbsp;(กดเพื่ออ่าน)</summary><ul><li>ไม่มี backend ไม่เรียก API หรือ AI ไม่เก็บข้อมูลถาวร ปิดหน้าแล้วข้อมูลหาย ข้อมูลในเมนู ตลาดและโอกาส / โครงการของฉัน เก็บชั่วคราวในหน้านี้เท่านั้น</li><li>รูป เอกสาร และการขอความช่วยเหลือเป็นการจำลอง</li><li>ถ้อยคำด้านความปลอดภัยและ "ทำแล้วดีอย่างไร" เป็นร่าง ยังไม่ผ่านผู้เชี่ยวชาญ ไม่ใช่คำแนะนำเกษตรกรรม</li><li>ไม่มีคะแนน เปอร์เซ็นต์ หรือการทำนายผลการรับรอง ไม่มีวันหมดอายุหรือเงื่อนไขการต่ออายุ</li><li>ทำแล้ว ≠ บันทึกแล้ว ≠ ผ่านการตรวจ</li><li>ยังไม่ได้ทดสอบกับเกษตรกรจริง</li></ul></details>'}
 function rc(act,v,label,sel,sub,name,pic){return '<label class="rc'+(sel?' sel':'')+'"><input type="radio" name="'+name+'" data-act="'+act+'" data-v="'+esc(v)+'"'+(sel?' checked':'')+'>'+(pic?ill(pic,52):'')+'<span><b>'+label+'</b>'+(sub?'<br><span class="mut">'+sub+'</span>':'')+(sel?'<br><span class="chip">✓ เลือกแล้ว</span>':'')+'</span></label>'}
 function vPick(){
  /* UX-20: Natural & Visual Entry — ใช้กับ Prototype เท่านั้น ไม่ใช่การตัดสินใจ Production Onboarding */
@@ -504,7 +555,7 @@ function chipFor(id){var s=tk(id).st;var m={done:'ทำแล้ว',partial:'�
 function taskBtn(id,n){var x=TASKS[id],c=chipFor(id),sf=x.sig==='ความปลอดภัย';
  return '<button class="task" data-act="open" data-id="'+id+'">'+(n?'<span class="num s" aria-hidden="true">'+n+'</span><span class="vh">ลำดับที่ '+n+' </span>':'')+ill(id,44)+'<span class="tx"><span class="t">'+esc(x.t)+'</span>'+R(id)+'<br><span class="mut">'+esc(BEN[id])+'</span>'+(sf||c?'<br>':'')+(sf?'<span class="chip w">ความปลอดภัย</span>':'')+c+'</span></button>'}
 function propCards(){var h='';S.props.forEach(function(p){
- if(p.cx){h+='<div class="card" style="background:var(--info)"><b class="ttl">'+ic('alert')+'ฟาร์มมีอะไรเปลี่ยนไหม?</b><p style="margin:4px 0">'+esc(p.tx)+'</p><div role="group" class="row"><button class="s p" data-act="cxans" data-v="มี">มี</button><button class="s" data-act="cxans" data-v="ไม่มี">ไม่มี</button><button class="s" data-act="cxans" data-v="ยังไม่แน่ใจ">ยังไม่แน่ใจ</button><button class="s l" data-act="propno" data-id="'+p.id+'">ไว้ตอบทีหลัง</button></div><p class="mut" style="margin:0">คำตอบนี้ใช้ปรับเรื่องที่แนะนำเท่านั้น ไม่ใช่การยกเว้นข้อกำหนด GAP แก้ได้ทุกเมื่อที่หน้า "ฟาร์ม"</p></div>';return}
+ if(p.cx){h+='<div class="card" style="background:var(--info)"><b class="ttl">'+ic('alert')+'ฟาร์มมีอะไรเปลี่ยนไหม?</b><p style="margin:4px 0">'+esc(p.tx)+'</p><div role="group" class="row"><button class="s p" data-act="cxans" data-v="มี">มี</button><button class="s" data-act="cxans" data-v="ไม่มี">ไม่มี</button><button class="s" data-act="cxans" data-v="ยังไม่แน่ใจ">ยังไม่แน่ใจ</button><button class="s l" data-act="propno" data-id="'+p.id+'">ไว้ตอบทีหลัง</button></div><p class="mut" style="margin:0">คำตอบนี้ใช้ปรับเรื่องที่แนะนำเท่านั้น ไม่ใช่การยกเว้นข้อกำหนด GAP แก้ได้ทุกเมื่อที่หน้า "ข้อมูลฟาร์ม"</p></div>';return}
  h+='<div class="card" style="background:var(--info)"><b>ข้อเสนอ (คุณเลือกเอง)</b><p>'+esc(p.tx)+'</p>'+(p.names&&p.names.length?'<p class="mut">เกี่ยวข้องกับ: '+p.names.map(esc).join(', ')+'<br>งานและบันทึกที่ทำไว้แล้วจะอยู่ครบ</p>':'')+'<div class="row"><button class="s p" data-act="propok" data-id="'+p.id+'">รับข้อเสนอ</button><button class="s" data-act="propno" data-id="'+p.id+'">ไม่ใช่ตอนนี้</button></div></div>'});return h}
 /* ---------- Sheets ---------- */
 /* ===== v0.4 additions (WS4-R3) ===== */
@@ -516,7 +567,7 @@ var AL={
  'do':{p:'เริ่มลงมือทำ',s:'ทำไปแล้ว',past:'ลงมือทำ'},
  review:{p:'ดูข้อมูล',s:'ไว้ทำวันหลัง',past:null}};
 var USE={
- 'DT-001':'ข้อมูลแปลงนี้จะถูกเติมให้ในบันทึกอื่น และแสดงในหน้า "ฟาร์ม" คุณไม่ต้องกรอกซ้ำ',
+ 'DT-001':'ข้อมูลแปลงนี้จะถูกเติมให้ในบันทึกอื่น และแสดงในหน้า "ข้อมูลฟาร์ม" คุณไม่ต้องกรอกซ้ำ',
  'DT-011':'ใช้ดูย้อนว่ามีสารอะไรอยู่ที่ฟาร์ม และเป็นข้อมูลประกอบเมื่อมีคนถามถึงที่เก็บสาร',
  'DT-024':'ใช้ย้อนดูว่าใช้สารอะไรเมื่อไร ก่อนตัดสินใจเรื่องเก็บเกี่ยวหรือขาย (ระบบไม่คำนวณระยะปลอดภัยให้)',
  'DT-027':'ใช้ย้อนดูที่มาของผลผลิต และเป็นข้อมูลตั้งต้นตอนจดการขาย',
@@ -1028,7 +1079,9 @@ var OLV={s:'รายงานเอง',r:'มีบันทึกเป็น
 function oN(n){return n<OMIN?'น้อยกว่า '+OMIN+' ราย · ไม่แสดงตัวเลข':n+' ราย'}
 function oSyn(){return '<span class="chip w osyn">ข้อมูลสมมุติ</span>'}
 function oSel(){
- return '<nav class="xpsel" aria-label="เลือกมุมมองของต้นแบบ"><div class="xpb x3"><button data-ox="xpf" aria-pressed="'+(XP==='f')+'">'+ic('farm')+'<span>มุมมอง<wbr>'+nw('เกษตรกร')+'</span></button><button data-ox="xpc" aria-pressed="'+(XP==='c')+'">'+ic('help')+'<span>มุมมอง<wbr>'+nw('ผู้ประสานงาน')+'<wbr>'+nw('โครงการ')+'</span></button><button data-ox="xpo" aria-pressed="'+(XP==='o')+'">'+ic('chart')+'<span>มุมมอง<wbr>'+nw('ผู้สังเกตการณ์')+'</span></button></div><p class="mut">'+nw('ตัวเลือกสำหรับผู้ทดสอบ')+'<wbr>'+nw('ต้นแบบ')+' · '+nw('ไม่ใช่การสลับบทบาท')+'<wbr>'+nw('หรือสิทธิ์ในระบบจริง')+'</p></nav>';
+ /* v0.9: ตัวสลับมุมมองไม่แสดงในมุมมองเกษตรกร — เปิดได้จาก "เครื่องมือทดสอบ" เท่านั้น */
+ if(XP==='f')return '';
+ return '<nav class="xpsel" aria-label="กลับสู่มุมมองเกษตรกร"><button class="big" data-ox="xpf">← กลับสู่มุมมองเกษตรกร</button><p class="mut">'+nw('มุมมองสำหรับผู้ทดสอบ')+' · '+nw('ไม่ใช่การสลับบทบาท')+'<wbr>'+nw('หรือสิทธิ์ในระบบจริง')+'</p></nav>';
 }
 function vObs(){return O.view==='dash'?vODash():vOWel()}
 function vOWel(){
@@ -1537,16 +1590,15 @@ function roadmapHTML(journey){
  return h;
 }
 function vApp(){
- var names={today:'วันนี้',farm:'ฟาร์ม',route:'เส้นทาง',rec:'บันทึก'};
- var h='<header class="top hdr"><div><h1>FarmERP Lite <small style="font-weight:400">· Road to GAP</small></h1><small>'+(S.name?esc(dnm())+' · ':'')+(S.scn==='D'?'ช่วง'+esc(CPS[S.cp].t)+' · วันที่ '+S.day+' ของรอบปลูก (ตัวอย่าง)':'วันที่ '+S.day+' ของเดโม')+'</small></div><button class="s hbtn" data-act="guide" aria-label="วิธีใช้ ดูคำแนะนำการใช้งานอีกครั้ง">'+ic('help')+'วิธีใช้</button></header><main>';
- h+=S.tab==='market'?vMarket():S.tab==='today'?vToday():S.tab==='farm'?vFarm():S.tab==='route'?vRoute():vRec();
- h+='</main><nav class="bottom" aria-label="เมนูหลัก">';
- ['today','farm','route','rec'].forEach(function(k){h+='<button data-act="tab" data-k="'+k+'"'+(S.tab===k?' aria-current="page"':'')+'>'+ic(k)+'<span>'+names[k]+'</span></button>'});
- return h+'</nav>';
+ var h='<header class="top hdr"><div><h1>FarmERP Lite <small style="font-weight:400">· Road to GAP</small></h1><small>'+(S.name?esc(dnm())+' · ':'')+(S.scn==='D'?'ช่วง'+esc(CPS[S.cp].t)+' · วันที่ '+S.day+' ของรอบปลูก (ตัวอย่าง)':'วันที่ '+S.day+' ของเดโม')+'</small></div><button class="s hbtn" data-act="guide" aria-label="วิธีใช้ ดูคำแนะนำการใช้งานอีกครั้ง">'+ic('help')+'วิธีใช้</button></header>';
+ h+=wsNav();h+='<main>';
+ h+=S.tab==='today'?vToday():S.tab==='farm'?vFarm():S.tab==='route'?vRoute():vRec();
+ return h+'</main>';
 }
 function vToday(){
  /* UX-19 Guided Daily Journey: ทักทาย → ความปลอดภัย → กิจกรรมแนะนำ (Featured) → ถัดไป (Compact) → เก็บไว้ทำวันหลัง */
  var h='<div class="greet"><h2 style="margin:6px 0 2px">'+(S.name?'สวัสดี '+esc(dnm()):'สวัสดี')+'</h2><p class="mut" style="margin:0 0 6px">ค่อย ๆ ไปทีละก้าว ตามความพร้อมของคุณ</p></div>';
+ h+=mkFarmStatus();
  if(S.ret)h+='<div class="card" style="background:var(--pri2)"><b>ยินดีต้อนรับกลับ</b><p>ช่วงที่ผ่านมาฟาร์มมีอะไรเปลี่ยนแปลงบ้างไหม?</p><div class="row"><button class="s p" data-act="retok">ไม่มี ดูงานวันนี้</button><button class="s" data-act="retchg">มี ขอทบทวนข้อมูลฟาร์ม</button></div><p class="mut">งานที่ไม่รีบเก็บไว้ใน "เก็บไว้ทำวันหลัง" ให้แล้ว</p></div>';
  var live=S.safety.filter(function(x){return x.st!=='reported'});
  h+='<section class="card zone1'+(S.guide&&live.length?' coach-keep':'')+'" aria-label="ดูแลฟาร์มอย่างปลอดภัย"><h2 class="ttl" style="margin:0 0 6px">'+ic('shield')+'ดูแลฟาร์มอย่างปลอดภัย</h2>';
@@ -1558,8 +1610,9 @@ function vToday(){
  h+='<h2 class="sec">'+ic('flag')+'วันนี้เริ่มจากเรื่องนี้</h2>';
  if(f){var fx=TASKS[f],fs=liveSafetyFor(f).length,ft=tk(f);
   h+='<section class="card feat" data-coach="first" aria-labelledby="featT"><div class="fhead"><span class="num" aria-hidden="true">1</span><span>แนะนำให้เริ่ม<span class="vh"> ลำดับที่ 1</span></span></div><div class="fbody">'+ill(f,84)+'<div><h3 id="featT">'+esc(fx.t)+R(f)+'</h3><p>'+esc(BEN[f])+'</p><div>'+chipFor(f)+(ft.began&&ft.st==='open'?'<span class="chip">เริ่มแล้ว</span>':'')+'</div></div></div>'+(fs?'<p class="fsafe">'+ic('shield')+'มีเรื่องความปลอดภัยที่เกี่ยวข้อง ดูด้านบน</p>':'')+'<button class="p big" data-act="open" data-id="'+f+'">'+(ft.began&&ft.st==='open'?'ทำต่อ':'เริ่มเรื่องนี้')+'</button></section>';
- }else h+='<section class="card feat" data-coach="first"><p style="margin:0">ตอนนี้ยังไม่มีเรื่องที่แนะนำเพิ่ม ดูเรื่องที่เก็บไว้ด้านล่าง หรือทบทวนข้อมูลฟาร์มได้ที่หน้า "ฟาร์ม"</p></section>';
+ }else h+='<section class="card feat" data-coach="first"><p style="margin:0">ตอนนี้ยังไม่มีเรื่องที่แนะนำเพิ่ม ดูเรื่องที่เก็บไว้ด้านล่าง หรือทบทวนข้อมูลฟาร์มได้ที่หน้า "ข้อมูลฟาร์ม"</p></section>';
  if(nx.length){h+='<h2 class="sec">'+ic('route')+'เรื่องถัดไป</h2>';nx.forEach(function(i,k){h+=taskBtn(i,k+2)});h+='<p class="mut" style="margin-top:2px">เลือกทำเรื่องไหนก่อนก็ได้ ลำดับเป็นเพียงคำแนะนำ</p>'}
+ h+=mkFarmOpp();
  h+=propCards();
  var folded=ids.filter(function(i){var s=tk(i).st;return s==='deferred'||s==='nottoday'||s==='setaside'||s==='unknown'||s==='ctxpause'||(tk(i).z===4&&visible(i))}).concat(over);
  h+='<details class="card" data-fold="1"'+(S.foldOpen?' open':'')+'><summary style="min-height:40px;cursor:pointer;display:flex;align-items:center;gap:8px">'+ic('later')+'เก็บไว้ทำวันหลัง ('+folded.length+')</summary>';
@@ -1584,11 +1637,8 @@ function safetyCard(x){
 }
 function sumCard(title,body,btn,ico){return '<div class="card"><b class="ttl">'+(ico?ic(ico):'')+title+'</b>'+body+(btn||'')+'</div>'}
 function editBtn(topic,label){return '<div class="row"><button class="s" data-act="edit" data-t="'+topic+'">'+(label||'แก้ไข')+'</button></div>'}
-var mcInterest=false,mcSupply=[];
-function vMarket(){return '<h2>โอกาสทางการตลาด</h2><p class="mut">Market Connection · ข้อมูลสมมุติ · ไม่ใช่คำสั่งซื้อ</p><button class="s" data-act="tab" data-k="farm">กลับฟาร์มของฉัน</button><section class="card"><h3>รับซื้อใบมะกรูดสด</h3><p>ผู้แปรรูป A · 1,000 กก./เดือน · ต้องการ GAP</p><p>ศักยภาพตัวอย่างของคุณ 300 กก./เดือน ยังต้องยืนยันความพร้อม</p><button class="p big" data-act="mcinterest">'+(mcInterest?'ยกเลิกความสนใจ':'สนใจโอกาสนี้')+'</button><p class="mut">'+(mcInterest?'บันทึกความสนใจจำลองแล้ว ไม่ใช่การตกลงขาย':'ยังไม่ได้แสดงความสนใจ')+'</p><button class="s" data-act="tab" data-k="route">ดูเส้นทางพัฒนาฟาร์ม Road to GAP</button></section><section class="card"><h3>ประกาศผลผลิต (ปัจจุบัน / อนาคต)</h3><label>ผลผลิต <input id="mcname" maxlength="80"></label><label>ปริมาณและช่วงเวลา <input id="mcqty" maxlength="100"></label><button class="p big" data-act="mcpublish">บันทึกประกาศจำลอง</button>'+mcSupply.map(function(x){return '<p>'+esc(x[0])+' · '+esc(x[1])+'</p>'}).join('')+'</section><p class="mut">เกษตรกรสามารถเข้าถึงระบบ (พื้นฐาน) ได้ฟรี · ไม่มีการส่งข้อมูลฟาร์มจริง</p>'}
 function vFarm(){
- var h='<h2 class="ttl" style="margin-top:6px">'+ic('farm')+'ฟาร์มของฉัน</h2><p class="mut" style="margin-top:0">สิ่งที่คุณบอกเรา แก้ได้ทุกเมื่อ ไม่ใช่สถานะที่ตรวจสอบแล้ว</p>'+propCards();
- h+='<section class="card"><h3>โอกาสทางการตลาด</h3><p>ค้นหาผู้ซื้อ ประกาศผลผลิต และวางแผนตามความต้องการตลาด</p><button class="p big" data-act="tab" data-k="market">เปิด Market Connection</button></section>';
+ var h='<h2 class="ttl" style="margin-top:6px">'+ic('farm')+'ข้อมูลฟาร์ม</h2><p class="mut" style="margin-top:0">สิ่งที่คุณบอกเรา แก้ได้ทุกเมื่อ ไม่ใช่สถานะที่ตรวจสอบแล้ว</p>'+propCards();
  h+=sumCard('ชื่อที่ให้เราเรียก','<p style="margin:4px 0">'+(S.name?esc(dnm()):'ยังไม่ได้ระบุ เราจะทักทายทั่วไป')+'</p>',editBtn('name'),'person');
  var p=plots();
  var pb=p.length?'<ul>'+p.map(function(x){return '<li>'+esc(x.n)+(x.c?' · '+esc(x.c):'')+'</li>'}).join('')+'</ul><p class="mut">ดึงมาจากสิ่งที่คุณบันทึกในหน้า "วันนี้" ไม่ต้องกรอกซ้ำ</p>':'<p class="mut" style="margin:4px 0">ยังไม่มีข้อมูลแปลง เมื่อคุณบันทึกข้อมูลแปลง แปลงจะมาอยู่ที่นี่เอง และถูกเติมให้ในบันทึกอื่น</p>';
@@ -1731,7 +1781,7 @@ function cardSheet(){
  /* UX-17: ตอบ "ไม่มี" — ไม่เข้าแบบสำรวจต่อทันที พักตามบริบท แนะนำเรื่องอื่น */
  if(m==='ctxno'){
   var pz=S.sheet.paused||[],sug=journey()[0];
-  h+='<div class="card" style="background:var(--pri2)"><p class="ttl" style="margin:0">'+ic('check')+'<b>เข้าใจแล้วครับ เราจะเก็บข้อมูลนี้ไว้ และไปดูเรื่องอื่นที่เหมาะกับฟาร์มของคุณกันก่อนนะ</b></p>'+(pz.length?'<p class="mut" style="margin:6px 0 0">พักไว้ก่อน: '+pz.map(function(i){return esc(TASKS[i].t)}).join(', ')+'</p>':'')+'<p class="mut" style="margin:6px 0 0">ไม่ได้แปลว่าผ่านหรือได้รับการยกเว้นข้อกำหนด GAP ถ้าวันหนึ่งมีสารเคมีเกษตร แก้คำตอบได้ที่หน้า "ฟาร์ม" แล้วเรื่องนี้จะกลับมา</p></div>';
+  h+='<div class="card" style="background:var(--pri2)"><p class="ttl" style="margin:0">'+ic('check')+'<b>เข้าใจแล้วครับ เราจะเก็บข้อมูลนี้ไว้ และไปดูเรื่องอื่นที่เหมาะกับฟาร์มของคุณกันก่อนนะ</b></p>'+(pz.length?'<p class="mut" style="margin:6px 0 0">พักไว้ก่อน: '+pz.map(function(i){return esc(TASKS[i].t)}).join(', ')+'</p>':'')+'<p class="mut" style="margin:6px 0 0">ไม่ได้แปลว่าผ่านหรือได้รับการยกเว้นข้อกำหนด GAP ถ้าวันหนึ่งมีสารเคมีเกษตร แก้คำตอบได้ที่หน้า "ข้อมูลฟาร์ม" แล้วเรื่องนี้จะกลับมา</p></div>';
   if(sug)return h+'<div class="card task" style="cursor:default">'+ill(sug,44)+'<span class="tx"><span class="mut">เรื่องที่แนะนำต่อ</span><br><b>'+esc(TASKS[sug].t)+'</b><br><span class="mut">'+esc(BEN[sug])+'</span></span></div><div class="stack"><button class="p big" data-act="open" data-id="'+sug+'">ไปที่เรื่องนี้</button><button class="big" data-act="home">กลับหน้าหลัก</button></div><button class="s l" data-act="aq05open">เปลี่ยนคำตอบ</button>';
   return h+'<button class="p big" data-act="home">กลับหน้าหลัก</button><button class="s l" data-act="aq05open">เปลี่ยนคำตอบ</button>';
  }
@@ -2013,7 +2063,7 @@ function act(a,el,e){
  case 'namesave':S.name=cleanName($('#nameEdit')?$('#nameEdit').value:'');S.sheet=null;toast(S.name?'จดชื่อแล้ว':'ไม่ได้ระบุชื่อ เราจะใช้คำทักทายทั่วไป');break;
  case 'tester':S.sheet={k:'tester'};break;
  case 'restartask':S.sheet={k:'restart'};break;
- case 'restartgo':init();S.step='pick';toast('เริ่มทดลองใหม่แล้ว เลือกรูปแบบการทดลองได้เลย');return;
+ case 'restartgo':init();mkReset();S.step='pick';toast('เริ่มทดลองใหม่แล้ว เลือกรูปแบบการทดลองได้เลย');return;
  case 'welnext':if(S.wel.i<2)S.wel.i++;else finishWel();break;
  case 'welprev':if(S.wel.i>0)S.wel.i--;break;
  case 'welskip':finishWel();break;
@@ -2028,8 +2078,6 @@ function act(a,el,e){
  case 'start':startApp();break;
  case 'review':S.review=true;S.step='aq01';S.sheet=null;break;
  case 'reviewdone':S.review=false;S.step='app';S.tab='farm';toast('บันทึกเรียบร้อยแล้ว');break;
- case 'mcinterest':mcInterest=!mcInterest;break;
- case 'mcpublish':var mn=$('#mcname').value.trim(),mq=$('#mcqty').value.trim();if(!mn||!mq){toast('กรุณาระบุผลผลิตและปริมาณ');return}mcSupply.push([mn,mq]);break;
  case 'tab':S.tab=d.k;break;
  case 'comeback':S.sheet=null;S.day++;S.ret=true;S.tab='today';Object.keys(S.tasks).forEach(function(i){if(S.tasks[i].z===3&&S.tasks[i].st==='open')S.tasks[i].z=4});break;
  case 'retok':S.ret=false;break;
@@ -2220,5 +2268,260 @@ document.addEventListener('keydown',function(e){
  else if(e.key==='Enter'&&e.target&&e.target.id==='nameIn'){var nb=$('#nameBtn');if(nb)nb.click()}
 });
 init();
+</script>
+<script src="kc-store.js"></script>
+<script>
+/* ===== v0.10 Application Shell — Main Navigation + ตลาดและโอกาส + โครงการของฉัน =====
+   - ทุกอย่างอยู่ในหน้าเดียว (ไม่ reload) จึงรักษา state ของ Road to GAP เมื่อสลับเมนู
+   - ไม่แตะ Business Logic ของ Road to GAP: อ่านค่า S/TASKS/journey()/rmIdx() เท่านั้น
+   - Local Demo State (MK) อยู่ในหน่วยความจำของหน้านี้ ไม่ส่งข้อมูลข้าม Application
+   - ข้อมูลทั้งหมดเป็นข้อมูลสมมติ */
+var MK={main:'farm',scr:'list',oid:null,f:{grow:null,area:null,gap:null,note:''},err:'',last:null,focus:null,q:'',farea:'',fgap:''};
+var MKI={
+ farm:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+ prj:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 11l2 2 3.5-4M8.5 17h7"/>',
+ mkt:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/><path d="M8.5 11h5M11 8.5v5"/>'
+};
+function mki(k){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+MKI[k]+'</svg>'}
+var MAINTABS=[['farm','ฟาร์มของฉัน'],['prj','โครงการของฉัน'],['mkt','ตลาดและโอกาส']];
+
+var EXPLORE=[{pid:'coffee',t:'กาแฟ Robusta',img:'coffee.jpg',s:'กำลังสำรวจพื้นที่และผู้ผลิตที่มีศักยภาพ'},{pid:'chili',t:'พริกสดสำหรับอุตสาหกรรมอาหาร',img:'chili.jpg',s:'กำลังสำรวจเบื้องต้น'}];
+var FREQW={'รายสัปดาห์':'ทุกสัปดาห์','รายเดือน':'ทุกเดือน','ตามฤดูกาล':'ตามฤดูกาล','ครั้งเดียว':'ครั้งเดียว'};
+var PREP=[['DT-001','ระบุแปลงและพื้นที่ปลูกโดยประมาณ'],['DT-024','จดการใช้สารเคมีเกษตร'],['DT-027','จดการเก็บเกี่ยว']];
+function num(n){return Number(n).toLocaleString('th-TH')}
+function published(){return KC.state.opps.filter(function(o){return o.status==='published'}).map(view).reverse()}
+function view(o){return {id:o.id,t:o.product,img:o.img,buyer:o.buyer,need:o.need,area:o.area,when:o.when,gapCond:o.gapCond,
+ qty:'รวมทั้งเครือข่ายประมาณ '+num(o.qty)+' '+(o.freq==='รายสัปดาห์'?'กก./สัปดาห์':o.freq==='รายเดือน'?'กก./เดือน':'กก.'),
+ freq:FREQW[o.freq]+' ผู้ปลูกแต่ละรายส่งตามความพร้อมของตัวเอง ไม่ต้องส่งทั้งหมดรายเดียว',
+ q:[KC.GAPCOND[o.gapCond],'ยังไม่ได้ GAP หรือกำลังเตรียม ก็แสดงความสนใจและเข้าแผนพัฒนาได้'].concat(o.quality)}}
+function getOpp(id){var o=KC.opp(KC.state,id);return o&&o.status==='published'?view(o):null}
+function myList(){return KC.state.interests.map(function(i){return {id:i.id,opp:i.oppId,grow:i.grow,area:i.area,gap:i.gap,note:i.note,status:i.status,result:i.result,message:i.message,task:i.task,dev:i.farmerDev}})}
+var GAPOPT=[['none','ยังไม่ได้รับ GAP'],['prep','กำลังเตรียมขอ GAP'],['has','ได้รับ GAP แล้ว'],['renew','กำลังต่ออายุ GAP']];
+var GROWOPT=[['have','ปลูกพืชนี้อยู่แล้ว'],['start','สนใจเริ่มปลูก']];
+var AREAOPT=[['a1','ไม่เกิน 1 ไร่'],['a2','1–5 ไร่'],['a3','5–10 ไร่'],['a4','มากกว่า 10 ไร่']];
+function lab(list,k){var r=list.filter(function(x){return x[0]===k})[0];return r?r[1]:''}
+function myInt(id){return myList().filter(function(x){return x.opp===id})[0]||null}
+function intChip(it){return it.status==='feedback'?'ผู้ประสานงานตอบกลับแล้ว':it.status==='reviewing'?'กำลังตรวจสอบ':'รอตรวจสอบ'}
+function ctxToGap(){var c=window.S&&S.ctx;return c==='none'?'prep':c==='has'?'has':c==='renew'?'renew':null}
+function taskState(id){var t=S&&S.tasks&&S.tasks[id];return !t?'ยังไม่อยู่ในรายการของคุณ':t.st==='done'?'ทำแล้ว':(t.began?'เริ่มแล้ว':'ยังไม่ได้เริ่ม')}
+
+/* ---------- Shell ---------- */
+function mainNavHTML(){var fresh=published().filter(function(o){return !myInt(o.id)&&o.id!=='OPP-001'}).length,fb=myList().filter(function(i){return i.status==='feedback'&&!i.dev}).length;
+ return MAINTABS.map(function(t){var n=t[0]==='mkt'?fresh:t[0]==='prj'?fb:0;return '<button type="button" data-mk="main" data-k="'+t[0]+'"'+(MK.main===t[0]?' aria-current="page"':'')+'>'+mki(t[0])+'<span>'+t[1]+(n?' <span class="badge">'+n+'</span>':'')+'</span></button>'}).join('')}
+function syncShell(){
+ var f=(window.XP==='f');if(!f)MK.main='farm';
+ document.body.classList.toggle('xp-other',!f);
+ var a=$('#app'),m=$('#viewMkt'),p=$('#viewPrj'),n=$('#mainnav');
+ if(a)a.hidden=(MK.main!=='farm');
+ if(m)m.hidden=(MK.main!=='mkt');
+ if(p)p.hidden=(MK.main!=='prj');
+ if(n){n.innerHTML=mainNavHTML();n.hidden=!f}
+}
+function paneRender(){
+ if(MK.main==='mkt')$('#viewMkt').innerHTML=mkView();
+ else if(MK.main==='prj')$('#viewPrj').innerHTML=prjView();
+ if(MK.focus){var el=document.getElementById(MK.focus);MK.focus=null;if(el)try{el.focus({preventScroll:true})}catch(e){}}
+}
+function switchMain(k,opt){
+ MK.main=k;
+ if(k==='mkt'&&!(opt&&opt.keep)){MK.scr='list';MK.err=''}
+ if(k==='farm')draw();
+ paneRender();syncShell();
+ try{window.scrollTo(0,0)}catch(e){}
+}
+var _draw0=window.draw;
+window.draw=function(){_draw0();syncShell()};
+
+/* Workspace Navigation ภายใน Road to GAP (แยกจาก Main Navigation) */
+function wsNav(){
+ var names={today:'วันนี้',farm:'ข้อมูลฟาร์ม',route:'เส้นทาง',rec:'บันทึก'},h='<nav class="bottom" aria-label="เมนูในพื้นที่ Road to GAP">';
+ ['today','farm','route','rec'].forEach(function(k){h+='<button data-act="tab" data-k="'+k+'"'+(S.tab===k?' aria-current="page"':'')+'>'+ic(k)+'<span>'+names[k]+'</span></button>'});
+ return h+'</nav>';
+}
+
+/* ---------- ฟาร์มของฉัน: การ์ดสถานะ + โอกาสที่เกี่ยวข้อง (ใช้ใน vToday) ---------- */
+function mkFarmStatus(){
+ var i=rmIdx(),n=RM.length,ctx=S.ctx||'unk',j=journey(),next=j&&j[0]&&TASKS[j[0]]?TASKS[j[0]].t:'ยังไม่มีงานที่แนะนำเพิ่ม';
+ var done=Object.keys(S.tasks).filter(function(k){return S.tasks[k].st==='done'}).length,all=Object.keys(S.tasks).length;
+ var L=myList(),it=L.filter(function(x){return x.status==='feedback'}).slice(-1)[0]||L.slice(-1)[0];
+ var opp=it&&getOpp(it.opp)?esc(getOpp(it.opp).t)+' · '+intChip(it):'เปิดรับความสนใจ '+published().length+' โอกาส';
+ var dots='';for(var k=0;k<n;k++)dots+='<i class="'+(k<i?'dn':k===i?'on':'')+'"></i>';
+ return '<section class="card fstat" aria-label="สถานะการพัฒนาฟาร์ม"><p class="ttl" style="margin:0 0 4px"><b>สถานะการพัฒนาฟาร์ม</b></p><div class="fsd" aria-hidden="true">'+dots+'</div><p style="margin:6px 0 2px"><b>ก้าวที่ '+(i+1)+' จาก '+n+': '+esc(RM[i])+'</b></p><dl class="kv" id="fsum"><dt>ความก้าวหน้า</dt><dd>ทำแล้ว '+done+' จาก '+all+' งาน</dd><dt>งานถัดไป</dt><dd>'+esc(next)+'</dd><dt>โอกาส</dt><dd>'+opp+'</dd></dl>'+(it&&it.status==='feedback'?'<button class="s p" data-mk="viewint" data-id="'+it.id+'">ดูผลตอบกลับจากผู้ประสานงาน</button>':'')+'<p class="mut" style="margin:6px 0 0">เส้นทางนี้บอกทิศทาง ไม่ใช่คะแนนหรือการประเมิน</p></section>';
+}
+function mkFarmOpp(){
+ var P=published();if(!P.length)return '';
+ var o=P.filter(function(x){return !myInt(x.id)})[0]||P[0],it=myInt(o.id);
+ var pick=null;PREP.forEach(function(p){var t=S.tasks[p[0]];if(!pick&&t&&t.st!=='done')pick=p[0]});
+ var why=pick?'งาน "'+esc(TASKS[pick].t)+'" ช่วยให้ฟาร์มมีข้อมูลที่ใช้ตอนตรวจความพร้อม':'การพัฒนาฟาร์มใน Road to GAP คือการเตรียมความพร้อมต่อโอกาสนี้';
+ return '<h2 class="sec">'+mki('mkt')+'ตลาดและโอกาสที่เกี่ยวข้องกับฟาร์ม</h2><section class="card oppc" data-mkopp="1"><div class="oppr"><img src="'+o.img+'" alt="" width="64" height="64"><div><b>'+esc(o.t)+'</b><br><span class="mut">'+o.qty+'</span><div>'+(it?'<span class="chip w">แสดงความสนใจแล้ว · '+intChip(it)+'</span>':'<span class="chip">ยังไม่ต้องมี GAP ก็แสดงความสนใจได้</span>')+'</div></div></div><p style="margin:8px 0 4px">'+why+'</p><p class="mut" style="margin:0 0 8px">ไม่ใช่การรับประกันการรับซื้อ</p><div class="row"><button class="s p" data-mk="gopp" data-id="'+o.id+'">'+(it?'ดูสถานะความสนใจ':'ดูโอกาสนี้')+'</button></div></section>';
+}
+
+/* ---------- ตลาดและโอกาส ---------- */
+function protoBar(txt){return '<div class="proto"><b>ต้นแบบ</b><span>'+txt+'</span></div>'}
+function mkView(){
+ var h=protoBar('ข้อมูลสมมติ · ไม่ส่งข้อมูลจริง · ไม่ใช่ระบบจริง');
+ if(MK.scr==='detail')return h+mkDetail();
+ if(MK.scr==='form')return h+mkForm();
+ if(MK.scr==='done')return h+mkDone();
+ return h+mkList();
+}
+function mkResults(){
+ var q=MK.q.trim().toLowerCase(),P=published().filter(function(o){
+  if(q&&(o.t+' '+o.area).toLowerCase().indexOf(q)<0)return false;
+  if(MK.farea&&o.area!==MK.farea)return false;
+  if(MK.fgap==='open'&&o.gapCond==='required')return false;
+  if(MK.fgap==='mine'&&!myInt(o.id))return false;return true});
+ var h='<p class="mut" role="status" id="mkcount">พบ '+P.length+' โอกาสที่เปิดรับความสนใจ</p>';
+ P.forEach(function(o){var it=myInt(o.id);h+='<section class="card feat" data-oppcard="'+o.id+'"><img class="mkph" src="'+o.img+'" alt=""><h2 style="margin:8px 0 2px">ร่วมเป็นผู้ผลิต'+esc(o.t)+'</h2><p style="margin:0 0 4px"><b>'+o.qty+'</b></p><p class="mut" style="margin:0 0 6px">รับสินค้า '+esc(o.area)+' · เริ่ม '+esc(o.when)+'</p><div><span class="chip">ยังไม่ต้องมี GAP ก็สนใจได้</span>'+(it?'<span class="chip w">แสดงความสนใจแล้ว · '+intChip(it)+'</span>':'')+'</div><button class="p big" data-mk="gopp" data-id="'+o.id+'" style="margin-top:10px">'+(it?'ดูสถานะความสนใจของคุณ':'ดูรายละเอียดและแสดงความสนใจ')+'</button></section>'});
+ if(!P.length)h+='<section class="card" id="mknone"><p style="margin:0">ไม่พบโอกาสตามตัวกรอง</p><button class="s" data-mk="clear" style="margin-top:8px">ล้างตัวกรอง</button></section>';
+ var have=KC.state.opps.filter(function(o){return o.status==='published'}).map(function(o){return o.productId});
+ var X=EXPLORE.filter(function(x){return have.indexOf(x.pid)<0&&(!q||x.t.toLowerCase().indexOf(q)>=0)&&!MK.farea&&!MK.fgap});
+ if(X.length)h+='<h2 class="sec">โอกาสอื่นที่กำลังสำรวจ</h2><div class="mk2">'+X.map(function(x){return '<section class="card"><img class="mkph mini" src="'+x.img+'" alt=""><h3 style="margin:8px 0 2px">'+esc(x.t)+'</h3><p class="mut" style="margin:0">'+esc(x.s)+' · ยังไม่เปิดรับ</p></section>'}).join('')+'</div>';
+ return h;
+}
+function fchips(key,list){return '<div class="mkopts" role="group" style="margin:0 0 8px">'+list.map(function(x){return '<button type="button" class="mkopt" data-mk="filter" data-g="'+key+'" data-v="'+x[0]+'" aria-pressed="'+(MK[key]===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function mkList(){
+ var areas=published().map(function(o){return o.area}).filter(function(v,i,a){return a.indexOf(v)===i});
+ var h='<header class="top"><h1>ตลาดและโอกาส</h1><small>โอกาสจากผู้ซื้อที่อาจเหมาะกับฟาร์มของคุณ</small></header><main>';
+ h+='<p class="mut" style="margin:4px 0 8px">แสดงความสนใจได้แม้ยังไม่ได้รับ GAP การแสดงความสนใจไม่ใช่การอนุมัติเข้าร่วมโครงการ</p>';
+ h+='<input type="search" class="mksearch" id="mkq" maxlength="40" value="'+esc(MK.q)+'" placeholder="ค้นหาพืชหรือพื้นที่" aria-label="ค้นหาโอกาส" style="margin-bottom:8px">';
+ h+=fchips('farea',[['','ทุกพื้นที่']].concat(areas.map(function(a){return [a,a]})));
+ h+=fchips('fgap',[['','ทั้งหมด'],['open','ส่งมอบไม่บังคับ GAP'],['mine','ที่ฉันสนใจ']]);
+ return h+'<div id="mkresults">'+mkResults()+'</div><p class="mut">ข้อมูลสมมติ</p></main>';
+}
+function mkDetail(){
+ var o=getOpp(MK.oid);if(!o){MK.scr='list';return mkList()}
+ var it=myInt(o.id);
+ var h='<header class="top"><button class="s l" data-mk="list" style="padding-left:0">← กลับไปตลาดและโอกาส</button><h1>'+esc(o.t)+'</h1><small>'+esc(o.buyer)+'</small></header><main>';
+ h+='<img class="mkph" src="'+o.img+'" alt="'+esc(o.t)+'"><section class="card" id="mkkey"><h3 style="margin:0">สรุปสั้น ๆ</h3><dl class="kv"><dt>ปริมาณ</dt><dd>'+o.qty+'</dd><dt>ตอนส่งมอบ</dt><dd>'+KC.GAPCOND[o.gapCond]+'</dd><dt>รับสินค้า</dt><dd>'+esc(o.area)+'</dd><dt>เริ่ม</dt><dd>'+esc(o.when)+'</dd></dl><p class="mut" style="margin:0 0 8px"><b>ไม่มีการรับประกันการรับซื้อ</b> และยังไม่กำหนดราคา</p>'+(it?'<button class="p big" data-mk="viewint" data-id="'+it.id+'">ดูสถานะความสนใจของคุณ</button>':'<button class="p big" data-mk="goform">แสดงความสนใจโอกาสนี้</button>')+'</section>';
+ h+='<details class="card od"><summary>ตลาดต้องการอะไร</summary><p>'+esc(o.need)+'</p><p>'+o.freq+'</p></details>';
+ h+='<details class="card od"><summary>เงื่อนไขคุณภาพและ GAP</summary><ul>'+o.q.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>';
+ h+='<details class="card od"><summary>สิ่งที่ต้องเตรียมใน Road to GAP</summary><p class="mut">ทำได้ทีละเรื่อง ไม่ต้องเสร็จก่อนแสดงความสนใจ</p><ul class="prep">'+PREP.map(function(p){return '<li><span>'+esc(p[1])+'</span><span class="chip'+(taskState(p[0])==='ทำแล้ว'?'':' w')+'">'+esc(taskState(p[0]))+'</span></li>'}).join('')+'</ul><button class="s" data-mk="togap">ไปที่ Road to GAP</button></details>';
+ h+='<details class="card od"><summary>หลังแสดงความสนใจจะเกิดอะไรขึ้น</summary><ol class="aft"><li>ผู้ประสานงานตลาดตรวจสอบข้อมูลที่คุณเลือกส่ง</li><li>แจ้งผลตอบกลับและงานพัฒนาฟาร์มที่แนะนำ</li><li>การเข้าร่วมโครงการเป็นขั้นตอนแยกต่างหาก ต้องได้รับการยืนยันก่อน</li></ol></details>';
+ return h+'</main>';
+}
+function chips(group,list,cur,label){
+ return '<fieldset class="mkq"><legend>'+label+'</legend><div class="mkopts" role="group" aria-label="'+esc(label)+'">'+list.map(function(x){return '<button type="button" class="mkopt" id="o-'+group+'-'+x[0]+'" data-mk="pick" data-g="'+group+'" data-v="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+(cur===x[0]?'✓ ':'')+x[1]+'</button>'}).join('')+'</div></fieldset>';
+}
+function mkForm(){
+ var f=MK.f,o=getOpp(MK.oid),pre=ctxToGap();
+ if(!o){MK.scr='list';return mkList()}
+ var h='<header class="top"><button class="s l" data-mk="gopp" data-id="'+o.id+'" style="padding-left:0">← กลับไปรายละเอียด</button><h1>แสดงความสนใจ: '+esc(o.t)+'</h1><small>แตะเลือกได้เลย ไม่ต้องพิมพ์</small></header><main><form id="mkform" novalidate>';
+ if(MK.err)h+='<div class="card mkerr" role="alert" id="mkerr"><b>'+esc(MK.err)+'</b></div>';
+ h+=chips('grow',GROWOPT,f.grow,'1. ตอนนี้คุณ…');
+ h+=chips('area',AREAOPT,f.area,'2. พื้นที่โดยประมาณ');
+ h+=chips('gap',GAPOPT,f.gap,'3. สถานะ GAP ของคุณ');
+ if(pre&&f.gap===pre&&f._auto)h+='<p class="mut" style="margin:-4px 0 8px">เลือกให้จากข้อมูลที่คุณบอกไว้ใน Road to GAP แก้ได้</p>';
+ h+='<label class="mkq" for="mknote"><span class="lg">4. ข้อมูลเพิ่มเติม (ไม่บังคับ)</span><textarea id="mknote" rows="3" maxlength="200" placeholder="เช่น ปลูกในสวนหลังบ้าน (ไม่ต้องกรอกก็ได้)">'+esc(f.note)+'</textarea></label>';
+ h+='<button type="submit" class="p big" data-mk="submit">ส่งความสนใจ (จำลอง)</button><p class="mut" style="margin:6px 0 0">ต้นแบบนี้ไม่ส่งข้อมูลจริง การส่งความสนใจไม่ใช่การอนุมัติเข้าร่วมโครงการ</p></form></main>';
+ return h;
+}
+function mkSteps(it){
+ it=it||{status:'pending'};var fb=it.status==='feedback';
+ var st=[['แสดงความสนใจแล้ว','เสร็จแล้ว','dn'],['ผู้ประสานงานตลาดตรวจสอบข้อมูล',fb?'ตอบกลับแล้ว':it.status==='reviewing'?'กำลังตรวจสอบ':'กำลังรอ',fb?'dn':'on'],['พัฒนาความพร้อมของฟาร์ม',it.dev==='reported'?'คุณแจ้งว่าทำแล้ว (ยังไม่ใช่การรับรอง)':it.dev==='started'?'คุณแจ้งว่าเริ่มทำแล้ว':fb&&it.task?'ขั้นถัดไปของคุณ':'รอผลตอบกลับ',it.dev?'on':''],['เชิญเข้าสู่โครงการ','ยังไม่แน่นอน ต้องได้รับการยืนยันก่อน','']];
+ return '<ol class="mst">'+st.map(function(s,i){return '<li class="'+s[2]+'"><span class="dot" aria-hidden="true">'+(s[2]==='dn'?'✓':i+1)+'</span><span><b>'+s[0]+'</b><br><span class="mut">'+s[1]+'</span></span></li>'}).join('')+'</ol>';
+}
+function mkSel(it){return '<p style="margin:4px 0"><b>สิ่งที่คุณเลือกส่งให้ผู้ประสานงาน</b></p><ul style="margin:0 0 6px"><li>'+esc(lab(GROWOPT,it.grow))+'</li><li>พื้นที่ '+esc(lab(AREAOPT,it.area))+'</li><li>'+esc(lab(GAPOPT,it.gap))+'</li>'+(it.note?'<li>หมายเหตุ: '+esc(it.note)+'</li>':'')+'</ul>'}
+function mkNote(){return '<p class="mut" style="margin:6px 0 0"><b>ยังไม่ใช่การอนุมัติเข้าร่วมโครงการ หรือการรับประกันการรับซื้อ</b> ผู้ประสานงานไม่เห็นบันทึกฟาร์มของคุณโดยอัตโนมัติ</p>'}
+function mkFeedback(it){
+ if(it.status!=='feedback')return '';
+ var h='<section class="card fb" id="mkfb"><p class="ttl" style="margin:0"><b>ผลตอบกลับจากผู้ประสานงานตลาด</b></p><p style="margin:4px 0"><b>'+KC.RESULT[it.result]+'</b></p>'+(it.message?'<p style="margin:4px 0">“'+esc(it.message)+'”</p>':'');
+ if(it.task){h+='<p style="margin:8px 0 4px">งานพัฒนาฟาร์มถัดไป: <b>'+KC.FARMTASKS[it.task]+'</b></p><button class="p big" data-mk="task" data-id="'+it.task+'">ไปทำงานนี้ใน Road to GAP</button><p class="mut" style="margin:10px 0 4px">แจ้งความคืบหน้าให้ผู้ประสานงาน (ส่งเฉพาะสถานะ ไม่ส่งบันทึกฟาร์ม)</p><div class="mkopts">'+[['started','เริ่มทำแล้ว'],['reported','ทำแล้ว']].map(function(x){return '<button type="button" class="mkopt" data-mk="dev" data-id="'+it.id+'" data-v="'+x[0]+'" aria-pressed="'+(it.dev===x[0])+'">'+(it.dev===x[0]?'✓ ':'')+x[1]+'</button>'}).join('')+'</div>'}
+ return h+'</section>';
+}
+function mkStatusBox(it){return '<section class="card mkok" role="status" id="mkstatus"><p class="ttl" style="margin:0"><b>✓ ส่งความสนใจแล้ว</b></p><p style="margin:2px 0 6px"><span class="chip w">สถานะ: '+intChip(it)+'</span></p>'+mkSteps(it)+mkNote()+'</section>'}
+function nextRoadStep(){
+ if(S.step==='app'){var j=journey(),f=j&&j[0];if(f&&TASKS[f])return {lbl:'ไปทำต่อใน Road to GAP: '+TASKS[f].t,ok:true}}
+ return {lbl:S.step==='intro'?'ไปเริ่มเตรียมความพร้อมใน Road to GAP':'กลับไปทำต่อใน Road to GAP',ok:false};
+}
+function mkDone(){
+ var L=myList(),it=L.filter(function(x){return x.id===MK.last})[0]||L[0];
+ if(!it||!getOpp(it.opp)){MK.scr='list';return mkList()}
+ var nx=nextRoadStep();
+ var h='<header class="top"><button class="s l" data-mk="list" style="padding-left:0">← กลับไปตลาดและโอกาส</button><h1>สถานะความสนใจของคุณ</h1><small>'+esc(getOpp(it.opp).t)+' · '+esc(it.id)+'</small></header><main>';
+ h+='<section class="card mkok" role="status" id="mkstatus"><p class="ttl" style="margin:0"><b>✓ ส่งความสนใจแล้ว</b></p><p style="margin:2px 0 0"><span class="chip w">สถานะ: '+intChip(it)+'</span></p><p class="mut" style="margin:4px 0 0">ยังไม่ใช่การอนุมัติเข้าร่วมโครงการหรือการรับประกันการรับซื้อ</p></section>';
+ h+=mkFeedback(it);
+ if(it.status!=='feedback')h+='<section class="card" id="mknext" style="border:2px solid var(--pri)"><p class="ttl" style="margin:0 0 2px"><b>ขั้นต่อไปที่ทำได้เลย</b></p><p style="margin:0 0 8px">ทุกอย่างที่ทำไว้ใน Road to GAP ยังอยู่ครบ ไม่ต้องเริ่มใหม่</p><button class="p big" data-mk="togap" id="mkgo">'+esc(nx.lbl)+'</button></section>';
+ return h+'<section class="card"><h3 style="margin:0 0 4px">ความคืบหน้า</h3>'+mkSteps(it)+mkSel(it)+mkNote()+'</section></main>';
+}
+
+/* ---------- โครงการของฉัน ---------- */
+var PRJ={t:'โครงการพัฒนาแหล่งผลิตสมุนไพรสู่ GAP (ตัวอย่าง)',goal:'ช่วยให้สมาชิกมีบันทึกการผลิตและเอกสารที่พร้อม สำหรับเตรียมขอ GAP ทีละขั้น',coord:'คุณนภา ใจดี · Project Coordinator (ข้อมูลสมมติ)',
+ plan:[['ทำความรู้จักฟาร์ม','done'],['จัดข้อมูลแปลงและบันทึกพื้นฐาน','now'],['จัดพื้นที่เก็บสารและเครื่องมือ',''],['สะสมบันทึกการใช้สารและการเก็บเกี่ยว',''],['ทบทวนความพร้อมร่วมกับผู้ประสานงาน','']],
+ next:[['บันทึกข้อมูลแปลง','ภายในสัปดาห์นี้ (ตัวอย่าง)','DT-001'],['ดูแลพื้นที่เก็บสารเคมี','สัปดาห์หน้า (ตัวอย่าง)','DT-010'],['นัดคุยความคืบหน้ากับผู้ประสานงาน','เดือนหน้า (ตัวอย่าง)','']]};
+function prjView(){
+ var h=protoBar('ข้อมูลสมมติ · ไม่ใช่ระบบจริง')+'<header class="top"><h1>โครงการของฉัน</h1><small>โครงการที่คุณเข้าร่วม และโอกาสที่คุณสนใจ</small></header><main>';
+ h+='<h2 class="sec">โครงการที่คุณเป็นสมาชิก</h2>';
+ if(S.project){
+  var done=PRJ.plan.filter(function(p){return p[1]==='done'}).length;
+  h+='<section class="card prj"><span class="chip">✓ สมาชิกโครงการ (ตัวอย่างที่กำหนดไว้ล่วงหน้า)</span><h3 style="margin:6px 0 2px">'+esc(PRJ.t)+'</h3><p style="margin:0 0 6px">'+esc(PRJ.goal)+'</p><p style="margin:0 0 6px"><b>ผู้ประสานงานโครงการ</b><br>'+esc(PRJ.coord)+'</p><p style="margin:0 0 4px"><b>แผนพัฒนาฟาร์ม</b> · '+done+' จาก '+PRJ.plan.length+' ขั้น (ตัวอย่าง)</p><ol class="mst">'+PRJ.plan.map(function(p,i){return '<li class="'+(p[1]==='done'?'dn':p[1]==='now'?'on':'')+'"><span class="dot" aria-hidden="true">'+(p[1]==='done'?'✓':i+1)+'</span><span><b>'+esc(p[0])+'</b></span></li>'}).join('')+'</ol><button class="s p" data-mk="togap">ไปทำงานต่อใน Road to GAP</button></section>';
+ }else h+='<section class="card"><p style="margin:0"><b>ยังไม่มีโครงการที่เข้าร่วม</b></p></section>';
+ h+='<h2 class="sec">โอกาสที่คุณแสดงความสนใจ</h2><p class="mut" style="margin:0 0 6px">ยังไม่ใช่สมาชิกโครงการ จนกว่าจะได้รับการยืนยัน</p>';
+ var L=myList();
+ if(!L.length)h+='<section class="card"><p style="margin:0">ยังไม่มี</p><button class="s" data-mk="main" data-k="mkt" style="margin-top:8px">ดูตลาดและโอกาส</button></section>';
+ L.forEach(function(it){var o=getOpp(it.opp);if(!o)return;h+='<section class="card mkint"><span class="chip w">แสดงความสนใจ · '+intChip(it)+'</span><h3 style="margin:6px 0 2px">'+esc(o.t)+' <span class="mut">'+it.id+'</span></h3>'+(it.status==='feedback'?'<p style="margin:0 0 6px"><b>'+KC.RESULT[it.result]+'</b>'+(it.task?'<br>งานถัดไป: '+KC.FARMTASKS[it.task]:'')+'</p>':'')+'<p style="margin:0 0 6px"><b>ยังไม่ใช่สมาชิกโครงการ</b></p><button class="s" data-mk="viewint" data-id="'+it.id+'">ดูสถานะ'+(it.status==='feedback'?'และงานถัดไป':'')+'</button></section>'});
+ return h+'</main>';
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('[data-mk]');if(!b||b.disabled)return;
+ var a=b.dataset.mk,d=b.dataset;
+ if(a==='main'){e.preventDefault();switchMain(d.k);return}
+ if(a==='togap'){switchMain('farm');if(S.step==='app'){S.tab='today';draw()}return}
+ if(a==='gopp'){MK.oid=d.id;var it=myInt(d.id);MK.scr=it?'done':'detail';if(it)MK.last=it.id;if(MK.main!=='mkt'){MK.main='mkt'}paneRender();syncShell();window.scrollTo(0,0);return}
+ if(a==='list'){MK.scr='list';paneRender();window.scrollTo(0,0);return}
+ if(a==='goform'){MK.scr='form';MK.err='';var pre=ctxToGap();MK.f={grow:null,area:null,gap:pre,note:'',_auto:!!pre};paneRender();window.scrollTo(0,0);return}
+ if(a==='pick'){var n=$('#mknote');if(n)MK.f.note=n.value;MK.f[d.g]=d.v;if(d.g==='gap')MK.f._auto=false;MK.err='';MK.focus='o-'+d.g+'-'+d.v;paneRender();return}
+ if(a==='viewint'){MK.last=d.id;var iv=myList().filter(function(x){return x.id===d.id})[0];if(!iv)return;MK.oid=iv.opp;MK.scr='done';switchMain('mkt',{keep:true});return}
+ if(a==='submit'){e.preventDefault();mkSubmit();return}
+});
+document.addEventListener('submit',function(e){if(e.target&&e.target.id==='mkform'){e.preventDefault();mkSubmit()}});
+function mkSubmit(){
+ var n=$('#mknote'),f=MK.f;if(n)f.note=n.value.replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,200);
+ var miss=[];if(!f.grow)miss.push('ข้อ 1');if(!f.area)miss.push('ข้อ 2');if(!f.gap)miss.push('ข้อ 3');
+ if(miss.length){MK.err='ยังไม่ได้ส่ง: กรุณาแตะเลือกให้ครบ ('+miss.join(', ')+')';paneRender();var er=$('#mkerr');if(er){try{er.scrollIntoView({block:'center'})}catch(x){}}return}
+ if(!KC.dispatch({type:'addInterest',oppId:MK.oid,data:{grow:f.grow,area:f.area,gap:f.gap,note:f.note}}))return;
+ MK.last=myInt(MK.oid).id;MK.scr='done';MK.err='';paneRender();syncShell();
+ try{window.scrollTo(0,0)}catch(x){}
+ var st=$('#mkstatus');if(st){st.setAttribute('tabindex','-1');try{st.focus({preventScroll:true})}catch(x){}}
+}
+/* เริ่มทดลองใหม่ (เครื่องมือทดสอบ) ล้างความสนใจของเกษตรกรตัวอย่างด้วย */
+function mkReset(){KC.dispatch({type:'farmerReset'});MK.last=null;MK.scr='list';MK.oid=null;MK.f={grow:null,area:null,gap:null,note:''};MK.err='';MK.q='';MK.farea='';MK.fgap='';MK.main='farm';paneRender();syncShell()}
+
+/* ---------- v0.10: ค้นหา กรอง ผลตอบกลับ และงานถัดไป ---------- */
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('[data-mk]');if(!b)return;var a=b.dataset.mk,d=b.dataset;
+ if(a==='filter'){MK[d.g]=d.v;paneRender()}
+ else if(a==='clear'){MK.q='';MK.farea='';MK.fgap='';paneRender()}
+ else if(a==='dev'){KC.dispatch({type:'farmerDev',id:d.id,value:d.v});var y=window.scrollY;paneRender();syncShell();window.scrollTo(0,y)}
+ else if(a==='task'){goTask(d.id)}
+ else if(a==='returning'){returningDemo()}
+});
+document.addEventListener('input',function(e){if(e.target.id==='mkq'){MK.q=e.target.value;$('#mkresults').innerHTML=mkResults()}});
+/* เปิดงานเดิมของ Road to GAP ด้วยการตั้งค่า sheet แบบเดียวกับปุ่ม "เปิด" ของ engine · ไม่เปลี่ยนสถานะงาน */
+function goTask(id){
+ switchMain('farm');
+ if(S.step!=='app'){toast('เริ่มเตรียมความพร้อมใน Road to GAP ก่อน แล้วงานนี้จะรออยู่');return}
+ S.tab='today';
+ if(S.tasks[id]&&!S.guide){S.sheet={k:'card',id:id,mode:'view'};S.tmp=null}
+ else if(!S.tasks[id])toast('งานนี้ยังไม่อยู่ในเส้นทางของคุณ ดูงานวันนี้ หรือสอบถามผู้ประสานงาน');
+ draw();
+}
+/* เกษตรกรเดิม (ตัวอย่าง): ข้าม Onboarding ด้วยฟังก์ชันเดิมของ engine */
+function returningDemo(){init();mkResetView();S.scn='A';S.ctx=SCN.A.ctx;S.welSeen=true;S.guideSeen=true;startApp();draw();window.scrollTo(0,0)}
+function mkResetView(){MK.main='farm';MK.scr='list'}
+var _draw1=window.draw;
+window.draw=function(){_draw1();var a=$('#app');
+ if(S.step==='intro'&&XP==='f'&&a&&!$('#retbtn')){var w=a.querySelector('.wlhero');if(w)w.insertAdjacentHTML('beforeend','<button type="button" class="big" id="retbtn" data-mk="returning" style="margin-top:8px">ฉันเคยใช้แล้ว: เข้าฟาร์มของฉัน<br><span class="sub">ตัวอย่างเกษตรกรเดิม (ข้อมูลสมมติ)</span></button>')}};
+/* แผงเครื่องมือทดสอบต้องปิดเมื่อสลับมุมมอง (เดิมค้างเปิดเมื่อกลับมามุมมองเกษตรกร) */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ox^="xp"]');if(b&&S.sheet&&S.sheet.k==='tester'){S.sheet=null;S.tmp=null}},true);
+if(KC.inShell){var hl=$('#homelink');if(hl)hl.hidden=true}
+KC.subscribe(function(){
+ if(!KC.state.interests.length&&MK.scr==='done')MK.scr='list';
+ if(S.step==='app'&&XP==='f'&&!S.sheet&&!S.guide)draw();
+ paneRender();syncShell();
+});
+draw();
 </script>
 </body></html>

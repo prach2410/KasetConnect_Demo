@@ -1,5 +1,199 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Market Coordination</title><style>*{box-sizing:border-box}body{margin:0;background:white;color:#111;font:14px Arial,Tahoma,sans-serif}.shell{margin:8px;border:1px solid #ddd;border-radius:16px;overflow:hidden;background:#f9f9f9;min-height:480px}header{height:49px;background:linear-gradient(#31594c,#163d30 65%);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 15px;font-weight:bold;font-size:16px}header button{background:transparent;color:white;border:0;padding:5px;font-size:18px}.layout{display:grid;grid-template-columns:30% 70%}aside{padding:10px 8px}aside small{color:#52605d}nav{display:grid;gap:10px;margin-top:12px}nav button{text-align:left;border:0;background:transparent;padding:9px 8px;font-size:13px;color:#111}nav button.active{background:#dceadf;color:#236447}main{padding:14px 12px 12px 4px;min-width:0}h1{font-size:18px;margin:0 0 14px}h2{font-size:17px;margin:14px 0}p{margin:8px 0;color:#56615e}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.metric{border:1px solid #ddd;border-radius:8px;padding:9px;color:#56615e;min-width:0}.num{font-size:24px;color:#111;margin-top:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.card,section{border:1px solid #ddd;border-radius:13px;padding:12px;margin:12px 0}.demand{display:flex;align-items:center;gap:9px;padding:10px 8px}.demand img{width:64px;height:64px;border-radius:15px;object-fit:cover}.demand p{margin:5px 0}.green{color:#236447;font-size:12px}button{font:inherit;cursor:pointer;border:1px solid #ccd6ce;border-radius:8px;padding:8px 10px;background:white;color:#236447}button.primary{background:#236447;color:white;border:0}button:disabled{opacity:.5;cursor:default}input,select,textarea{font:inherit;padding:8px;border:1px solid #bbb;border-radius:6px;width:100%}label{display:block;margin:10px 0}footer{color:#56615e;margin-top:12px}progress{width:100%;height:8px;appearance:none;border:0;border-radius:8px;overflow:hidden}progress::-webkit-progress-bar{background:#eee}progress::-webkit-progress-value{background:#337e5b}hr{border:0;border-top:1px solid #ddd;margin:16px 0}.farm{display:flex;align-items:center;gap:8px;margin:10px 0;cursor:pointer}.farm input{width:auto;accent-color:#236447}.farm span:last-child{margin-left:auto}.farm small{display:block;color:#56615e}.wide{width:100%}a{color:#236447}dialog{border:1px solid #ddd;border-radius:12px;width:min(440px,90vw);padding:20px}dialog::backdrop{background:#0005}[hidden]{display:none!important}@media(max-width:560px){.layout{grid-template-columns:1fr}aside{border-bottom:1px solid #ddd}nav{display:flex;flex-wrap:wrap;gap:4px}main{padding:12px}.metric{font-size:12px}header{font-size:14px}}body{line-height:1.35}nav{gap:6px}nav button{padding:7px 8px}main{padding-top:14px}.metric{padding:8px}.num{margin-top:9px}h2{margin:12px 0}button{padding:7px 10px}footer{font-size:13px}.farm{margin:7px 0}hr{margin:14px 0}.card{padding:12px}header button{display:none}
-body{font:16px/1.55 Tahoma,Arial,sans-serif;background:#f5f7f6;color:#17241e}.shell{margin:0;border:0;border-radius:0;min-height:100vh;background:#f5f7f6;overflow:visible}header{height:64px;padding:0 24px;font-size:20px;position:sticky;top:0;z-index:5;gap:12px}header span{flex:1}header button{min-height:44px}header .menu-toggle{display:none} .layout{grid-template-columns:256px minmax(0,1fr);min-height:calc(100vh - 64px)}aside{background:#fff;border-right:1px solid #dce4df;padding:24px 16px}aside small{font-size:13px;letter-spacing:1px}nav{gap:8px;margin-top:20px}nav button{font-size:16px;padding:12px;min-height:48px}main{padding:28px 32px;width:100%;max-width:1440px;margin:0 auto}h1{font-size:26px;line-height:1.35;margin:0 0 12px}h2{font-size:20px;margin:24px 0 16px}.row h2{margin:16px 0}main>p{margin-bottom:24px}.grid{gap:16px}.metric{font-size:16px;background:white;padding:18px 20px;border-color:#dce4df;border-radius:12px}.num{font-size:32px;font-weight:600;margin-top:8px}.card,section{background:white;border-color:#dce4df;padding:20px;margin:16px 0}.demand{padding:16px;gap:18px;min-height:112px}.demand img{width:80px;height:80px;border-radius:12px}.demand b,section>b{font-size:18px!important}.green,footer,#more{font-size:14px}button{min-height:44px;padding:10px 16px}input,select,textarea{min-height:44px;padding:10px}.farm{min-height:56px;gap:12px;margin:8px 0}.farm input{min-height:0;width:20px;height:20px;flex-shrink:0}.farm small{font-size:14px}progress{height:12px}hr{margin:20px 0}dialog{width:min(540px,calc(100vw - 32px));max-height:90vh;overflow:auto}footer{margin-top:24px}.row{flex-wrap:wrap}button:focus-visible,a:focus-visible{outline:3px solid #78a98b;outline-offset:2px}
-@media(max-width:900px){header{padding:0 16px;font-size:18px}header .menu-toggle{display:inline-block;padding:8px 12px}.layout{grid-template-columns:minmax(0,1fr)}aside{display:none;border-right:0;border-bottom:1px solid #dce4df}aside.menu-open{display:block}nav{display:grid;gap:6px}main{padding:24px}.grid{gap:12px}}
-@media(max-width:560px){header{font-size:15px;padding:0 10px;gap:8px}main{padding:16px}h1{font-size:22px}h2{font-size:19px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{font-size:14px;padding:12px}.num{font-size:28px}.card,section{padding:14px}.demand{padding:12px;gap:12px}.demand img{width:64px;height:64px}.farm{gap:8px}.row{gap:10px}}
-</style></head><body><div class="shell"><header><button class="menu-toggle" type="button" aria-label="เมนู" aria-expanded="false">☰</button><span>🌱 Kaset Connect | Market Coordination</span><button title="ข้อมูลธุรกิจ / หน้ารวม Demo" onclick="$('profile').showModal()">☉</button></header><div class="layout"><aside><small>WORKSPACE</small><nav><button data-tab="o">▦  ภาพรวม</button><button data-tab="s">♧  Supply & Demand</button><button data-tab="m">การจับคู่โอกาส</button><button data-tab="c">▢  งานประสานงาน</button><button data-tab="r">☑  ความพร้อมผู้ผลิต</button><button data-tab="t">▥  ผลความร่วมมือ</button></nav></aside><main><h1>Market Coordination Dashboard</h1><div class="grid"><div class="metric">ความต้องการซื้อ<div class="num" id="demandCount">5</div></div><div class="metric">โอกาสจับคู่<div class="num" id="matchCount">12</div></div><div class="metric">กำลังประสานงาน<div class="num" id="caseCount">3</div></div></div><div data-pane="m"><h2>โอกาสเชื่อมโยงตลาด</h2><section><b style="font-size:16px">กรณี: ใบมะกรูดสด</b><p>ผู้ซื้อต้องการ 1,000 กก./เดือน</p><div class="row"><b>ศักยภาพผลิตเบื้องต้น</b><b><span id="total">750</span> / 1,000 กก.</b></div><progress id="bar" max="1000" value="750"></progress><hr><div id="farmers"></div><hr><p style="color:#a34b17" id="gapText">ยังขาดศักยภาพผลิต <span id="gap">250</span> กก./เดือน</p><button class="primary wide" id="open">เปิดกรณีประสานงาน</button></section></div><div data-pane="o" hidden><h2>ภาพรวม</h2><section>เชื่อมโยงความต้องการตลาดกับศักยภาพการผลิตของเครือข่ายเกษตรกร<p>ผู้ประสานงานไม่มีสิทธิ์แก้ไขแผนฟาร์ม</p><button onclick="tabs('m')">ดูโอกาสจับคู่</button></section></div><div data-pane="s" hidden><h2>Supply &amp; Demand</h2><section>ใบมะกรูดสด · 1,000 กก./เดือน<p>ศักยภาพเบื้องต้น 750 กก./เดือน · ยังไม่ยืนยัน</p><button onclick="tabs('m')">ทดลองจับคู่</button></section></div><div data-pane="c" hidden><h2>งานประสานงาน</h2><section id="case">ยังไม่มีกรณีใหม่ในรอบทดลอง</section></div><div data-pane="r" hidden><h2>ความพร้อมผู้ผลิต</h2><section>เกษตรกร A — มี GAP (สมมติ)<p>เกษตรกร B — เตรียม GAP</p><p>เกษตรกร C — ต้องประเมิน</p>ต้องตรวจสอบหลักฐานและความยินยอมก่อนร่วมผลิต</section></div><div data-pane="t" hidden><h2>ผลความร่วมมือ</h2><section id="outcome">ยังไม่มีผลที่บันทึกในรอบทดลอง</section></div><footer>Concept Mockup · ข้อมูลสมมติ ไม่ใช่กำลังผลิตที่ยืนยันแล้ว</footer></main></div></div><dialog id="profile"><h2>Market Coordination</h2><p>บัญชีตัวอย่าง · ข้อมูลที่ได้รับอนุญาตให้เปิดเผยเท่านั้น</p><a href="index.html">กลับหน้ารวม Demo</a><p><button onclick="$('profile').close()">ปิด</button></p></dialog><script>const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function tabs(id){document.querySelectorAll('[data-pane]').forEach(x=>x.hidden=x.dataset.pane!==id);document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id))}document.querySelectorAll('nav button').forEach(x=>x.onclick=()=>tabs(x.dataset.tab));let farms=[['เกษตรกร A',300,'มี GAP'],['เกษตรกร B',250,'เตรียม GAP'],['เกษตรกร C',200,'ต้องประเมิน']],opened=false;$('farmers').innerHTML=farms.map((f,i)=>'<label class="farm"><input type="checkbox" checked value="'+i+'"><span>'+f[0]+'<small>'+f[2]+'</small></span><span>'+f[1]+' กก.</span></label>').join('');function chosen(){return [...$('farmers').querySelectorAll(':checked')].map(x=>farms[+x.value])}function update(){let n=chosen().reduce((a,f)=>a+f[1],0);$('total').textContent=n;$('gap').textContent=1000-n;$('bar').value=n;$('open').disabled=!n}$('farmers').onchange=update;$('open').onclick=()=>{opened=true;$('caseCount').textContent=4;$('case').innerHTML='<p>ใบมะกรูด · '+chosen().map(f=>f[0]).join(', ')+'</p><p>ศักยภาพเบื้องต้น '+$('total').textContent+' กก./เดือน · ยังไม่ยืนยัน</p><label>สถานะ<select id="status"><option>เริ่มประสานงาน</option><option>ประเมินความพร้อม</option><option>หารือแผนผลิต</option><option>ปิดกรณี</option></select></label><label>บันทึกผลการประสานงาน<textarea id="note"></textarea></label><button class="primary" id="save">บันทึกผลจำลอง</button><p id="saved"></p>';$('save').onclick=()=>{let s='บันทึกแล้ว: '+$('status').value+' · '+$('note').value;$('saved').textContent=s;$('outcome').textContent=s};tabs('c')};tabs('m');update();</script><script>const menuToggle=document.querySelector('.menu-toggle'),sidebar=document.querySelector('aside');menuToggle.addEventListener('click',()=>{menuToggle.setAttribute('aria-expanded',String(sidebar.classList.toggle('menu-open')))});sidebar.querySelector('nav').addEventListener('click',()=>{sidebar.classList.remove('menu-open');menuToggle.setAttribute('aria-expanded','false')});</script></body></html>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Market Coordination — Kaset Connect v0.10</title><style>
+:root{--c:#503B78;--c2:#E9E1F4;--c3:#b9a6d6;--bg:#f4f6f9;--ink:#1d2433;--mut:#4a5563;--line:#cfd8e1;--warn:#8a3b00;--warnbg:#fff1dd;--ok:#14602e;--okbg:#e6f5ea}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Noto Sans Thai","Sarabun","Leelawadee UI",Tahoma,system-ui,sans-serif}
+h1{font-size:clamp(1.45rem,2.2vw,2rem);margin:0 0 6px;line-height:1.25}h2{font-size:1.2rem;margin:0 0 8px;line-height:1.3}h3{font-size:1.02rem;margin:14px 0 4px}
+p{margin:6px 0}small,.mut{color:var(--mut);font-size:.88rem}
+header.app{position:sticky;top:0;z-index:20;min-height:56px;background:var(--c);color:#fff;display:flex;align-items:center;gap:12px;padding:6px 16px;flex-wrap:wrap}
+header.app b{font-size:1.05rem}header.app .hv{font-size:.78rem;opacity:.92}
+header.app a{color:#fff;margin-left:auto;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline}
+.shell{display:flex;max-width:1760px;margin:0 auto}
+nav.side{width:236px;flex:none;background:#fff;border-right:1px solid var(--line);position:sticky;top:56px;height:calc(100vh - 56px);padding:14px 10px;overflow:auto}
+nav.side .grp{font-size:.78rem;color:var(--mut);margin:6px 8px}
+nav.side button{display:flex;justify-content:flex-start;gap:10px;align-items:center;width:100%;min-height:48px;text-align:left;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;font-weight:600;padding:8px 12px;cursor:pointer;margin-bottom:4px}
+nav.side button:hover{background:var(--c2)}
+nav.side button[aria-current=page]{background:var(--c);color:#fff}
+main{flex:1;min-width:0;padding:20px 24px 60px;max-width:1500px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px;min-width:0}
+.card.hl{border:2px solid var(--c)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.kpi small{display:block}.kpi strong{display:block;font-size:1.55rem;color:var(--c);line-height:1.2}
+button,.btn{font:inherit;min-height:46px;border-radius:10px;border:2px solid var(--c);background:#fff;color:var(--c);padding:8px 16px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button.p,.btn.p{background:var(--c);color:#fff}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #f5a300;outline-offset:2px}
+.chip{display:inline-block;font-size:.8rem;font-weight:600;border-radius:20px;padding:2px 10px;background:var(--c2);color:var(--c);border:1px solid var(--c3);margin:2px 4px 2px 0}
+.chip.w{background:var(--warnbg);color:var(--warn);border-color:#e3c48a}.chip.ok{background:var(--okbg);color:var(--ok);border-color:#9fd2ae}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:48px;border:2px solid #8f9aa6;background:#fff;color:var(--ink);padding:8px 14px;font-weight:500}
+.opt[aria-pressed=true]{border:3px solid var(--c);background:var(--c2);color:var(--c);font-weight:700;padding:7px 13px}
+fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-weight:700;margin-bottom:6px;padding:0}
+input[type=number],input[type=text],textarea,select{font:inherit;width:100%;max-width:420px;padding:10px;border:2px solid #8f9aa6;border-radius:10px;background:#fff;min-height:46px}textarea{max-width:640px}
+.err{background:#fde9e7;border:2px solid #b3261e;color:#7a1510;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-weight:600}
+.ok-banner{background:var(--okbg);border:2px solid var(--ok);color:#0f4a23;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.steps{list-style:none;margin:8px 0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.steps li{flex:1 1 130px;min-width:110px;border:2px solid #b8c3cd;border-radius:10px;padding:6px 8px;font-size:.82rem;background:#fff}
+.steps li.dn{background:var(--c);color:#fff;border-color:var(--c)}.steps li.on{border-color:#e6a800;background:#fff7e0;font-weight:700}
+table.tb{width:100%;border-collapse:collapse}table.tb th,table.tb td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.tb td.n,table.tb th.n{text-align:right;white-space:nowrap}
+table.tb tr.tot td{font-weight:700;background:var(--c2)}table.tb tr.conf td{font-weight:700;background:#f1f1f1}
+.proto{background:#33302a;color:#fff;font-size:.78rem;padding:4px 16px}.proto b{background:#ffd54a;color:#33302a;border-radius:6px;padding:1px 7px;margin-right:6px}
+.workrow{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding:12px 0;min-height:48px}
+.workrow input{width:26px;height:26px;margin-top:2px;flex:none;accent-color:var(--c)}.workrow>div{flex:1;min-width:0}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid #7b8794;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#e8ecf0 6px,#e8ecf0 12px)}
+.stack span{display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap}
+.stack .sa{background:var(--c)}.stack .sb{background:#5a7fa6}.stack .sc{background:repeating-linear-gradient(45deg,#8aa5c4,#8aa5c4 5px,#6e8cb0 5px,#6e8cb0 10px)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.84rem;margin:6px 0}.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1px solid #7b8794}
+.foot{font-size:.82rem;color:var(--mut);margin-top:18px}
+@media(max-width:1100px){.grid4{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:850px){.shell{display:block}nav.side{position:sticky;top:56px;z-index:15;width:auto;height:auto;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px 8px;gap:6px}nav.side .grp{display:none}nav.side button{width:auto;white-space:nowrap;margin:0;flex:none}main{padding:14px 12px 60px}.grid2,.grid3,.grid4{grid-template-columns:1fr}header.app .hv{display:none}}
+@media(max-width:480px){.steps li{flex:1 1 100%}}
+
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;align-items:end}.filters label{font-weight:600;font-size:.9rem;display:block}
+.res{display:flex;gap:14px}.res>img{width:110px;height:110px;object-fit:cover;border-radius:10px;flex:none}.res>div{flex:1;min-width:0}
+.formwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}.formwrap aside{position:sticky;top:72px}
+.formwrap .two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+dl.sum{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.92rem}dl.sum dt{color:var(--mut)}dl.sum dd{margin:0;font-weight:600}
+@media(max-width:1200px){.formwrap .two{grid-template-columns:1fr}}
+@media(max-width:1000px){.formwrap{grid-template-columns:1fr}.formwrap aside{position:static}.filters{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.filters{grid-template-columns:1fr}.res>img{width:72px;height:72px}table.tb{font-size:.9rem}}
+#homelink[hidden]{display:none!important}
+</style></head><body>
+<header class="app"><b>🌱 Kaset Connect · Market Coordination</b><span class="hv">Prototype v0.10 · Road to GAP engine v0.14</span><a href="index.html" id="homelink">← หน้ารวม Demo</a></header>
+<div class="proto"><b>ต้นแบบ</b>มุมมอง Market Coordinator · ข้อมูลสมมติ · Project Coordinator เป็นการจำลอง · ไม่มีการยืนยันซื้อขาย</div>
+<div class="shell"><nav class="side" id="side" aria-label="เมนู Market Coordination"></nav><main id="content"></main></div>
+<script src="kc-store.js"></script>
+<script>
+var $=function(s){return document.querySelector(s)};
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(n){return Number(n).toLocaleString('th-TH')}
+function S(){return KC.state}
+function unit(f){return f==='รายสัปดาห์'?'กก./สัปดาห์':f==='รายเดือน'?'กก./เดือน':f==='ตามฤดูกาล'?'กก./ฤดูกาล':'กก. (ครั้งเดียว)'}
+if(KC.inShell){var hl=$('#homelink');if(hl)hl.hidden=true}
+var MENU=[['overview','ภาพรวมการประสานงาน'],['demands','รายการแจ้งซื้อ'],['network','เครือข่ายผู้ผลิต'],['opps','ตลาดและโอกาส'],['work','งานประสานตลาด'],['inbox','กล่องข้อความประสานงาน']];
+var SAMPLES=[['ผู้ผลิตตัวอย่าง 1','ปลูกมะกรูดอยู่แล้ว · มี GAP'],['ผู้ผลิตตัวอย่าง 2','ปลูกมะกรูดอยู่แล้ว · กำลังเตรียม GAP'],['ผู้ผลิตตัวอย่าง 3','สนใจเริ่มปลูก · ยังไม่มี GAP']];
+var GROW={have:'ปลูกอยู่แล้ว',start:'สนใจเริ่มปลูก'},AREA={a1:'ไม่เกิน 1 ไร่',a2:'1–5 ไร่',a3:'5–10 ไร่',a4:'มากกว่า 10 ไร่'},GAP={none:'ยังไม่ได้รับ GAP',prep:'กำลังเตรียมขอ GAP',has:'ได้รับ GAP แล้ว',renew:'กำลังต่ออายุ GAP'};
+var M={view:'overview',id:'DEM-001',fb:{},chk:{},nq:'',narea:'',nlevel:''};
+function nextAction(d){
+ var o=d.oppId&&KC.opp(S(),d.oppId),x=KC.stats(S(),d.id),last=d.updates[d.updates.length-1];
+ if(!d.reviewed)return 'ตรวจสอบคำขอจากผู้ซื้อ';
+ if(!o)return 'ประเมินเครือข่าย แล้วสร้างร่าง Market Opportunity';
+ if(o.status==='draft')return 'ตรวจสอบร่างและเผยแพร่ Opportunity';
+ if(x.pending)return 'ตรวจสอบผู้แสดงความสนใจ '+x.pending+' ราย';
+ if(!x.total)return 'รอผู้แสดงความสนใจ และประสานเครือข่ายกลุ่มเดิม';
+ if(!last||last.develop!==x.develop||last.working!==x.working||last.total!==x.total)return 'ส่งความคืบหน้าให้ผู้ซื้อ';
+ return 'ติดตามการพัฒนาความพร้อมร่วมกับ Project Coordinator';
+}
+function status(d){return KC.STEPS[KC.stage(S(),d)]}
+function openItems(){var s=S();return {newD:s.demands.filter(function(d){return !d.reviewed}).length,pend:s.interests.filter(function(i){return i.status!=='feedback'}).length}}
+function nav(){var o=openItems(),badge={demands:o.newD,work:o.pend,inbox:s0()};
+ return '<div class="grp">Market Coordinator</div>'+MENU.map(function(m){var cur=M.view===m[0]||(M.view==='case'&&m[0]==='demands');return '<button type="button" data-go="'+m[0]+'"'+(cur?' aria-current="page"':'')+'>'+m[1]+(badge[m[0]]?' <span class="chip w">'+badge[m[0]]+'</span>':'')+'</button>'}).join('')}
+function s0(){return S().inboxAnswered?0:1}
+function caseCard(d){var sp=KC.supply(d),x=KC.stats(S(),d.id);
+ return '<section class="card'+(d.reviewed?'':' hl')+'" data-case="'+d.id+'"><div class="row" style="justify-content:space-between"><h2 style="margin:0">'+esc(d.product)+' <small>'+d.id+'</small></h2><span class="chip'+(d.reviewed?'':' w')+'">'+(d.reviewed?status(d):'ใหม่จาก Buyer Portal · รอตรวจสอบ')+'</span></div><p style="margin:4px 0">'+fmt(d.qty)+' '+unit(d.freq)+' · '+KC.GAPCOND[d.gapCond]+' · '+esc(d.codev)+'</p><div class="grid3"><div><small>ศักยภาพเบื้องต้น</small><br><b>'+(sp.groups.length?fmt(sp.potential)+' กก./เดือน':'ต้องสำรวจ')+'</b></div><div><small>ผู้แสดงความสนใจ</small><br><b>'+x.total+' ราย</b></div><div><small>ยืนยันส่งมอบ</small><br><b>0 กก./เดือน</b></div></div><p><b>งานถัดไป:</b> '+esc(nextAction(d))+'</p><button class="p" type="button" data-open="'+d.id+'">เปิดกรณีนี้</button></section>'}
+function vOverview(){var s=S(),o=openItems();
+ var h='<h1>ภาพรวมการประสานงาน</h1><p class="mut">เปลี่ยนความต้องการของผู้ซื้อให้เป็นโอกาสและความร่วมมือกับเครือข่ายผู้ผลิต</p><div class="grid4" style="margin:12px 0"><div class="kpi"><small>รายการแจ้งซื้อ</small><strong id="k-dem">'+s.demands.length+'</strong><small>รอตรวจสอบ '+o.newD+'</small></div><div class="kpi"><small>โอกาสที่เผยแพร่</small><strong id="k-opp">'+s.opps.filter(function(x){return x.status==='published'}).length+'</strong></div><div class="kpi"><small>ผู้แสดงความสนใจ</small><strong id="k-int">'+s.interests.length+' ราย</strong><small>ไม่รวมในศักยภาพ</small></div><div class="kpi"><small>รอตอบกลับ</small><strong id="k-pend">'+o.pend+' ราย</strong></div></div>';
+ return h+s.demands.slice().reverse().map(caseCard).join('')+'<p class="foot">ข้อมูลสมมติ · Potential Supply ไม่ใช่ Confirmed Supply</p>';
+}
+function vDemands(){var h='<h1>รายการแจ้งซื้อ</h1><p class="mut">คำขอจาก Buyer Portal</p><div class="card"><table class="tb"><thead><tr><th>รายการ</th><th class="n">ปริมาณ</th><th>สถานะ</th><th></th></tr></thead><tbody>';
+ S().demands.slice().reverse().forEach(function(d){h+='<tr data-row="'+d.id+'"><td><b>'+esc(d.product)+'</b><br><small>'+d.id+' · '+esc(d.area)+'</small></td><td class="n">'+fmt(d.qty)+'<br><small>'+unit(d.freq)+'</small></td><td><span class="chip'+(d.reviewed?'':' w')+'">'+(d.reviewed?status(d):'ใหม่ · รอตรวจสอบ')+'</span></td><td><button type="button" data-open="'+d.id+'">เปิด</button></td></tr>'});
+ return h+'</tbody></table></div>';
+}
+function fbForm(i){var f=M.fb[i.id]||(M.fb[i.id]={result:null,task:'DT-001',message:''});
+ var h='<p style="margin:8px 0 4px"><b>ผลการตรวจสอบ</b></p><div class="opts">'+Object.keys(KC.RESULT).map(function(k){return '<button type="button" class="opt" data-res="'+k+'" data-int="'+i.id+'" aria-pressed="'+(f.result===k)+'">'+(f.result===k?'✓ ':'')+KC.RESULT[k]+'</button>'}).join('')+'</div>';
+ h+='<p><label for="task-'+i.id+'">งานพัฒนาฟาร์มถัดไปที่แนะนำ</label><br><select id="task-'+i.id+'" data-fbtask="'+i.id+'">'+Object.keys(KC.FARMTASKS).map(function(k){return '<option value="'+k+'"'+(f.task===k?' selected':'')+'>'+KC.FARMTASKS[k]+'</option>'}).join('')+'</select></p><p><label for="msg-'+i.id+'">ข้อความถึงเกษตรกร</label><br><textarea id="msg-'+i.id+'" data-fbmsg="'+i.id+'" rows="3" maxlength="300">'+esc(f.message)+'</textarea></p><button class="p" type="button" data-send="'+i.id+'">บันทึกผลและส่งสถานะกลับเกษตรกร</button>'+(f.err?'<p class="err" role="alert">'+f.err+'</p>':'');
+ return h;
+}
+function interestCard(i){var st=i.status==='pending'?'รอตรวจสอบ':i.status==='reviewing'?'กำลังตรวจสอบ':'ตอบกลับแล้ว';
+ var h='<div class="card" data-interest="'+i.id+'"><div class="row" style="justify-content:space-between"><b>'+i.id+' · เกษตรกรตัวอย่าง</b><span class="chip'+(i.status==='feedback'?' ok':' w')+'">'+st+'</span></div><p style="margin:4px 0">'+GROW[i.grow]+' · '+AREA[i.area]+' · '+GAP[i.gap]+(i.note?'<br>หมายเหตุ: '+esc(i.note):'')+'</p><p class="mut" style="margin:0">เห็นเฉพาะข้อมูลที่เกษตรกรเลือกส่ง ไม่เห็นบันทึกฟาร์มใน Road to GAP</p>';
+ if(i.status==='pending')h+='<p><button class="p" type="button" data-start="'+i.id+'">เริ่มตรวจสอบ</button></p>';
+ else if(i.status==='reviewing')h+=fbForm(i);
+ else h+='<p><b>'+KC.RESULT[i.result]+'</b>'+(i.task?'<br>งานที่แนะนำ: '+KC.FARMTASKS[i.task]:'')+(i.message?'<br>ข้อความ: '+esc(i.message):'')+'</p><p><span class="chip" data-dev="'+i.id+'">'+(i.farmerDev==='reported'?'เกษตรกรแจ้งว่าทำงานนี้แล้ว (รายงานเอง)':i.farmerDev==='started'?'เกษตรกรแจ้งว่าเริ่มทำแล้ว':i.task?'ยังไม่ได้รับแจ้งความคืบหน้าจากเกษตรกร':'ไม่มีงานติดตาม')+'</span></p>';
+ return h+'</div>';
+}
+function collab(d){var st={none:['ยังไม่ได้ส่งคำขอ','w'],sent:['ส่งคำขอแล้ว (จำลอง) · รอรับเรื่อง','w'],ack:['Project Coordinator รับเรื่องแล้ว (จำลอง)','ok']}[d.pc];
+ return '<section class="card" id="collab"><h2>ประสานกับ Project Coordinator</h2><p class="mut">Market Coordinator เชื่อมความต้องการกับเครือข่าย · Project Coordinator พัฒนาความพร้อมของเกษตรกรและฟาร์ม</p><p><span class="chip '+st[1]+'" id="collabst">'+st[0]+'</span></p><p class="mut">ส่งเฉพาะสรุประดับความพร้อม ไม่ส่งข้อมูลรายแปลง</p>'+(d.pc==='none'?'<button class="p" type="button" data-pc="pcSend">ส่งคำขอไปยัง Project Coordinator (จำลอง)</button>':d.pc==='sent'?'<button type="button" data-pc="pcReply">จำลองการตอบรับ</button>':'<p class="mut">Project Coordinator จะติดตามการพัฒนาและแจ้งกลับ ยังไม่ใช่การยืนยันส่งมอบ</p>')+'</section>'}
+function oppPanel(d){var o=d.oppId&&KC.opp(S(),d.oppId),h='<section class="card'+(d.reviewed&&(!o||o.status==='draft')?' hl':'')+'" id="opppanel"><h2>Market Opportunity</h2>';
+ if(!d.reviewed)h+='<p class="mut">ตรวจสอบคำขอก่อน จึงสร้างโอกาสได้</p>';
+ else if(!o)h+='<p>สร้างร่างจากข้อมูลคำขอ แล้วตรวจสอบก่อนเผยแพร่</p><button class="p" type="button" data-createopp="1">สร้างร่าง Opportunity</button>';
+ else{h+='<p><span class="chip'+(o.status==='published'?' ok':' w')+'" id="oppst">'+o.id+' · '+(o.status==='published'?'เผยแพร่แล้ว':'ร่าง — เกษตรกรยังไม่เห็น')+'</span></p><p><b>'+esc(o.product)+'</b> · '+fmt(o.qty)+' '+unit(o.freq)+' รวมทั้งเครือข่าย<br>'+KC.GAPCOND[o.gapCond]+'<br>คุณภาพ: '+esc(o.quality.join(', '))+'<br>พื้นที่: '+esc(o.area)+' · เริ่ม: '+esc(o.when)+'</p>';
+  if(o.status==='draft'){var C=['ไม่มีข้อความที่รับประกันการรับซื้อ','เกษตรกรที่ยังไม่มี GAP ยังแสดงความสนใจได้','ไม่มีข้อมูลรายฟาร์มหรือข้อมูลที่ผู้ซื้อไม่ได้แจ้ง'],c=M.chk[o.id]||(M.chk[o.id]=[false,false,false]);
+   h+=C.map(function(t,i){return '<label class="workrow"><input type="checkbox" data-pubchk="'+i+'" data-opp="'+o.id+'"'+(c[i]?' checked':'')+'><div>'+t+'</div></label>'}).join('')+'<p><button class="p" type="button" data-publish="'+o.id+'"'+(c.every(Boolean)?'':' disabled')+'>เผยแพร่ไปยัง FarmERP Lite</button></p>'}}
+ return h+'</section>';
+}
+function vCase(){
+ var d=KC.demand(S(),M.id);if(!d){M.view='demands';return vDemands()}
+ var sp=KC.supply(d),m=sp.monthly,x=KC.stats(S(),d.id),done=d.tasks.filter(Boolean).length,L=KC.interestsFor(S(),d.id);
+ var h='<div class="row"><button type="button" data-go="demands">← กลับรายการ</button></div><h1 style="margin-top:10px">กรณี: '+esc(d.product)+' <small>'+d.id+'</small></h1><p class="mut">ผู้ซื้อ: โรงงานแปรรูปสมุนไพรไทย (สมมติ) · สถานะ: <b id="cstatus">'+(d.reviewed?status(d):'รอตรวจสอบ')+'</b></p>';
+ h+='<section class="card'+(d.reviewed?'':' hl')+'" id="review"><h2>คำขอจากผู้ซื้อ</h2><p>'+fmt(d.qty)+' '+unit(d.freq)+' · เริ่ม '+esc(d.start)+' · '+esc(d.area)+'<br><b>ตอนส่งมอบ:</b> '+KC.GAPCOND[d.gapCond]+'<br><b>ร่วมพัฒนาแหล่งผลิต:</b> '+esc(d.codev)+'<br><b>คุณภาพ:</b> '+esc(d.quality.join(', '))+(d.note?'<br><b>หมายเหตุ:</b> '+esc(d.note):'')+'</p>'+(d.reviewed?'<span class="chip ok">ตรวจสอบคำขอแล้ว</span>':'<button class="p" type="button" data-review="1">ยืนยันว่าตรวจสอบคำขอแล้ว</button>');
+ h+=' '+(d.questions.length?d.questions.map(function(q){return '<p><span class="chip'+(q.answer?' ok':' w')+'" id="buyerq">'+(q.answer?'ผู้ซื้อตอบ: '+esc(q.answer):'รอผู้ซื้อตอบคำถาม')+'</span></p>'}).join(''):'<button type="button" data-ask="1">ขอข้อมูลเพิ่มจากผู้ซื้อ</button>')+'</section>';
+ h+='<div class="grid4" style="margin:12px 0"><div class="kpi"><small>Buyer Demand'+(d.freq==='รายสัปดาห์'?' (ประมาณต่อเดือน)':'')+'</small><strong>'+(m!=null?fmt(m)+' กก./เดือน':fmt(d.qty)+' '+unit(d.freq))+'</strong></div><div class="kpi"><small>Potential Supply (ยังไม่ยืนยัน)</small><strong id="potential">'+(sp.groups.length?fmt(sp.potential)+' กก./เดือน':'ต้องสำรวจ')+'</strong></div><div class="kpi"><small>Remaining Gap</small><strong id="gap" style="color:#8a3b00">'+(m!=null?fmt(sp.gap)+' กก./เดือน':'คำนวณเมื่อทราบรอบ')+'</strong></div><div class="kpi" style="background:#f1f1f1"><small>Confirmed Supply</small><strong id="confirmed" style="color:#333">0 กก./เดือน</strong></div></div><div class="card hl"><b>Next Action:</b> <span id="next">'+esc(nextAction(d))+'</span></div>';
+ h+='<div class="grid2"><section class="card"><h2>Supply Readiness</h2><p class="mut">เลือกกลุ่มที่นับเป็นศักยภาพเบื้องต้น ไม่ใช่การยืนยันส่งมอบ</p>'+(sp.groups.length?sp.groups.map(function(g){return '<label class="workrow"><input type="checkbox" data-grp="'+g.k+'"'+(d.groups[g.k]?' checked':'')+'><div><b>กลุ่ม '+g.k+' — '+KC.LEVEL[g.level]+'</b><br><strong>'+(g.qty?fmt(g.qty)+' กก./เดือน':'ยังไม่ประเมิน')+'</strong></div></label>'}).join(''):'<p>ยังไม่มีกลุ่มผู้ผลิตของสินค้านี้ในเครือข่าย ต้องสำรวจเพิ่ม</p>')+'</section>';
+ h+='<section class="card"><h2>Coordination Tasks</h2><p id="progress" class="mut">'+done+' / 4 งาน</p>'+KC.MTASKS.map(function(t,i){return '<label class="workrow"><input type="checkbox" data-task="'+i+'"'+(d.tasks[i]?' checked':'')+'><div><b>'+t[0]+'</b><br><span class="mut">'+t[1]+' · '+t[2]+'</span></div></label>'}).join('')+(done===4?'<p class="ok-banner" role="status">ทำครบทุกงานแล้ว — <b>ยังไม่ใช่การยืนยันรับซื้อหรือส่งมอบ</b></p>':'')+'</section></div>';
+ h+='<section class="card"><h2>Readiness Breakdown</h2><table class="tb"><thead><tr><th>รายการ</th><th class="n">กก./เดือน</th></tr></thead><tbody><tr><td>Buyer Demand</td><td class="n">'+(m!=null?fmt(m):'—')+'</td></tr>'+sp.groups.map(function(g){return '<tr><td>กลุ่ม '+g.k+' — '+KC.LEVEL[g.level]+(d.groups[g.k]?'':' <span class="chip w">ไม่นับ</span>')+'</td><td class="n">'+(d.groups[g.k]?fmt(g.qty):'<s>'+fmt(g.qty)+'</s>')+'</td></tr>'}).join('')+'<tr class="tot"><td>Total Potential Supply</td><td class="n" id="tpot">'+fmt(sp.potential)+'</td></tr><tr class="tot"><td>Remaining Potential Gap</td><td class="n" id="tgap">'+(m!=null?fmt(sp.gap):'—')+'</td></tr><tr class="conf"><td>Confirmed Supply</td><td class="n">0</td></tr></tbody></table></section>';
+ h+=oppPanel(d);
+ h+='<section class="card" id="interests"><h2>Farmer Interest ('+L.length+')</h2><p class="mut">ความสนใจไม่เท่ากับการเข้าร่วมโครงการ และไม่เพิ่มปริมาณยืนยัน</p>'+(L.length?L.map(interestCard).join(''):'<p>ยังไม่มีผู้แสดงความสนใจ</p>')+'</section>';
+ h+='<div class="grid2">'+collab(d)+'<section class="card" id="buyerupd"><h2>ส่งความคืบหน้าให้ผู้ซื้อ</h2><p class="mut">ส่งเฉพาะจำนวนรวม ไม่ส่งตัวตนหรือข้อมูลฟาร์ม</p><p>ผู้สนใจ '+x.total+' ราย · ให้พัฒนา '+x.develop+' · เริ่มพัฒนา '+x.working+'</p>'+(d.updates.length?'<p><span class="chip ok" id="updst">ส่งแล้วฉบับที่ '+d.updates.length+'</span></p>':'')+'<button class="p" type="button" data-update="1"'+(d.reviewed?'':' disabled')+'>ส่งความคืบหน้าไปยัง Buyer Portal</button></section></div>';
+ return h;
+}
+function netRows(){var q=M.nq.trim().toLowerCase(),R=[];KC.CATALOG.forEach(function(c){c.groups.forEach(function(g){if(q&&(c.name+' '+c.keys).toLowerCase().indexOf(q)<0)return;if(M.narea&&c.region!==M.narea)return;if(M.nlevel&&g.level!==M.nlevel)return;R.push([c,g])})});return R}
+function netHTML(){var R=netRows(),t=R.reduce(function(a,r){return a+r[1].qty},0);return '<p class="mut" role="status" id="netcount">'+R.length+' กลุ่ม · ศักยภาพรวมที่กรอง '+fmt(t)+' กก./เดือน (ยังไม่ยืนยัน · รวมต่างสินค้า)</p>'+(R.length?'<div class="card"><table class="tb"><thead><tr><th>กลุ่ม / สินค้า</th><th>ระดับความพร้อม</th><th class="n">กก./เดือน</th></tr></thead><tbody>'+R.map(function(r){return '<tr><td><b>กลุ่ม '+r[1].k+'</b><br><small>'+r[0].name+' · '+r[0].region+'</small></td><td>'+KC.LEVEL[r[1].level]+'</td><td class="n">'+(r[1].qty?fmt(r[1].qty):'ยังไม่ประเมิน')+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="card">ไม่พบกลุ่มผู้ผลิตตามตัวกรอง</div>')}
+function sel(id,label,val,list){return '<div><label for="'+id+'">'+label+'</label><select id="'+id+'"><option value="">ทั้งหมด</option>'+list.map(function(x){return '<option value="'+x[0]+'"'+(val===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></div>'}
+function vNetwork(){var areas=KC.CATALOG.map(function(c){return c.region}).filter(function(v,i,a){return a.indexOf(v)===i}).map(function(v){return [v,v]});
+ return '<h1>เครือข่ายผู้ผลิต</h1><p class="mut">ค้นหาและประเมินศักยภาพระดับกลุ่ม ไม่แสดงข้อมูลรายฟาร์ม</p><div class="card"><div class="filters"><div><label for="nq">ค้นหาสินค้า</label><input type="text" id="nq" value="'+esc(M.nq)+'"></div>'+sel('narea','พื้นที่',M.narea,areas)+sel('nlevel','ระดับความพร้อม',M.nlevel,Object.keys(KC.LEVEL).map(function(k){return [k,KC.LEVEL[k]]}))+'</div></div><div id="netres">'+netHTML()+'</div><div class="card"><h2>ผู้ผลิตตัวอย่างในเครือข่าย</h2><p class="mut">ข้อมูลตัวอย่างคงที่ ยังไม่รวมในศักยภาพ</p><ul>'+SAMPLES.map(function(s){return '<li><b>'+s[0]+'</b> · '+s[1]+'</li>'}).join('')+'</ul></div>';
+}
+function vOpps(){var h='<h1>ตลาดและโอกาส</h1><p class="mut">ร่างและโอกาสที่เผยแพร่ไปยัง FarmERP Lite</p>';
+ var need=S().demands.filter(function(d){return d.reviewed&&!d.oppId});
+ if(need.length)h+='<div class="card"><b>คำขอที่ตรวจแล้ว ยังไม่มีโอกาส:</b> '+need.map(function(d){return '<button type="button" data-open="'+d.id+'">'+d.id+' '+esc(d.product)+'</button>'}).join(' ')+'</div>';
+ S().opps.slice().reverse().forEach(function(o){var x=KC.stats(S(),o.demandId);h+='<section class="card" data-opp="'+o.id+'"><div class="row" style="justify-content:space-between"><h2 style="margin:0">'+esc(o.product)+' <small>'+o.id+' · จาก '+o.demandId+'</small></h2><span class="chip'+(o.status==='published'?' ok':' w')+'">'+(o.status==='published'?'เผยแพร่แล้ว':'ร่าง')+'</span></div><p>'+fmt(o.qty)+' '+unit(o.freq)+' · '+KC.GAPCOND[o.gapCond]+' · ผู้สนใจ '+x.total+' ราย</p><button type="button" data-open="'+o.demandId+'">ตรวจสอบและจัดการ</button></section>'});
+ return h;
+}
+function vWork(){var h='<h1>งานประสานตลาด</h1><p class="mut">ทุกกรณีที่กำลังดำเนินการ</p><div class="card"><table class="tb"><thead><tr><th>กรณี</th><th>งานถัดไป</th><th class="n">งาน</th><th></th></tr></thead><tbody>';
+ S().demands.slice().reverse().forEach(function(d){h+='<tr data-work="'+d.id+'"><td><b>'+esc(d.product)+'</b><br><small>'+d.id+'</small></td><td>'+esc(nextAction(d))+'<br><small>Project Coordinator: '+(d.pc==='ack'?'รับเรื่องแล้ว':d.pc==='sent'?'รอรับเรื่อง':'ยังไม่ส่ง')+'</small></td><td class="n">'+d.tasks.filter(Boolean).length+'/4</td><td><button type="button" data-open="'+d.id+'">ดำเนินการ</button></td></tr>'});
+ return h+'</tbody></table></div>';
+}
+function vInbox(){var s=S(),h='<h1>กล่องข้อความประสานงาน</h1><p class="mut">การประสานงานกับ Project Coordinator เป็นการจำลอง</p>';
+ h+='<section class="card" data-msg="M1"><small>ข้อความเข้า · Project Coordinator (ตัวอย่าง)</small><p>ขอทราบว่าผู้ซื้อรับผู้ผลิตที่กำลังเตรียม GAP ในช่วงพัฒนาได้หรือไม่ (DEM-001)</p>'+(s.inboxAnswered?'<span class="chip ok">ตอบแล้ว (จำลอง)</span>':'<span class="chip w">รอตอบ</span> <button type="button" data-ans="1" id="ans1">ตอบ: รับในช่วงพัฒนา ถ้ามีแผน (จำลอง)</button>')+'</section>';
+ s.demands.forEach(function(d){if(d.pc!=='none')h+='<section class="card"><small>ข้อความออก · ถึง Project Coordinator · '+d.id+'</small><p>ขอให้ช่วยพัฒนาความพร้อมของผู้ผลิต'+esc(d.product)+' (ส่งเฉพาะสรุประดับความพร้อม)</p><span class="chip">ส่งแล้ว (จำลอง)</span></section>';
+  if(d.pc==='ack')h+='<section class="card"><small>ข้อความเข้า · Project Coordinator (ตัวอย่าง) · '+d.id+'</small><p>รับเรื่องแล้ว จะประเมินแผนพัฒนาฟาร์มและแจ้งกลับ</p><span class="chip ok">รับเรื่องแล้ว</span></section>'});
+ return h+'<section class="card"><h3 style="margin-top:0">ใครรับผิดชอบอะไร</h3><ul><li><b>Market Coordinator:</b> เชื่อม Demand กับเครือข่ายผู้ผลิต</li><li><b>Project Coordinator:</b> พัฒนาความพร้อมของเกษตรกรและฟาร์ม</li></ul><p class="mut">สองบทบาทไม่เข้าถึงข้อมูลข้ามขอบเขตโดยอัตโนมัติ</p></section>';
+}
+function render(){
+ var a=document.activeElement,fid=a&&a.id;
+ $('#side').innerHTML=nav();
+ var V={overview:vOverview,demands:vDemands,case:vCase,network:vNetwork,opps:vOpps,work:vWork,inbox:vInbox};
+ $('#content').innerHTML=V[M.view]();
+ if(fid){var el=document.getElementById(fid);if(el)el.focus({preventScroll:true})}
+}
+function go(v){M.view=v;render();window.scrollTo(0,0)}
+function act(a){var y=window.scrollY;KC.dispatch(a);render();window.scrollTo(0,y)}
+document.addEventListener('click',function(e){var t;
+ if((t=e.target.closest('[data-go]'))){go(t.dataset.go);return}
+ if((t=e.target.closest('[data-open]'))){M.id=t.dataset.open;go('case');return}
+ if((t=e.target.closest('button[data-res]'))){M.fb[t.dataset.int].result=t.dataset.res;M.fb[t.dataset.int].err='';var y=window.scrollY;render();window.scrollTo(0,y);return}
+ if((t=e.target.closest('[data-review]'))){act({type:'reviewDemand',id:M.id});return}
+ if((t=e.target.closest('[data-ask]'))){act({type:'askBuyer',id:M.id});return}
+ if((t=e.target.closest('[data-createopp]'))){act({type:'createOpp',id:M.id});return}
+ if((t=e.target.closest('[data-publish]'))){if(!t.disabled)act({type:'publishOpp',id:t.dataset.publish});return}
+ if((t=e.target.closest('[data-start]'))){act({type:'startReview',id:t.dataset.start});return}
+ if((t=e.target.closest('[data-send]'))){var id=t.dataset.send,f=M.fb[id];if(!f.result){f.err='กรุณาเลือกผลการตรวจสอบก่อนส่ง';render();return}act({type:'sendFeedback',id:id,result:f.result,task:f.task,message:f.message.trim()});return}
+ if((t=e.target.closest('[data-pc]'))){act({type:t.dataset.pc,id:M.id});return}
+ if((t=e.target.closest('[data-update]'))){if(!t.disabled)act({type:'sendBuyerUpdate',id:M.id});return}
+ if((t=e.target.closest('[data-ans]'))){act({type:'answerInbox'});return}
+});
+document.addEventListener('input',function(e){var t=e.target;
+ if(t.id==='nq'){M.nq=t.value;$('#netres').innerHTML=netHTML()}
+ else if(t.dataset.fbmsg)M.fb[t.dataset.fbmsg].message=t.value;
+});
+document.addEventListener('change',function(e){var t=e.target;
+ if(t.id==='narea'||t.id==='nlevel'){M[t.id]=t.value;$('#netres').innerHTML=netHTML()}
+ else if(t.dataset.fbtask)M.fb[t.dataset.fbtask].task=t.value;
+ else if(t.dataset.grp){act({type:'toggleGroup',id:M.id,k:t.dataset.grp,on:t.checked})}
+ else if(t.dataset.task!==undefined){act({type:'toggleTask',id:M.id,i:+t.dataset.task,on:t.checked})}
+ else if(t.dataset.pubchk!==undefined){M.chk[t.dataset.opp][+t.dataset.pubchk]=t.checked;var y=window.scrollY;render();window.scrollTo(0,y)}
+});
+KC.subscribe(function(){if(!S().interests.length)M.fb={};render()});
+render();
+
+</script></body></html>
