@@ -38,20 +38,32 @@
 <body>
 <main>
 <h1>บทซ้อม Javis Demo ผ่าน Google Meet</h1>
-<p class="soft">24 ธันวาคม 2026 · REHEARSAL CANDIDATE, NOT DEMO READY · candidate: <span id="candidate">รอ commit หลังทดสอบ Act 4</span> · ข้อมูลสมมติเท่านั้น</p>
+<p class="soft">24 ธันวาคม 2026 · REHEARSAL CANDIDATE, NOT DEMO READY · candidate: <span id="candidate"><code>657f6f9</code></span> · ข้อมูลสมมติเท่านั้น</p>
 <p>ใช้สองเครื่องในวง LAN เดียวกัน <b>เครื่องหลัก</b> (192.168.1.7) รัน App ส่วน <b>เครื่อง Demo</b> (ต่อ WiFi) เปิด Chrome, Meet และไมโครโฟน</p>
+
+<div class="card" id="round">
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+    <p style="margin:0"><b>รอบที่ <span id="round-no">1</span></b> · บัญชีเกษตรกร <code data-farmer>farmer1@demo.test</code></p>
+    <button class="solid" id="restart">เริ่ม Demo ใหม่</button>
+  </div>
+  <div id="fresh" role="status" hidden style="margin-top:12px">
+    <p>ล้างผลของรอบก่อนแล้ว ใน App ให้ออกจากระบบ แล้วเข้าด้วย <code data-farmer></code></p>
+    <div><p>รันบนเครื่องหลักก่อน เพื่อสร้างบัญชีนี้ (App จะปิดแล้วเปิดใหม่เอง รอจนขึ้น Ready)</p>
+    <div class="row"><pre data-create></pre><button data-copy>คัดลอก</button></div></div>
+  </div>
+</div>
 
 <h2>1. เครื่องหลัก: เปิด App</h2>
 <div class="card">
   <ol>
     <li><b>ปิด sleep ก่อน</b> เครื่องนี้ตั้งให้หลับหลังไม่ได้ใช้ 30 นาที ซึ่งจะทำให้ Demo หลุด ไปที่ Settings → System → Power &amp; sleep → Sleep → Never แล้วตั้งกลับหลังซ้อม</li>
     <li>เปิดใน Terminal panel หรือ PowerShell ที่ <code>D:\_KasetConnect</code>
-      <div class="row"><pre>.\scripts\dev\javis-demo.ps1 -Mode Live -Lan -Farmer rehearse1,rehearse2</pre><button data-copy>คัดลอก</button></div></li>
+      <div class="row"><pre data-create>.\scripts\dev\javis-demo.ps1 -Mode Live -Lan -Voice -Farmer farmer1</pre><button data-copy>คัดลอก</button></div></li>
     <li>ถ้า Windows ถามเรื่อง firewall ให้อนุญาตเฉพาะ <b>Private networks</b></li>
     <li>รอบรรทัด <code>From another device in the same network: https://…:5443/javis</code> แล้วใช้ที่อยู่นั้นในขั้นถัดไป</li>
   </ol>
 </div>
-<p class="warn">คำสั่งนี้ไม่มี <code>-Voice</code> โดยตั้งใจ Spec T3 ห้ามเปิดเสียงตอบให้คนนอกทีมได้ยินจนกว่าจะมีสิทธิ์ใช้เสียง</p>
+<p class="warn"><b>เปิดเสียงตอบสำหรับซ้อมภายในทีมเท่านั้น</b> ห้ามมีคนนอกทีมใน Meet และห้ามส่งไฟล์บันทึกออกไป เพราะยังไม่มีสิทธิ์ใช้เสียงนี้ (Spec T3) วันประชุมจริงให้ตัด <code>-Voice</code> ออก</p>
 
 <h2>2. เครื่อง Demo: เตรียมหน้าจอ</h2>
 <div class="card">
@@ -60,11 +72,12 @@
   <ol>
     <li>ใช้ WiFi วงเดียวกับเครื่องหลัก ไม่ใช่ Guest WiFi และปิด VPN</li>
     <li>เปิดด้วย <b>Chrome</b> หน้าเตือน "Your connection is not private" ขึ้นเพราะใบรับรองเป็นของเครื่องหลักเอง ตรวจว่าเลขที่อยู่ตรงกัน แล้วกด Advanced → Proceed</li>
-    <li>เข้าด้วย <code>rehearse1@demo.test</code> รหัสผ่านอยู่บนเครื่องหลักที่ <code>D:\_KasetConnect-dev\password.txt</code> และให้เข้าระบบ<b>ก่อน</b>แชร์จอ</li>
+    <li>เข้าด้วย <code data-farmer>farmer1@demo.test</code> รหัสผ่านอยู่บนเครื่องหลักที่ <code>D:\_KasetConnect-dev\password.txt</code> และให้เข้าระบบ<b>ก่อน</b>แชร์จอ</li>
     <li>ตรวจว่า<b>ไม่มี</b>คำว่า "จำลอง" บนหน้า Javis</li>
-    <li>ใน Meet กด Present now → <b>A tab</b> → เลือก tab ของ App เท่านั้น เปิดบทนี้ไว้คนละหน้าต่าง</li>
+    <li>ใน Meet กด Present now → <b>A tab</b> → เลือก tab ของ App เท่านั้น และเปิด <b>Also share tab audio</b> ไม่เช่นนั้นคนดูจะไม่ได้ยิน Javis เปิดบทนี้ไว้คนละหน้าต่าง</li>
+    <li>ในหน้า Javis เปิดเสียงตอบ (ปิดอยู่ทุกครั้งที่เข้าระบบใหม่) ตอนทักทายใน Act 1 ให้เช็กว่าได้ยินทั้งในหูฟังและในมือถือที่เข้า Meet</li>
     <li>ใช้มือถือเข้า Meet ดูว่าอ่านตัวหนังสือออกไหม ปิดเสียงมือถือไว้ ถ้าตัวเล็กให้กด Ctrl และ +</li>
-    <li>ใส่หูฟัง เพื่อไม่ให้เสียงคนอื่นเข้าไมโครโฟน</li>
+    <li>ใส่หูฟัง เพื่อไม่ให้เสียงคนอื่นหรือเสียง Javis เข้าไมโครโฟน และรอ Javis พูดจบก่อนกดพูด</li>
   </ol>
 </div>
 
@@ -87,7 +100,7 @@
   <tr><td>เครื่อง Demo เปิด App ไม่ได้</td><td>ลองเปิด <code>https://localhost:5443/javis</code> บนเครื่องหลัก ถ้าเปิดได้ ปัญหาอยู่ที่ WiFi, firewall หรือเลขที่อยู่เปลี่ยน</td></tr>
   <tr><td>ไมโครโฟนใช้ไม่ได้</td><td>กดไอคอนซ้ายของช่องที่อยู่ใน Chrome → อนุญาต Microphone → โหลดหน้าใหม่ (บทสนทนาบนจอจะหาย) หรือพิมพ์แทน</td></tr>
   <tr><td>App แจ้งว่าไม่แสดงคำตอบ</td><td>ถามประโยคเดิมอีกครั้งหนึ่ง</td></tr>
-  <tr><td>อยากเริ่มใหม่ตั้งแต่ Act 1</td><td>ออกจากระบบ แล้วเข้าด้วย <code>rehearse2@demo.test</code></td></tr>
+  <tr><td>อยากเริ่มใหม่ตั้งแต่ Act 1</td><td>กด <b>เริ่ม Demo ใหม่</b> ด้านบน แล้วทำตามที่แสดง</td></tr>
   <tr><td>App ดับกลางทาง</td><td>ดูว่าเครื่องหลักหลับหรือไม่ แล้วรันคำสั่งในข้อ 1 อีกครั้ง</td></tr>
   <tr><td>Candidate ใช้ไม่ได้เลย</td><td>ใช้ตัวสำรอง <code>729b2c2</code> ด้านล่าง (พิมพ์อย่างเดียว)</td></tr>
 </table></div>
@@ -95,7 +108,7 @@
   <h3>ตัวสำรอง</h3>
   <p>รันบนเครื่องหลักทีละบรรทัด ต้องปิดตัวแรกก่อน เพราะใช้ port เดียวกัน</p>
   <div class="row"><pre>D:\_KasetConnect\scripts\dev\javis-demo.ps1 -Stop</pre><button data-copy>คัดลอก</button></div>
-  <div class="row"><pre>D:\_KasetConnect-stable\scripts\dev\javis-demo.ps1 -Mode Live -Farmer rehearse2</pre><button data-copy>คัดลอก</button></div>
+  <div class="row"><pre>D:\_KasetConnect-stable\scripts\dev\javis-demo.ps1 -Mode Live -Farmer <span data-name>farmer1</span></pre><button data-copy>คัดลอก</button></div>
   <p id="fallback-note">ตัวสำรองไม่รองรับ LAN จึงต้องเปิด Chrome และ Meet บนเครื่องหลักที่ <code>https://localhost:5443/javis</code></p>
 </div>
 
@@ -114,7 +127,7 @@
 const ACTS = [
   ['ทักทาย', 'ตั้งชื่อผู้ช่วยเป็น Javis ก่อน', ['สวัสดี Javis'], '', ['Javis ทักทายกลับ']],
   ['แนะนำ App', '', ['ผมเพิ่งเข้ามาใช้ Kaset Connect เป็นครั้งแรก ยังไม่รู้เลยว่า App นี้ทำอะไรได้บ้าง คุณช่วยแนะนำผมหน่อยได้ไหมครับ?'], '', ['Javis บอกว่าช่วยอะไรได้บ้าง']],
-  ['ข้อมูลฟาร์ม', '', ['ได้ครับ ผมอยากเริ่มต้นใช้งานแล้ว แต่ไม่รู้ว่าควรเริ่มจากอะไร คุณช่วยผมหน่อยได้ไหมครับ?', 'ฟาร์มของผมชื่อฟาร์มร่วมใจ อยู่จังหวัดชลบุรี มีพื้นที่ทั้งหมด 5 ไร่ ว่างอยู่ 1 ไร่ ใช้น้ำจากบ่อน้ำ มีสมาชิกครอบครัวช่วยกัน 2 คน กำลังสนใจปลูกแตงกวาครับ'], 'ตรวจการ์ดข้อมูลฟาร์ม แล้วกดยืนยัน', ['การ์ดแสดง 5 ไร่, ว่าง 1 ไร่ และพืช: แตงกวา']],
+  ['ข้อมูลฟาร์ม', '', ['ได้ครับ ผมอยากเริ่มต้นใช้งานแล้ว แต่ไม่รู้ว่าควรเริ่มจากอะไร คุณช่วยผมหน่อยได้ไหมครับ?', 'ฟาร์มของผมชื่อฟาร์มร่วมใจ อยู่จังหวัดชลบุรี มีพื้นที่ทั้งหมด 5 ไร่ ว่างอยู่ 1 ไร่ ใช้น้ำจากบ่อน้ำ มีสมาชิกครอบครัวช่วยกัน 2 คน กำลังสนใจปลูกแตงกวาครับ'], 'ตรวจการ์ดข้อมูลฟาร์ม แล้วกดยืนยัน', ['การ์ดแสดงชลบุรี, บ่อน้ำ, 5 ไร่, ว่าง 1 ไร่ และพืช: แตงกวา']],
   ['ก่อนลงทุน', '', ['Javis ตอนนี้ผมมีพื้นที่ว่างอยู่ประมาณ 1 ไร่ ผมสนใจอยากลองปลูกแตงกวา แต่ยังไม่เคยปลูกเพื่อขายมาก่อน คุณช่วยผมได้ไหมครับ?', 'แต่ตอนนี้ผมมีเงินทุนไม่มาก ถ้ายังไม่พร้อมลงทุนเต็มพื้นที่ 1 ไร่ ผมพอจะทำอะไรได้บ้างครับ?'], '', ['ไม่แนะนำร้านปัจจัยการผลิต', 'ไม่บอกตัวเลขต้นทุนหรือรายได้']],
   ['Road to GAP', '', ['อยากให้แตงกวาได้คุณภาพ มีมาตรฐาน ต้องเริ่มอย่างไร', 'แต่ผมไม่ค่อยถนัดเรื่องเอกสารและการบันทึกข้อมูล คุณช่วยให้มันง่ายขึ้นได้ไหมครับ?', 'วันนี้ผมใส่ปุ๋ยหมัก 20 กก./ไร่ ที่แปลงแตงกวาครับ'], 'เปิดแบบฟอร์มจากการ์ด → บันทึก → เลือกแปลง → ยืนยันบันทึก → ดูเส้นทาง → กลับมาที่ Javis', ['Javis เสนอ Road to GAP เอง', 'บันทึกปุ๋ยผูกกับงานแล้ว']],
   ['ทีม Kaset Connect', '', ['Javis ตอนนี้ผมพอเข้าใจแล้วว่าจะเริ่มปลูกแตงกวาอย่างไร แต่ก่อนลงทุนจริง ผมอยากรู้ว่าจะมีใครรับซื้อผลผลิตของผม หรือมีใครที่สามารถช่วยผมในเรื่องนี้ได้ไหมครับ?'], 'ตรวจร่างข้อความ แล้วกดยืนยันส่งถึงทีม', ['ร่างมี "พืชที่สนใจ: แตงกวา"', 'ไม่อ้างว่ามีผู้ซื้อแล้ว']],
@@ -142,6 +155,28 @@ document.querySelectorAll('[data-keep]').forEach((e) => {
   e.addEventListener(e.type === 'checkbox' ? 'change' : 'input', () => store.set(e.id, e.type === 'checkbox' ? (e.checked ? '1' : '0') : e.value));
 });
 
+// A farmer's name, profile and messages stay in the app, so a new round needs a farmer nobody has used.
+let round = Number(store.get('round')) || 1;
+const showRound = () => {
+  document.getElementById('round-no').textContent = round;
+  document.querySelectorAll('[data-farmer]').forEach((e) => (e.textContent = `farmer${round}@demo.test`));
+  document.querySelectorAll('[data-name]').forEach((e) => (e.textContent = `farmer${round}`));
+  document.getElementById('fresh').hidden = round === 1;
+  document.querySelectorAll('[data-create]').forEach((e) => (e.textContent = `.\\scripts\\dev\\javis-demo.ps1 -Mode Live -Lan -Voice -Farmer farmer${round}`));
+};
+showRound();
+document.getElementById('restart').addEventListener('click', () => {
+  if (!confirm('เริ่มรอบใหม่? ผลที่ติ๊กและหมายเหตุของรอบนี้จะถูกล้าง ถ้ายังต้องใช้ ให้กด "คัดลอกผลซ้อมทั้งหมด" ก่อน')) return;
+  document.querySelectorAll('[data-keep]').forEach((e) => {
+    if (e.type === 'checkbox') e.checked = false; else if (e.tagName === 'SELECT') e.selectedIndex = 0; else e.value = '';
+    store.set(e.id, e.type === 'checkbox' ? '0' : e.value);
+  });
+  store.set('round', ++round);
+  showRound();
+  document.getElementById('said').textContent = '';
+  document.getElementById('round').scrollIntoView({ block: 'start' });
+});
+
 const address = document.getElementById('address'), open = document.getElementById('open');
 const link = () => { const v = address.value.trim(); if (/^https:\/\/[^\s]+$/.test(v)) open.href = v; else open.removeAttribute('href'); };
 address.value = store.get('address') || address.value;
@@ -162,7 +197,7 @@ document.addEventListener('click', async (event) => {
 });
 document.getElementById('summary').addEventListener('click', async () => {
   const v = (id) => document.getElementById(id).value.trim() || '-';
-  const out = ['ผลซ้อม SP43 ผ่าน Google Meet', ...ACTS.map(([name, , , , checks], i) => { const n = i + 1; const marks = checks.map((t, k) => (document.getElementById(`a${n}c${k}`).checked ? '[x] ' : '[ ] ') + t).join(', '); return `Act ${n} ${name}: ${v(`a${n}r`)} | ${marks} | ${v(`a${n}n`)}`; }), `เสียงพูด: ${v('voice')}`, `คนดูใน Meet: ${v('meet')}`, `รอนาน: ${v('slow')}`].join('\n');
+  const out = [`ผลซ้อม SP43 ผ่าน Google Meet รอบที่ ${round} (farmer${round})`, ...ACTS.map(([name, , , , checks], i) => { const n = i + 1; const marks = checks.map((t, k) => (document.getElementById(`a${n}c${k}`).checked ? '[x] ' : '[ ] ') + t).join(', '); return `Act ${n} ${name}: ${v(`a${n}r`)} | ${marks} | ${v(`a${n}n`)}`; }), `เสียงพูด: ${v('voice')}`, `คนดูใน Meet: ${v('meet')}`, `รอนาน: ${v('slow')}`].join('\n');
   document.getElementById('said').textContent = (await copy(out)) ? 'คัดลอกแล้ว' : 'คัดลอกไม่ได้ ลองใช้ Chrome';
 });
 </script>
