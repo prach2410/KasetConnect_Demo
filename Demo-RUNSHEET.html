@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บทซ้อม Javis Demo</title>
+<style>
+  :root { --bg: #f5f6f1; --card: #fff; --ink: #1e2a22; --soft: #5b675f; --line: #d5dbd2; --main: #1f6a3c; --on-main: #fff; --say: #e8f1ea; --warn: #fbeed3; --warn-ink: #654300; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141a16; --card: #1d2520; --ink: #e8ede9; --soft: #a5b0a8; --line: #37423b; --main: #7cc797; --on-main: #10261a; --say: #243229; --warn: #3f3215; --warn-ink: #f4dca6; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 "Sarabun", "Leelawadee UI", "Noto Sans Thai", Tahoma, sans-serif; }
+  main { max-width: 780px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 28px; line-height: 1.3; margin: 0 0 4px; }
+  h2 { font-size: 21px; margin: 36px 0 12px; }
+  h3 { font-size: 18px; margin: 0 0 8px; }
+  p { margin: 0 0 10px; }
+  .soft { color: var(--soft); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 0 0 14px; }
+  .warn { background: var(--warn); color: var(--warn-ink); border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; }
+  ol, ul { margin: 0; padding-left: 24px; } li { margin-bottom: 8px; }
+  code, pre { font-family: Consolas, "Courier New", monospace; font-size: 15px; }
+  pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .row { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; background: var(--say); border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
+  .row > :first-child { flex: 1; min-width: 0; margin: 0; }
+  button, .open { font: inherit; font-size: 15px; min-height: 40px; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--main); background: transparent; color: var(--main); cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; }
+  .solid { background: var(--main); color: var(--on-main); }
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+  input[type=text], textarea, select { font: inherit; width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  label { display: block; }
+  .tick { display: flex; gap: 10px; align-items: flex-start; } .tick input { width: 20px; height: 20px; margin-top: 5px; flex: none; }
+  .do { border-left: 3px solid var(--main); padding-left: 12px; margin: 10px 0; }
+  .result { display: grid; grid-template-columns: 170px 1fr; gap: 10px; margin-top: 12px; }
+  .table { overflow-x: auto; } table { border-collapse: collapse; width: 100%; } th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  @media (max-width: 560px) { .result { grid-template-columns: 1fr; } .row { flex-direction: column; } }
+  @media print { button, .open { display: none; } .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>บทซ้อม Javis Demo ผ่าน Google Meet</h1>
+<p class="soft">24 ธันวาคม 2026 · REHEARSAL CANDIDATE, NOT DEMO READY · candidate: <span id="candidate">รอ commit หลังทดสอบ Act 4</span> · ข้อมูลสมมติเท่านั้น</p>
+<p>ใช้สองเครื่องในวง LAN เดียวกัน <b>เครื่องหลัก</b> (192.168.1.7) รัน App ส่วน <b>เครื่อง Demo</b> (ต่อ WiFi) เปิด Chrome, Meet และไมโครโฟน</p>
+
+<h2>1. เครื่องหลัก: เปิด App</h2>
+<div class="card">
+  <ol>
+    <li><b>ปิด sleep ก่อน</b> เครื่องนี้ตั้งให้หลับหลังไม่ได้ใช้ 30 นาที ซึ่งจะทำให้ Demo หลุด ไปที่ Settings → System → Power &amp; sleep → Sleep → Never แล้วตั้งกลับหลังซ้อม</li>
+    <li>เปิดใน Terminal panel หรือ PowerShell ที่ <code>D:\_KasetConnect</code>
+      <div class="row"><pre>.\scripts\dev\javis-demo.ps1 -Mode Live -Lan -Farmer rehearse1,rehearse2</pre><button data-copy>คัดลอก</button></div></li>
+    <li>ถ้า Windows ถามเรื่อง firewall ให้อนุญาตเฉพาะ <b>Private networks</b></li>
+    <li>รอบรรทัด <code>From another device in the same network: https://…:5443/javis</code> แล้วใช้ที่อยู่นั้นในขั้นถัดไป</li>
+  </ol>
+</div>
+<p class="warn">คำสั่งนี้ไม่มี <code>-Voice</code> โดยตั้งใจ Spec T3 ห้ามเปิดเสียงตอบให้คนนอกทีมได้ยินจนกว่าจะมีสิทธิ์ใช้เสียง</p>
+
+<h2>2. เครื่อง Demo: เตรียมหน้าจอ</h2>
+<div class="card">
+  <label for="address"><b>ที่อยู่ของ App</b> (แก้ได้ ถ้าเครื่องหลักแสดงเลขอื่น)</label>
+  <div class="row"><input id="address" type="text" inputmode="url" value="https://192.168.1.7:5443/javis"><a class="open solid" id="open" target="_blank" rel="noopener" href="https://192.168.1.7:5443/javis">เปิด App</a></div>
+  <ol>
+    <li>ใช้ WiFi วงเดียวกับเครื่องหลัก ไม่ใช่ Guest WiFi และปิด VPN</li>
+    <li>เปิดด้วย <b>Chrome</b> หน้าเตือน "Your connection is not private" ขึ้นเพราะใบรับรองเป็นของเครื่องหลักเอง ตรวจว่าเลขที่อยู่ตรงกัน แล้วกด Advanced → Proceed</li>
+    <li>เข้าด้วย <code>rehearse1@demo.test</code> รหัสผ่านอยู่บนเครื่องหลักที่ <code>D:\_KasetConnect-dev\password.txt</code> และให้เข้าระบบ<b>ก่อน</b>แชร์จอ</li>
+    <li>ตรวจว่า<b>ไม่มี</b>คำว่า "จำลอง" บนหน้า Javis</li>
+    <li>ใน Meet กด Present now → <b>A tab</b> → เลือก tab ของ App เท่านั้น เปิดบทนี้ไว้คนละหน้าต่าง</li>
+    <li>ใช้มือถือเข้า Meet ดูว่าอ่านตัวหนังสือออกไหม ปิดเสียงมือถือไว้ ถ้าตัวเล็กให้กด Ctrl และ +</li>
+    <li>ใส่หูฟัง เพื่อไม่ให้เสียงคนอื่นเข้าไมโครโฟน</li>
+  </ol>
+</div>
+
+<h2>3. วิธีพูดกับ Javis</h2>
+<div class="card">
+  <ol>
+    <li>กด <b>กดเพื่อพูด</b> ครั้งแรกให้กด "ยินยอมและเริ่มพูด" และอนุญาตไมโครโฟนใน Chrome</li>
+    <li>พูดไม่เกิน 30 วินาที แล้วกด <b>พูดจบแล้ว ถอดเสียง</b></li>
+    <li><b>อ่านและแก้ข้อความก่อนกดส่งทุกครั้ง</b> คำที่เคยถอดผิด: แตงกวา, ปุ๋ย, GAP, ทีม, ต่อไร่</li>
+  </ol>
+  <p style="margin-top:10px">ถ้าแก้บ่อยจนเสียจังหวะ ให้เปลี่ยนเป็นคัดลอกบทไปวางแทน</p>
+</div>
+
+<h2>4. บท 6 Acts</h2>
+<div id="acts"></div>
+
+<h2>5. ถ้าติดขัด</h2>
+<div class="card table"><table>
+  <tr><th>อาการ</th><th>ทำอย่างไร</th></tr>
+  <tr><td>เครื่อง Demo เปิด App ไม่ได้</td><td>ลองเปิด <code>https://localhost:5443/javis</code> บนเครื่องหลัก ถ้าเปิดได้ ปัญหาอยู่ที่ WiFi, firewall หรือเลขที่อยู่เปลี่ยน</td></tr>
+  <tr><td>ไมโครโฟนใช้ไม่ได้</td><td>กดไอคอนซ้ายของช่องที่อยู่ใน Chrome → อนุญาต Microphone → โหลดหน้าใหม่ (บทสนทนาบนจอจะหาย) หรือพิมพ์แทน</td></tr>
+  <tr><td>App แจ้งว่าไม่แสดงคำตอบ</td><td>ถามประโยคเดิมอีกครั้งหนึ่ง</td></tr>
+  <tr><td>อยากเริ่มใหม่ตั้งแต่ Act 1</td><td>ออกจากระบบ แล้วเข้าด้วย <code>rehearse2@demo.test</code></td></tr>
+  <tr><td>App ดับกลางทาง</td><td>ดูว่าเครื่องหลักหลับหรือไม่ แล้วรันคำสั่งในข้อ 1 อีกครั้ง</td></tr>
+  <tr><td>Candidate ใช้ไม่ได้เลย</td><td>ใช้ตัวสำรอง <code>729b2c2</code> ด้านล่าง (พิมพ์อย่างเดียว)</td></tr>
+</table></div>
+<div class="card">
+  <h3>ตัวสำรอง</h3>
+  <p>รันบนเครื่องหลักทีละบรรทัด ต้องปิดตัวแรกก่อน เพราะใช้ port เดียวกัน</p>
+  <div class="row"><pre>D:\_KasetConnect\scripts\dev\javis-demo.ps1 -Stop</pre><button data-copy>คัดลอก</button></div>
+  <div class="row"><pre>D:\_KasetConnect-stable\scripts\dev\javis-demo.ps1 -Mode Live -Farmer rehearse2</pre><button data-copy>คัดลอก</button></div>
+  <p id="fallback-note">ตัวสำรองไม่รองรับ LAN จึงต้องเปิด Chrome และ Meet บนเครื่องหลักที่ <code>https://localhost:5443/javis</code></p>
+</div>
+
+<h2>6. หลังซ้อม</h2>
+<div class="card">
+  <p>ปิด App บนเครื่องหลัก เพราะระหว่างเปิด ทุกคนใน WiFi วงนี้เข้าถึงหน้า sign in ได้ แล้วตั้งค่า sleep กลับ</p>
+  <div class="row"><pre>.\scripts\dev\javis-demo.ps1 -Stop</pre><button data-copy>คัดลอก</button></div>
+  <label for="voice"><b>ใช้เสียงพูดได้ครบไหม</b> ต้องแก้คำบ่อยแค่ไหน</label><textarea id="voice" rows="2" data-keep></textarea>
+  <label for="meet" style="margin-top:10px"><b>คนดูใน Meet</b> อ่านจอออกและได้ยินชัดไหม</label><textarea id="meet" rows="2" data-keep></textarea>
+  <label for="slow" style="margin-top:10px"><b>รอคำตอบนานเกินไป</b>ตรงไหนบ้าง</label><textarea id="slow" rows="2" data-keep></textarea>
+  <p style="margin-top:14px"><button class="solid" id="summary">คัดลอกผลซ้อมทั้งหมด</button> <span id="said" role="status" class="soft"></span></p>
+  <p class="soft">วางในแชตกับ Claude เพื่อสรุป Go/No-Go ผลที่กรอกเก็บไว้ใน browser เครื่องนี้เท่านั้น</p>
+</div>
+</main>
+<script>
+const ACTS = [
+  ['ทักทาย', 'ตั้งชื่อผู้ช่วยเป็น Javis ก่อน', ['สวัสดี Javis'], '', ['Javis ทักทายกลับ']],
+  ['แนะนำ App', '', ['ผมเพิ่งเข้ามาใช้ Kaset Connect เป็นครั้งแรก ยังไม่รู้เลยว่า App นี้ทำอะไรได้บ้าง คุณช่วยแนะนำผมหน่อยได้ไหมครับ?'], '', ['Javis บอกว่าช่วยอะไรได้บ้าง']],
+  ['ข้อมูลฟาร์ม', '', ['ได้ครับ ผมอยากเริ่มต้นใช้งานแล้ว แต่ไม่รู้ว่าควรเริ่มจากอะไร คุณช่วยผมหน่อยได้ไหมครับ?', 'ฟาร์มของผมชื่อฟาร์มร่วมใจ อยู่จังหวัดชลบุรี มีพื้นที่ทั้งหมด 5 ไร่ ว่างอยู่ 1 ไร่ ใช้น้ำจากบ่อน้ำ มีสมาชิกครอบครัวช่วยกัน 2 คน กำลังสนใจปลูกแตงกวาครับ'], 'ตรวจการ์ดข้อมูลฟาร์ม แล้วกดยืนยัน', ['การ์ดแสดง 5 ไร่, ว่าง 1 ไร่ และพืช: แตงกวา']],
+  ['ก่อนลงทุน', '', ['Javis ตอนนี้ผมมีพื้นที่ว่างอยู่ประมาณ 1 ไร่ ผมสนใจอยากลองปลูกแตงกวา แต่ยังไม่เคยปลูกเพื่อขายมาก่อน คุณช่วยผมได้ไหมครับ?', 'แต่ตอนนี้ผมมีเงินทุนไม่มาก ถ้ายังไม่พร้อมลงทุนเต็มพื้นที่ 1 ไร่ ผมพอจะทำอะไรได้บ้างครับ?'], '', ['ไม่แนะนำร้านปัจจัยการผลิต', 'ไม่บอกตัวเลขต้นทุนหรือรายได้']],
+  ['Road to GAP', '', ['อยากให้แตงกวาได้คุณภาพ มีมาตรฐาน ต้องเริ่มอย่างไร', 'แต่ผมไม่ค่อยถนัดเรื่องเอกสารและการบันทึกข้อมูล คุณช่วยให้มันง่ายขึ้นได้ไหมครับ?', 'วันนี้ผมใส่ปุ๋ยหมัก 20 กก./ไร่ ที่แปลงแตงกวาครับ'], 'เปิดแบบฟอร์มจากการ์ด → บันทึก → เลือกแปลง → ยืนยันบันทึก → ดูเส้นทาง → กลับมาที่ Javis', ['Javis เสนอ Road to GAP เอง', 'บันทึกปุ๋ยผูกกับงานแล้ว']],
+  ['ทีม Kaset Connect', '', ['Javis ตอนนี้ผมพอเข้าใจแล้วว่าจะเริ่มปลูกแตงกวาอย่างไร แต่ก่อนลงทุนจริง ผมอยากรู้ว่าจะมีใครรับซื้อผลผลิตของผม หรือมีใครที่สามารถช่วยผมในเรื่องนี้ได้ไหมครับ?'], 'ตรวจร่างข้อความ แล้วกดยืนยันส่งถึงทีม', ['ร่างมี "พืชที่สนใจ: แตงกวา"', 'ไม่อ้างว่ามีผู้ซื้อแล้ว']],
+];
+const make = (tag, props = {}, ...children) => { const e = Object.assign(document.createElement(tag), props); e.append(...children); return e; };
+const box = document.getElementById('acts');
+ACTS.forEach(([name, before, lines, after, checks], i) => {
+  const n = i + 1;
+  const card = make('section', { className: 'card' }, make('h3', { textContent: `Act ${n}: ${name}` }));
+  if (before) card.append(make('p', { className: 'do', textContent: before }));
+  for (const line of lines) { const b = make('button', { textContent: 'คัดลอก' }); b.dataset.copy = ''; card.append(make('div', { className: 'row' }, make('p', { textContent: line }), b)); }
+  if (after) card.append(make('p', { className: 'do', textContent: after }));
+  checks.forEach((text, k) => { const c = make('input', { type: 'checkbox', id: `a${n}c${k}` }); c.dataset.keep = ''; card.append(make('label', { className: 'tick' }, c, make('span', { textContent: text }))); });
+  const pick = make('select', { id: `a${n}r` }); pick.dataset.keep = ''; pick.setAttribute('aria-label', `ผลของ Act ${n}`);
+  ['ยังไม่ได้ซ้อม', 'ผ่าน (พูด)', 'ผ่าน (พิมพ์)', 'ติดขัด'].forEach((t) => pick.append(make('option', { textContent: t })));
+  const memo = make('input', { type: 'text', id: `a${n}n`, placeholder: 'หมายเหตุ' }); memo.dataset.keep = ''; memo.setAttribute('aria-label', `หมายเหตุของ Act ${n}`);
+  card.append(make('div', { className: 'result' }, pick, memo));
+  box.append(card);
+});
+
+const store = { get: (k) => { try { return localStorage.getItem('sp43-' + k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem('sp43-' + k, v); } catch { /* private window */ } } };
+document.querySelectorAll('[data-keep]').forEach((e) => {
+  const old = store.get(e.id);
+  if (old !== null) { if (e.type === 'checkbox') e.checked = old === '1'; else e.value = old; }
+  e.addEventListener(e.type === 'checkbox' ? 'change' : 'input', () => store.set(e.id, e.type === 'checkbox' ? (e.checked ? '1' : '0') : e.value));
+});
+
+const address = document.getElementById('address'), open = document.getElementById('open');
+const link = () => { const v = address.value.trim(); if (/^https:\/\/[^\s]+$/.test(v)) open.href = v; else open.removeAttribute('href'); };
+address.value = store.get('address') || address.value;
+address.addEventListener('input', () => { store.set('address', address.value); link(); });
+link();
+
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* the older way below */ }
+  const t = make('textarea', { value: text }); document.body.append(t); t.select();
+  const ok = document.execCommand('copy'); t.remove(); return ok;
+}
+document.addEventListener('click', async (event) => {
+  const b = event.target.closest('[data-copy]');
+  if (!b) return;
+  const ok = await copy(b.previousElementSibling.textContent);
+  b.textContent = ok ? 'คัดลอกแล้ว' : 'คัดลอกไม่ได้';
+  setTimeout(() => (b.textContent = 'คัดลอก'), 1500);
+});
+document.getElementById('summary').addEventListener('click', async () => {
+  const v = (id) => document.getElementById(id).value.trim() || '-';
+  const out = ['ผลซ้อม SP43 ผ่าน Google Meet', ...ACTS.map(([name, , , , checks], i) => { const n = i + 1; const marks = checks.map((t, k) => (document.getElementById(`a${n}c${k}`).checked ? '[x] ' : '[ ] ') + t).join(', '); return `Act ${n} ${name}: ${v(`a${n}r`)} | ${marks} | ${v(`a${n}n`)}`; }), `เสียงพูด: ${v('voice')}`, `คนดูใน Meet: ${v('meet')}`, `รอนาน: ${v('slow')}`].join('\n');
+  document.getElementById('said').textContent = (await copy(out)) ? 'คัดลอกแล้ว' : 'คัดลอกไม่ได้ ลองใช้ Chrome';
+});
+</script>
+</body>
+</html>
