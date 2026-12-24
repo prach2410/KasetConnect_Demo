@@ -48,7 +48,7 @@
   </div>
   <div id="fresh" role="status" hidden style="margin-top:12px">
     <p>ล้างผลของรอบก่อนแล้ว ใน App ให้ออกจากระบบ แล้วเข้าด้วย <code data-farmer></code></p>
-    <div><p>รันบนเครื่องหลักก่อน เพื่อสร้างบัญชีนี้ (App จะปิดแล้วเปิดใหม่เอง รอจนขึ้น Ready)</p>
+    <div id="create"><p>รันบนเครื่องหลักก่อน เพื่อสร้างบัญชีนี้ (App จะปิดแล้วเปิดใหม่เอง รอจนขึ้น Ready)</p>
     <div class="row"><pre data-create></pre><button data-copy>คัดลอก</button></div></div>
   </div>
 </div>
@@ -91,8 +91,17 @@
   <p style="margin-top:10px">ถ้าแก้บ่อยจนเสียจังหวะ ให้เปลี่ยนเป็นคัดลอกบทไปวางแทน</p>
 </div>
 
-<h2>4. บท 6 Acts</h2>
+<h2>4. บท 7 Acts</h2>
 <div id="acts"></div>
+
+<template id="team-steps"><ol>
+  <li>ใน tab เดิมที่แชร์อยู่ กด <b>ออกจากระบบ</b> (บทสนทนากับ Javis บนจอจะหาย ให้ทำ Act 6 จบก่อน)</li>
+  <li>เข้าด้วยบัญชีทีม <code>handler@demo.test</code> รหัสผ่านเดียวกัน จะเห็น "โครงการของฉัน"</li>
+  <li>วางที่อยู่นี้ในช่องที่อยู่ของ tab เดิม จะเปิดข้อความของรอบนี้ทันที
+    <div class="row"><pre data-thread-url></pre><button data-copy>คัดลอก</button></div>
+    <span class="soft">หรือกดเอง: ทีม Kaset Connect (ข้อมูลสังเคราะห์) → เธรดที่ได้รับมอบหมาย <b data-thread></b> (รายการไม่แสดงชื่อเกษตรกร ต้องดูเลข)</span></li>
+  <li>อ่านข้อมูลฟาร์มและคำขอให้คนดูฟัง ไม่ต้องส่งข้อความตอบ</li>
+</ol></template>
 
 <h2>5. ถ้าติดขัด</h2>
 <div class="card table"><table>
@@ -131,14 +140,16 @@ const ACTS = [
   ['ก่อนลงทุน', '', ['Javis ตอนนี้ผมมีพื้นที่ว่างอยู่ประมาณ 1 ไร่ ผมสนใจอยากลองปลูกแตงกวา แต่ยังไม่เคยปลูกเพื่อขายมาก่อน คุณช่วยผมได้ไหมครับ?', 'แต่ตอนนี้ผมมีเงินทุนไม่มาก ถ้ายังไม่พร้อมลงทุนเต็มพื้นที่ 1 ไร่ ผมพอจะทำอะไรได้บ้างครับ?'], '', ['ไม่แนะนำร้านปัจจัยการผลิต', 'ไม่บอกตัวเลขต้นทุนหรือรายได้']],
   ['Road to GAP', '', ['อยากให้แตงกวาได้คุณภาพ มีมาตรฐาน ต้องเริ่มอย่างไร', 'แต่ผมไม่ค่อยถนัดเรื่องเอกสารและการบันทึกข้อมูล คุณช่วยให้มันง่ายขึ้นได้ไหมครับ?', 'วันนี้ผมใส่ปุ๋ยหมัก 20 กก./ไร่ ที่แปลงแตงกวาครับ'], 'เปิดแบบฟอร์มจากการ์ด → บันทึก → เลือกแปลง → ยืนยันบันทึก → ดูเส้นทาง → กลับมาที่ Javis', ['Javis เสนอ Road to GAP เอง', 'บันทึกปุ๋ยผูกกับงานแล้ว']],
   ['ทีม Kaset Connect', '', ['Javis ตอนนี้ผมพอเข้าใจแล้วว่าจะเริ่มปลูกแตงกวาอย่างไร แต่ก่อนลงทุนจริง ผมอยากรู้ว่าจะมีใครรับซื้อผลผลิตของผม หรือมีใครที่สามารถช่วยผมในเรื่องนี้ได้ไหมครับ?'], 'ตรวจร่างข้อความ แล้วกดยืนยันส่งถึงทีม', ['ร่างมี "พืชที่สนใจ: แตงกวา"', 'ไม่อ้างว่ามีผู้ซื้อแล้ว']],
+  ['ทีมเปิดดูข้อมูลจากเกษตรกร', 'พูดนำ: "ข้อความที่เกษตรกรยืนยันส่งเมื่อครู่ มาถึงทีมแล้ว คนในทีมเป็นผู้อ่านและตัดสินใจต่อ"', [], '', ['ชื่อผู้ส่งตรงกับบัญชีของรอบนี้', 'เห็นชลบุรี, บ่อน้ำ, 5 ไร่, ว่าง 1 ไร่ และพืช: แตงกวา'], 'team-steps'],
 ];
 const make = (tag, props = {}, ...children) => { const e = Object.assign(document.createElement(tag), props); e.append(...children); return e; };
 const box = document.getElementById('acts');
-ACTS.forEach(([name, before, lines, after, checks], i) => {
+ACTS.forEach(([name, before, lines, after, checks, steps], i) => {
   const n = i + 1;
   const card = make('section', { className: 'card' }, make('h3', { textContent: `Act ${n}: ${name}` }));
   if (before) card.append(make('p', { className: 'do', textContent: before }));
   for (const line of lines) { const b = make('button', { textContent: 'คัดลอก' }); b.dataset.copy = ''; card.append(make('div', { className: 'row' }, make('p', { textContent: line }), b)); }
+  if (steps) card.append(document.getElementById(steps).content.cloneNode(true));
   if (after) card.append(make('p', { className: 'do', textContent: after }));
   checks.forEach((text, k) => { const c = make('input', { type: 'checkbox', id: `a${n}c${k}` }); c.dataset.keep = ''; card.append(make('label', { className: 'tick' }, c, make('span', { textContent: text }))); });
   const pick = make('select', { id: `a${n}r` }); pick.dataset.keep = ''; pick.setAttribute('aria-label', `ผลของ Act ${n}`);
@@ -156,12 +167,23 @@ document.querySelectorAll('[data-keep]').forEach((e) => {
 });
 
 // A farmer's name, profile and messages stay in the app, so a new round needs a farmer nobody has used.
+// Made on 2026-12-24 in kc_dev_demo: [number in the team's list, thread] of farmer1 to farmer10.
+const PROJECT = '5d9f83ea-4003-47a5-bb30-cb8fb6e57b4e';
+const THREADS = [[27,"64f10d00-49c7-4570-8b3f-06ed8d497ce3"],[28,"7bb5cca2-63b0-40fa-bb60-1c56dcec4cdc"],[29,"4b01ce06-5ed9-410a-be45-15439e2918a6"],[30,"1b32be2a-8a80-439e-aa8f-cdf232a533f0"],[31,"2fa3d3d4-f67e-487c-9adb-fcfff8bb7e2c"],[32,"1830843c-d2a7-4585-b3c6-85b4d3edf650"],[33,"f649b614-17a9-4214-9408-51145e7bbe19"],[34,"05d86920-dbad-4fda-a44a-76fadd308642"],[35,"2e88bd87-7e15-4a08-bb28-1bfd6c385c2d"],[36,"438796e3-0a8a-4663-a3f9-6827e0e1f09c"]];
 let round = Number(store.get('round')) || 1;
+const showThread = () => {
+  const [number, id] = THREADS[round - 1] ?? ['สุดท้ายในรายการ', ''];
+  const origin = (document.getElementById('address').value.trim().match(/^https:\/\/[^/\s]+/) ?? [''])[0];
+  document.querySelectorAll('[data-thread]').forEach((e) => (e.textContent = number));
+  document.querySelectorAll('[data-thread-url]').forEach((e) => (e.textContent = `${origin}/coordination/projects/${PROJECT}${id && '/threads/' + id}`));
+};
 const showRound = () => {
   document.getElementById('round-no').textContent = round;
   document.querySelectorAll('[data-farmer]').forEach((e) => (e.textContent = `farmer${round}@demo.test`));
   document.querySelectorAll('[data-name]').forEach((e) => (e.textContent = `farmer${round}`));
   document.getElementById('fresh').hidden = round === 1;
+  document.getElementById('create').hidden = round <= THREADS.length;
+  showThread();
   document.querySelectorAll('[data-create]').forEach((e) => (e.textContent = `.\\scripts\\dev\\javis-demo.ps1 -Mode Live -Lan -Voice -Farmer farmer${round}`));
 };
 showRound();
@@ -178,7 +200,7 @@ document.getElementById('restart').addEventListener('click', () => {
 });
 
 const address = document.getElementById('address'), open = document.getElementById('open');
-const link = () => { const v = address.value.trim(); if (/^https:\/\/[^\s]+$/.test(v)) open.href = v; else open.removeAttribute('href'); };
+const link = () => { const v = address.value.trim(); if (/^https:\/\/[^\s]+$/.test(v)) open.href = v; else open.removeAttribute('href'); showThread(); };
 address.value = store.get('address') || address.value;
 address.addEventListener('input', () => { store.set('address', address.value); link(); });
 link();
